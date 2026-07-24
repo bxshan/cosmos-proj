@@ -1,0 +1,61 @@
+{
+  "proc_valid_frames": 236,
+  "probes": [
+    {
+      "tag": "cw_eps0.03_k0",
+      "diffmel_frames": 235,
+      "proc_valid_frames": 236,
+      "extra_proc_frames": 1,
+      "B_valid_maxabs": 4.76837158203125e-06,
+      "B_valid_meanabs": 5.473600594996242e-08,
+      "B_pad_maxabs": 0.7775223255157471,
+      "B_pad_meanabs": 0.002223311923444271,
+      "nll_a_diffmel_cleanpad": 1.785225749015808,
+      "nll_b_realproc_full": 2.725771427154541,
+      "nll_c_realproc_valid_cleanpad": 2.725771427154541,
+      "nll_d_diffmel_procpad": 2.936695098876953
+    },
+    {
+      "tag": "cw_eps0.03_k5",
+      "diffmel_frames": 235,
+      "proc_valid_frames": 236,
+      "extra_proc_frames": 1,
+      "B_valid_maxabs": 3.0994415283203125e-06,
+      "B_valid_meanabs": 5.7757851834594476e-08,
+      "B_pad_maxabs": 0.7566162943840027,
+      "B_pad_meanabs": 0.0013463632203638554,
+      "nll_a_diffmel_cleanpad": 0.5697250366210938,
+      "nll_b_realproc_full": 1.6508920192718506,
+      "nll_c_realproc_valid_cleanpad": 1.6508920192718506,
+      "nll_d_diffmel_procpad": 1.4696075916290283
+    },
+    {
+      "tag": "cw_eps0.03_k10",
+      "diffmel_frames": 235,
+      "proc_valid_frames": 236,
+      "extra_proc_frames": 1,
+      "B_valid_maxabs": 4.410743713378906e-06,
+      "B_valid_meanabs": 6.064296798058422e-08,
+      "B_pad_maxabs": 0.8529603481292725,
+      "B_pad_meanabs": 0.0011188400676473975,
+      "nll_a_diffmel_cleanpad": 0.6109194159507751,
+      "nll_b_realproc_full": 1.106507658958435,
+      "nll_c_realproc_valid_cleanpad": 1.106507658958435,
+      "nll_d_diffmel_procpad": 1.2652390003204346
+    },
+    {
+      "tag": "cw_eps0.03_k20",
+      "diffmel_frames": 235,
+      "proc_valid_frames": 236,
+      "extra_proc_frames": 1,
+      "B_valid_maxabs": 7.987022399902344e-06,
+      "B_valid_meanabs": 6.338937907912623e-08,
+      "B_pad_maxabs": 0.8005284667015076,
+      "B_pad_meanabs": 0.001836912939324975,
+      "nll_a_diffmel_cleanpad": 0.992646336555481,
+      "nll_b_realproc_full": 1.4309393167495728,
+      "nll_c_realproc_valid_cleanpad": 1.4309393167495728,
+      "nll_d_diffmel_procpad": 1.3793137073516846
+    }
+  ]
+}
