@@ -14,3 +14,10 @@ __pycache__/
 # Kept in the repo: *.py (scripts), *.json (results), *.log (run logs)
 
 CLAUDE.md
+
+__pycache__/
+*.pyc
+*.log
+16_pre_phase2/02_recon_ben5/assets/
+17_pgd/**/*.wav
+17_pgd/**/*.png
