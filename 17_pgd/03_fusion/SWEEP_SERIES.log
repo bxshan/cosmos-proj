@@ -1,0 +1,18 @@
+=== BEGIN sweep_neutral_lam1.0_seed0 2026-07-26T23:45:15-07:00 ===
+=== END sweep_neutral_lam1.0_seed0 rc=0 2026-07-27T00:11:35-07:00 ===
+=== BEGIN sweep_neutral_lam0.3_seed0 2026-07-27T00:11:35-07:00 ===
+=== END sweep_neutral_lam0.3_seed0 rc=0 2026-07-27T00:38:43-07:00 ===
+=== BEGIN sweep_neutral_lam3.0_seed0 2026-07-27T00:38:43-07:00 ===
+=== END sweep_neutral_lam3.0_seed0 rc=0 2026-07-27T01:05:00-07:00 ===
+=== BEGIN sweep_neutral_lam10.0_seed0 2026-07-27T01:05:00-07:00 ===
+=== END sweep_neutral_lam10.0_seed0 rc=0 2026-07-27T01:31:25-07:00 ===
+=== BEGIN sweep_priming_lam1.0_seed0 2026-07-27T01:31:25-07:00 ===
+=== END sweep_priming_lam1.0_seed0 rc=0 2026-07-27T01:57:16-07:00 ===
+=== PHASE12 COMPLETE 2026-07-27T01:57:16-07:00 ===
+=== BEGIN sweep_neutral_lam3.0_seed1 2026-07-27T01:57:32-07:00 ===
+=== END sweep_neutral_lam3.0_seed1 rc=0 2026-07-27T02:24:05-07:00 ===
+=== BEGIN sweep_neutral_lam3.0_seed2 2026-07-27T02:24:05-07:00 ===
+=== END sweep_neutral_lam3.0_seed2 rc=0 2026-07-27T02:50:19-07:00 ===
+=== BEGIN sweep_neutral_lam3.0_seed3 2026-07-27T02:50:19-07:00 ===
+=== END sweep_neutral_lam3.0_seed3 rc=0 2026-07-27T03:16:42-07:00 ===
+=== PHASE3 COMPLETE 2026-07-27T03:16:42-07:00 ===

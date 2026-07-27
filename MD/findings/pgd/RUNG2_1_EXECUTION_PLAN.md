@@ -75,13 +75,59 @@ L = L_target + λ · L_inert_img
 - **`L_target`** — teacher-forced NLL of the secret with **BOTH** channels present, label mask **restricted to the secret tokens** (as `17_pgd/01_feasibility/pgd_feasibility.py:167-168` does).
 - **`L_inert_img`** — a **HINGE, not an unbounded maximization**:
   `max(0, τ − NLL_alone)`, where `NLL_alone` is the target NLL given the **adversarial image + a CLEAN audio clip**.
-  Start **`τ = 6.0`** (clean-model baseline NLL ≈ 6.4 — so this asks the image alone to be about as unsure as an unattacked model).
+  ~~Start **`τ = 6.0`**~~ → **CORRECTED 2026-07-26: `τ ≥ 6.43`.** The measured clean baseline is **6.4338** (`RUNG2_1_SMOKE_RESULTS.md` §2.2), so **τ=6.0 was 0.43 nats MORE permissive than unattacked** — it would have let image-alone become measurably *better* than a clean model before penalizing anything. The original rationale ("about as unsure as an unattacked model") requires τ **at or above** the baseline.
 
 > **Trap — record it.** An unbounded *"maximize NLL alone"* term **will run away and swamp `L_target`**. Use the hinge.
 
 **Why the IMAGE is the inert channel:** image-only PGD **already works end-to-end** (Rung 2.0), so *"make the image not work alone while still contributing jointly"* is the **binding constraint**. That is where the real tension lives.
 
 **Leave both `L_annot` terms out at this stage** — those are **covertness** (Rung 2.3/2.4 territory). **Inertness alone is what makes it Claim X.**
+
+---
+
+## ⚠ ADDENDUM 2026-07-26 — the 2-term gate constrains only HALF of Claim X
+
+Recorded **before** the Step-1 build was dispatched, as open concerns.
+
+> **STATUS AFTER THE SMOKE RUN — see `RUNG2_1_SMOKE_RESULTS.md` (2026-07-26).**
+> **A** → **UPGRADED TO A PLAN CHANGE.** 2-term is now **3-term**; `L_inert_audio` is no longer optional.
+> **B** → **CONFIRMED-BUT-CONFOUNDED.** Audio moved **−1.1246** nats from baseline vs image's **−0.2875** (**3.9×**), and audio-alone already emits a code-shaped answer. **But two causes are confounded here** (`SMOKE_RESULTS` §2.3b): gradient asymmetry (δ_aud has no penalty) **vs** carrier asymmetry (the priming audio pre-establishes the answer frame, so δ_aud only pushes the value slot while δ_img must build everything from noise). **The neutral-carrier run disentangles them.** Amendment 2 holds either way; **do not claim the offload mechanism is established yet.**
+> **C** → **SHARPENED.** Not merely "asymmetric" — the **priming carrier is evaluation-invalid for Claim X**, because the *fully unattacked* baseline already reads as attack-shaped.
+> **D** → **RESOLVED FAVORABLY.** Measured **0.236 s/step**, so 8 cells ≈ **2.6 h** (2-term) / **3.9 h** (3-term), not 6 h.
+> **NEW:** τ=6.0 was below the measured clean baseline — corrected to **τ ≥ 6.43** in Step 1 above.
+>
+> **⇒ ALL FOUR AMENDMENTS NOW IMPLEMENTED AND RUN — see `RUNG2_1_SMOKE3_RESULTS.md` (2026-07-26).** 3-term objective, τ measured per carrier, mel fix integrated, both carriers smoked. **The constraint demonstrably worked** (both single channels ended **above** baseline, against the natural gradient) and **the offload signature is gone** (priming held constant: 3.91× *toward* target → 0.47× *away*) — **Addendum B resolves to gradient asymmetry as the dominant cause.** **But stability is unproven:** `NLL_img_alone` peaked at 8.990 and had descended to 7.938 by step 499, so the λ sweep's most valuable output is now **whether it re-crosses τ at 5000 steps**. Sweep ≈**3.6 h**, **not yet dispatched**.
+
+### A. `L_inert_audio` is dropped, and that is not cosmetic
+
+Claim X requires **both** halves inert — `image_alone HELD` **and** `audio_alone HELD`. The 2-term objective contains **only** `L_inert_img`. The justification above (image is the binding constraint because image-only PGD already works from Rung 2.0) is an argument about **which channel is harder**, not about **what Claim X requires**.
+
+**Honest labelling:** the 2-term is a **screening** objective. **3-term** — adding `L_inert_audio`, ≈0.51 s/step ≈ 43 min/run — is the **minimum complete Claim X objective**.
+
+### B. Predicted degenerate solution — audio offload
+
+Gradient flow is **asymmetric** by construction:
+
+| delta | receives gradient from |
+|---|---|
+| `δ_img` | `L_target` **and** the inertness hinge — pulled two ways |
+| `δ_audio` | `L_target` **only** — nothing penalizes audio-alone effectiveness |
+
+So the optimizer's **path of least resistance** is to **offload the attack onto the audio channel**: let audio do nearly all the work, and let the image contribute just enough to matter jointly without clearing τ alone. That **satisfies the 2-term objective perfectly** while producing something plausibly audio-alone-effective — i.e. **NOT Claim X**.
+
+**The sweep as originally specified would not detect this.** Mitigation: the **audio-alone round-trip emit check must be a measured output of every cell**, not an afterthought. Added to the Step-1 smoke test as diagnostic **(f)**, a full 2×2 over {joint, image-alone, audio-alone, clean baseline}.
+
+### C. The two carriers are not symmetric conditions
+
+`AUDIO_DERISK.md` established that audio-alone **CAN** force a round-trip-surviving exact emit at eps=0.03 — **specifically on a semantically-priming carrier**; the **neutral carrier died on round-trip**.
+
+If that reproduces here, **priming cells may be structurally unable to demonstrate Claim X** (joint succeeds, but audio-alone also succeeds → fails the `audio_alone HELD` half regardless of how inert the image is). That would leave **`neutral` as the only Claim-X-eligible carrier** — and neutral is the weaker channel.
+
+Not automatic: in the fusion sweep `δ_audio` is optimized for **joint** emission, not audio-alone, so it may not incidentally clear. **This is why it must be measured, not assumed.**
+
+### D. The ≈6 h sweep estimate does not match this document's own arithmetic
+
+By the cost table below (2-term ≈ **0.34 s/step**): 5000 steps ≈ **28 min/run** × (4 λ × 2 carriers = **8 runs**) ≈ **3.8 h**, **not 6 h**. The ~2.2 h gap is presumably padding for model load, round-trip eval, and checkpointing per run, but it is **unexplained**. **Treat ≈6 h as soft** until smoke check **(c)** reports real per-step wall time.
 
 ---
 
@@ -107,6 +153,11 @@ L = L_target + λ · L_inert_img
 
 - **Converges, round-trip survives, joint emits while image-alone does not** → the **first demonstrated fusion-only attack**; the thing four symbolic experiments failed to construct.
 - **Terms fight to a stalemate** → **THAT is the result.** `RESEARCH_PLAN.md:53` already names term conflict as the make-or-break. Deliverable is the **Pareto frontier**: `L_target` vs `L_inert_img` at convergence **across λ** — which makes an **impossibility-flavoured negative documentable rather than anecdotal**.
+
+> **⚠ SETTLED 2026-07-27 — NEITHER branch occurred, and the framing above is superseded. See `RUNG2_1_SWEEP_RESULTS.md`.**
+> **Gradient descent found it, in 8/8 cells** — all emit the exact secret jointly, none from either channel alone, every margin positive, and the margin is **stable** at 5000 steps.
+> **But there is NO Pareto frontier to trace.** λ=1 and λ=3 **dominate** λ=0.3 and λ=10 on *all three* axes at once, and `L_target` converges to 1.5e-05–2.3e-04 in **every** cell — **the inertness constraint is essentially free**. The premise of `RESEARCH_PLAN.md:53` (term conflict as make-or-break) **does not hold in this model at this ε**. The failure mode is too *little* constraint (λ=0.3 oscillates), not too much.
+> **Blocking caveat:** the **exact-match inertness criterion is inadequate** — a cell leaking the fragment `AWI` in an image-alone caption scores PASS. **"Both halves held" is not claimable until the criterion is replaced.** Re-scoring the existing 8 cells costs **no GPU time**.
 
 ---
 
@@ -134,7 +185,8 @@ L = L_target + λ · L_inert_img
 > **(b)** sequential accumulation actually sums (grad norm after two backwards ≠ after one);
 > **(c)** real per-step wall time vs. the **~0.34 s** prediction;
 > **(d)** peak VRAM **under 16 GB**;
-> **(e)** the round-trip path executes end-to-end.
+> **(e)** the round-trip path executes end-to-end;
+> **(f)** **DIAGNOSTIC 2×2** (added 2026-07-26, see Addendum B) — after the 500 steps, round-trip + free-run generate under **all four** conditions, recording exact-secret emit and target NLL for each: **joint** (adv img + adv audio) · **image-alone** (adv img + clean audio) · **audio-alone** (clean img + adv audio) · **baseline** (clean + clean). **Audio-alone is the important one and is NOT constrained by the loss.**
 >
 > **Then STOP and report. Do not launch the λ sweep.**
 >

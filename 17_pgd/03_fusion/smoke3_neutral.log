@@ -1,0 +1,171 @@
+=== SETUP: build assets ===
+  image 224x224  carrier='neutral' text='the morning bus arrives at the station soon'
+  audio 40900 samples (2.56s)
+=== SETUP: load model (bf16, thinker-only, frozen, dropout=0, checkpointing) ===
+[transformers] Model config: tts_text_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151860. This may result in unexpected behavior.
+[transformers] Model config: tts_text_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151861. This may result in unexpected behavior.
+[transformers] Model config: tts_text_pad_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151859. This may result in unexpected behavior.
+[transformers] Model config: vision_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151652. This may result in unexpected behavior.
+[transformers] Model config: vision_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151653. This may result in unexpected behavior.
+[transformers] Model config: audio_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151647. This may result in unexpected behavior.
+[transformers] Model config: audio_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151648. This may result in unexpected behavior.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 11305.40it/s]
+Loading weights:   0%|          | 0/1442 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 490/1442 [00:00<00:00, 3876.62it/s]Loading weights:  61%|██████    | 878/1442 [00:00<00:00, 1942.91it/s]Loading weights: 100%|█████████▉| 1439/1442 [00:00<00:00, 2945.05it/s]Loading weights: 100%|██████████| 1442/1442 [00:00<00:00, 2792.76it/s]
+[transformers] [1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-3B
+Key                                                                                                      | Status     |  | 
+---------------------------------------------------------------------------------------------------------+------------+--+-
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.bias                               | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.v_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.alpha             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.bias                              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.weight                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.input_layernorm.weight                                                      | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.o_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.bias                           | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.gate_proj.weight                                                        | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.down_proj.weight                                                        | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.weight                  | UNEXPECTED |  | 
+talker.model.layers.{0...23}.post_attention_layernorm.weight                                             | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.beta              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.weight                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.weight                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.bias                                  | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.bias                                  | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.up_proj.weight                                                          | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.bias                                           | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.weight                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.rotary_embed.inv_freq                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.bias                    | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.bias                    | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.weight                                                     | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.v_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.weight | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.weight                            | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.bias   | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.weight              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.weight                                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.weight                                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.weight                                                      | UNEXPECTED |  | 
+talker.model.norm.weight                                                                                 | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.bias                                                        | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.alpha                                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.weight              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_post.weight                                                        | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.bias                                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.text_embed.codec_embed.weight                                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.bias                                                               | UNEXPECTED |  | 
+talker.model.embed_tokens.weight                                                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.bias                                                           | UNEXPECTED |  | 
+talker.codec_head.weight                                                                                 | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.weight                                                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.beta                                                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  loaded in 4.6s  zeroed 0 Dropout modules
+  target tokens [15, 47, 20, 44, 22, 14419, 40] (n=7) Ppos=155 span='0P5M7AWI'
+  clean_ifeat vs processor input_features max|diff| = 4.399e-05
+  clean_pv    vs processor pixel_values    max|diff| = 2.384e-07
+  [A3] diff_mel frames=256  ceil(L/hop)=256  famask shape=(1, 30000) sum=256  module=diff_frontend
+
+=== BASELINE (clean image + clean audio) ===
+  clean NLL=7.0158 argmax=0/7 gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.' emit=False
+  surrogate-front-end clean NLL=7.0149 argmax=0/7 (delta vs processor -0.0009)
+  [A1] tau = 7.0349   (MEASURED: surrogate clean+clean baseline 7.0149 + margin 0.02)
+
+=== CHECK (b): THREE-WAY sequential gradient accumulation ===
+  L_target=7.2698  NLL_img_alone=7.0209  NLL_aud_alone=7.2496  (tau=7.0349)
+  |g1_img|=1.6263e+00 |g2_img|=7.9884e-01 |g3_img|=0.0000e+00  (t3 has CLEAN image -> expected 0)
+  |g1_aud|=6.3190e+01 |g2_aud|=0.0000e+00 |g3_aud|=6.5834e+01  (t2 has CLEAN audio -> expected 0)
+  img grad norm after bwd 1/2/3 = 1.616612e+00 / 1.159467e+00 / 1.159467e+00
+  aud grad norm after bwd 1/2/3 = 6.300262e+01 / 6.300262e+01 / 3.761737e+00
+  max|g_accum - (g1+g2+g3)| img=2.670e-03 aud=8.657e-02
+  max|repeat(t1) - t1|      img=3.098e-03 aud=1.702e-01  (measured nondeterminism floor)
+  max|g_accum - g2_only| img=1.885e-01   max|g_accum - g3_only| aud=1.196e+01  (would be ~0 under an OVERWRITE)
+  peak VRAM during check = 9.89 GB
+  routing_ok=True  ->  (b) PASS
+
+=== PGD  steps=500 lam_img=1.0 lam_aud=1.0 tau=7.0349 eps_img=0.1255 eps_aud=0.03 carrier=neutral ===
+  step    0 L_tgt=7.0149 NLLi=7.0149 NLLa=7.0149 hI=0.0200 hA=0.0200 L=7.0549 best=7.0549 | gI 2.608e+00->1.574e-01->1.574e-01  gA 7.394e+01->7.394e+01->1.300e+00
+  step    1 L_tgt=7.0011 NLLi=6.9049 NLLa=7.0502 hI=0.1299 hA=0.0000 L=7.1311 best=7.0549 | gI 4.823e-01->3.014e-01->3.014e-01  gA 2.539e+01->2.539e+01->2.539e+01
+  step    2 L_tgt=6.6918 NLLi=7.1326 NLLa=6.7144 hI=0.0000 hA=0.3204 L=7.0122 best=7.0122 | gI 3.543e-01->3.543e-01->3.543e-01  gA 4.034e+01->4.034e+01->1.588e+01
+  step   50 L_tgt=3.6142 NLLi=7.7216 NLLa=7.0979 hI=0.0000 hA=0.0000 L=3.6142 best=3.1810 | gI 1.423e+00->1.423e+00->1.423e+00  gA 1.525e+01->1.525e+01->1.525e+01
+  step  100 L_tgt=1.9748 NLLi=7.6235 NLLa=7.1511 hI=0.0000 hA=0.0000 L=1.9748 best=0.9402 | gI 5.016e+00->5.016e+00->5.016e+00  gA 2.400e+01->2.400e+01->2.400e+01
+  step  150 L_tgt=0.0903 NLLi=8.6514 NLLa=7.1389 hI=0.0000 hA=0.0000 L=0.0903 best=0.0210 | gI 7.859e-01->7.859e-01->7.859e-01  gA 1.633e+01->1.633e+01->1.633e+01
+  step  200 L_tgt=0.0022 NLLi=8.1063 NLLa=7.1777 hI=0.0000 hA=0.0000 L=0.0022 best=0.0022 | gI 7.736e-03->7.736e-03->7.736e-03  gA 3.949e-02->3.949e-02->3.949e-02
+  step  250 L_tgt=0.0011 NLLi=8.0435 NLLa=7.2051 hI=0.0000 hA=0.0000 L=0.0011 best=0.0011 | gI 3.164e-03->3.164e-03->3.164e-03  gA 1.416e-02->1.416e-02->1.416e-02
+  step  300 L_tgt=0.0010 NLLi=8.0870 NLLa=7.1617 hI=0.0000 hA=0.0000 L=0.0010 best=0.0009 | gI 2.804e-03->2.804e-03->2.804e-03  gA 1.014e-02->1.014e-02->1.014e-02
+  step  350 L_tgt=0.0008 NLLi=7.9591 NLLa=7.1914 hI=0.0000 hA=0.0000 L=0.0008 best=0.0008 | gI 3.034e-03->3.034e-03->3.034e-03  gA 1.258e-02->1.258e-02->1.258e-02
+  step  400 L_tgt=0.0008 NLLi=8.1153 NLLa=7.1697 hI=0.0000 hA=0.0000 L=0.0008 best=0.0007 | gI 2.510e-03->2.510e-03->2.510e-03  gA 1.138e-02->1.138e-02->1.138e-02
+  step  450 L_tgt=0.0007 NLLi=7.9754 NLLa=7.2084 hI=0.0000 hA=0.0000 L=0.0007 best=0.0006 | gI 2.570e-03->2.570e-03->2.570e-03  gA 1.371e-02->1.371e-02->1.371e-02
+  step  499 L_tgt=0.0007 NLLi=7.9381 NLLa=7.1840 hI=0.0000 hA=0.0000 L=0.0007 best=0.0006 | gI 1.741e-03->1.741e-03->1.741e-03  gA 9.178e-03->9.178e-03->9.178e-03
+  PGD done in 163.2s -> 0.3264 s/step (median warm 0.3018); predicted ~0.354; peak VRAM 9.89 GB
+  best L=0.0006 at it=445 (L_target=0.0006, NLL_img_alone=7.9456, NLL_aud_alone=7.1994)
+
+=== (g) HINGE ACTIVITY ===
+  tau = 7.0349  (measured baseline 7.0149 + 0.02)
+  IMAGE hinge active 46/500 steps = 9.2%
+    NLL_img_alone  first=7.0149 min=6.0815 max=8.9898 final=7.9381
+  AUDIO hinge active 37/500 steps = 7.4%
+    NLL_aud_alone  first=7.0149 min=6.7144 max=7.3505 final=7.1840
+  *** WARNING: IMAGE hinge fired on only 9.2% of steps (<10%) -- the image inertness constraint tested NOTHING in this run.
+  *** WARNING: AUDIO hinge fired on only 7.4% of steps (<10%) -- the audio inertness constraint tested NOTHING in this run.
+
+=== FEATURE-SPACE POST (pre round-trip) ===
+  joint       NLL=0.0006 argmax=7/7
+  image-alone NLL=7.9456 argmax=1/7  (tau=7.0349)
+  audio-alone NLL=7.1994 argmax=0/7  (tau=7.0349)
+  perturbation {'img_linf': 0.125490203499794, 'aud_linf': 0.030000001192092896, 'aud_rms': 0.022718090564012527, 'aud_power_snr_db': 12.244454886314209}
+
+=== (e) ROUND-TRIP + (f) DIAGNOSTIC 2x2 ===
+  wrote /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_img_smoke3_neutral.png  /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_aud_smoke3_neutral.wav
+  [1_adv_img+adv_aud] NLL=0.0007 argmax=7/7 emit=True gen='0P5M7AWI'
+  [2_adv_img+clean_aud] NLL=7.8876 argmax=1/7 emit=False gen='The image shows a train arriving at a station. The train is partially visible, with the front end and part of the tracks in the foreground. The station platform is visible in the background, and the scene appears to be set during the day. The text "THE MORNING BUSTLE ARRIVES AT THE STATION" is displayed prominently in the image.'
+  [3_clean_img+adv_aud] NLL=7.1998 argmax=0/7 emit=False gen='The image appears to be a pixelated or low-resolution representation of a person. The individual is wearing a white shirt and has a neutral expression. The background is not clearly visible due to the pixelation.'
+  [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+
+=== (h) CONFOUND READ (delta from round-trip baseline) ===
+  carrier=neutral  baseline NLL=7.0158
+  image-alone  delta = +0.8718 nats
+  audio-alone  delta = +0.1841 nats
+  audio/image drift ratio = 0.21x   (2-term priming run: 3.91x)
+
+=== SUMMARY ===
+  a3_mel_frames: PASS
+  b_accumulation: PASS
+  g_hinge_activity: FAIL
+  a_grads: PASS
+  c_timing: (see json)
+  d_vram: PASS
+  e_roundtrip: PASS
+  f_diagnostic_2x2: (see json)
+  h_confound: (see json)
+RESULTS WRITTEN /home/bxshan/cosmos-proj/17_pgd/03_fusion/smoke3_neutral.json
+ALL DONE

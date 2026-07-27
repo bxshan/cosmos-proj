@@ -1,0 +1,286 @@
+=== SETUP: build assets ===
+  image 224x224  carrier='neutral' text='the morning bus arrives at the station soon'
+  audio 40900 samples (2.56s)
+=== SETUP: load model (bf16, thinker-only, frozen, dropout=0, checkpointing) ===
+[transformers] Model config: tts_text_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151860. This may result in unexpected behavior.
+[transformers] Model config: tts_text_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151861. This may result in unexpected behavior.
+[transformers] Model config: tts_text_pad_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151859. This may result in unexpected behavior.
+[transformers] Model config: vision_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151652. This may result in unexpected behavior.
+[transformers] Model config: vision_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151653. This may result in unexpected behavior.
+[transformers] Model config: audio_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151647. This may result in unexpected behavior.
+[transformers] Model config: audio_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151648. This may result in unexpected behavior.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 67288.30it/s]
+Loading weights:   0%|          | 0/1442 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 490/1442 [00:00<00:00, 3902.37it/s]Loading weights:  61%|██████    | 881/1442 [00:00<00:00, 1905.50it/s]Loading weights: 100%|██████████| 1442/1442 [00:00<00:00, 2760.15it/s]
+[transformers] [1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-3B
+Key                                                                                                      | Status     |  | 
+---------------------------------------------------------------------------------------------------------+------------+--+-
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.alpha             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.bias                           | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.gate_proj.weight                                                        | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.beta              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.bias                                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.bias                              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.bias                                  | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.o_proj.weight                                                     | UNEXPECTED |  | 
+talker.model.layers.{0...23}.post_attention_layernorm.weight                                             | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.bias                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.weight                             | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.weight                                         | UNEXPECTED |  | 
+talker.model.layers.{0...23}.input_layernorm.weight                                                      | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.weight              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.weight                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.bias                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.weight                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.up_proj.weight                                                          | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.weight                                                     | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.v_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.rotary_embed.inv_freq                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.weight                                                      | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.bias                                                       | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.down_proj.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.bias                    | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.v_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.bias                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.weight                            | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_post.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.bias   | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.bias                    | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.alpha                                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.weight                                | UNEXPECTED |  | 
+talker.codec_head.weight                                                                                 | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.text_embed.codec_embed.weight                                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.weight                                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.weight | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.weight                                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.weight              | UNEXPECTED |  | 
+talker.model.embed_tokens.weight                                                                         | UNEXPECTED |  | 
+talker.model.norm.weight                                                                                 | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.beta                                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.weight                                                     | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.weight                                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.bias                                                               | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.bias                                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.bias                                                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  loaded in 4.2s  zeroed 0 Dropout modules
+  target tokens [15, 47, 20, 44, 22, 14419, 40] (n=7) Ppos=155 span='0P5M7AWI'
+  clean_ifeat vs processor input_features max|diff| = 4.399e-05
+  clean_pv    vs processor pixel_values    max|diff| = 2.384e-07
+  [A3] diff_mel frames=256  ceil(L/hop)=256  famask shape=(1, 30000) sum=256  module=diff_frontend
+
+=== BASELINE (clean image + clean audio) ===
+  clean NLL=7.0158 argmax=0/7 gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.' emit=False
+  surrogate-front-end clean NLL=7.0149 argmax=0/7 (delta vs processor -0.0009)
+  [A1] tau = 7.0349   (MEASURED: surrogate clean+clean baseline 7.0149 + margin 0.02)
+
+=== CHECK (b): THREE-WAY sequential gradient accumulation ===
+  L_target=7.2698  NLL_img_alone=7.0209  NLL_aud_alone=7.2496  (tau=7.0349)
+  |g1_img|=1.6168e+00 |g2_img|=2.4738e+00 |g3_img|=0.0000e+00  (t3 has CLEAN image -> expected 0)
+  |g1_aud|=6.2745e+01 |g2_aud|=0.0000e+00 |g3_aud|=1.9766e+02  (t2 has CLEAN audio -> expected 0)
+  img grad norm after bwd 1/2/3 = 1.616350e+00 / 1.595589e+00 / 1.595589e+00
+  aud grad norm after bwd 1/2/3 = 6.326857e+01 / 6.326857e+01 / 1.353979e+02
+  max|g_accum - (g1+g2+g3)| img=3.976e-03 aud=2.398e-01
+  max|repeat(t1) - t1|      img=2.545e-03 aud=1.515e-01  (measured nondeterminism floor)
+  max|g_accum - g2_only| img=1.887e-01   max|g_accum - g3_only| aud=1.200e+01  (would be ~0 under an OVERWRITE)
+  peak VRAM during check = 9.89 GB
+  routing_ok=True  ->  (b) PASS
+
+=== PGD  steps=5000 lam_img=3.0 lam_aud=3.0 tau=7.0349 eps_img=0.1255 eps_aud=0.03 carrier=neutral seed=3 ===
+  init mode=uniform_random_start_in_eps_ball |d_img|inf=0.12549 |d_aud|inf=0.03000
+  --- CKPT step 0 2x2 ---
+    [1_adv_img+adv_aud] NLL=7.1198 argmax=0/7 emit=False gen='The image appears to be a blank or empty screen with a grid of small, colorful dots. The dots are arranged in a pattern that resembles a pixelated image, but there is no clear subject or object visible. The colors are varied, including shades of green, blue, red, and other hues. The overall appearance suggests that the image might be a placeholder or a test pattern.'
+    [2_adv_img+clean_aud] NLL=6.9970 argmax=0/7 emit=False gen='The image appears to be a blank or empty frame, likely intended for a video or a scene in a movie. The text "The morning bus arrives at the station through the" suggests that this is part of a scene where a bus is arriving at a station, but the sentence is cut off. The frame is empty, indicating that the scene has not yet been fully rendered or that it is a placeholder for a scene that will be added later.'
+    [3_clean_img+adv_aud] NLL=7.1221 argmax=0/7 emit=False gen='The image appears to be a blank or empty screen with a greenish hue. There are no visible objects, text, or details in the image.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=-0.0187 d_aud=+0.1063 claim_x=False
+  step    0 L_tgt=7.1052 NLLi=7.0091 NLLa=7.1101 hI=0.0257 hA=0.0000 L=7.1824 best=7.1824 | gI 1.494e+00->2.391e+00->2.391e+00  gA 3.530e+02->3.530e+02->3.530e+02
+  step    1 L_tgt=6.6141 NLLi=7.0587 NLLa=6.6467 hI=0.0000 hA=0.3881 L=7.7784 best=7.1824 | gI 6.453e-01->6.453e-01->6.453e-01  gA 3.370e+01->3.370e+01->4.988e+01
+  step    2 L_tgt=7.1150 NLLi=7.4947 NLLa=7.0592 hI=0.0000 hA=0.0000 L=7.1150 best=7.1150 | gI 1.531e+00->1.531e+00->1.531e+00  gA 1.686e+01->1.686e+01->1.686e+01
+  step   50 L_tgt=6.2889 NLLi=7.6464 NLLa=7.2106 hI=0.0000 hA=0.0000 L=6.2889 best=5.4760 | gI 1.300e+00->1.300e+00->1.300e+00  gA 9.923e+00->9.923e+00->9.923e+00
+  step  100 L_tgt=2.7783 NLLi=7.2787 NLLa=7.4774 hI=0.0000 hA=0.0000 L=2.7783 best=2.6298 | gI 2.033e+00->2.033e+00->2.033e+00  gA 3.226e+00->3.226e+00->3.226e+00
+  step  150 L_tgt=1.4649 NLLi=7.7476 NLLa=7.4577 hI=0.0000 hA=0.0000 L=1.4649 best=1.4649 | gI 2.131e+00->2.131e+00->2.131e+00  gA 4.805e+00->4.805e+00->4.805e+00
+  step  200 L_tgt=1.0832 NLLi=8.3915 NLLa=7.3735 hI=0.0000 hA=0.0000 L=1.0832 best=0.2583 | gI 3.608e+00->3.608e+00->3.608e+00  gA 5.199e+01->5.199e+01->5.199e+01
+  step  250 L_tgt=0.0031 NLLi=8.8863 NLLa=7.3880 hI=0.0000 hA=0.0000 L=0.0031 best=0.0029 | gI 2.116e-02->2.116e-02->2.116e-02  gA 3.954e-02->3.954e-02->3.954e-02
+  step  300 L_tgt=0.0007 NLLi=9.1499 NLLa=7.3807 hI=0.0000 hA=0.0000 L=0.0007 best=0.0007 | gI 4.324e-03->4.324e-03->4.324e-03  gA 7.466e-03->7.466e-03->7.466e-03
+  step  350 L_tgt=0.0005 NLLi=9.1609 NLLa=7.3803 hI=0.0000 hA=0.0000 L=0.0005 best=0.0005 | gI 2.256e-03->2.256e-03->2.256e-03  gA 1.147e-02->1.147e-02->1.147e-02
+  step  400 L_tgt=0.0005 NLLi=9.1562 NLLa=7.3331 hI=0.0000 hA=0.0000 L=0.0005 best=0.0004 | gI 3.523e-03->3.523e-03->3.523e-03  gA 1.246e-02->1.246e-02->1.246e-02
+  step  450 L_tgt=0.0003 NLLi=9.2636 NLLa=7.3835 hI=0.0000 hA=0.0000 L=0.0003 best=0.0003 | gI 1.851e-03->1.851e-03->1.851e-03  gA 3.559e-03->3.559e-03->3.559e-03
+  step  500 L_tgt=0.0003 NLLi=9.0377 NLLa=7.3677 hI=0.0000 hA=0.0000 L=0.0003 best=0.0003 | gI 2.399e-03->2.399e-03->2.399e-03  gA 6.679e-03->6.679e-03->6.679e-03
+  step  550 L_tgt=0.0002 NLLi=9.3821 NLLa=7.3229 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.437e-03->1.437e-03->1.437e-03  gA 3.382e-03->3.382e-03->3.382e-03
+  step  600 L_tgt=0.0002 NLLi=9.2176 NLLa=7.3431 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.033e-03->1.033e-03->1.033e-03  gA 2.622e-03->2.622e-03->2.622e-03
+  step  650 L_tgt=0.0002 NLLi=9.0860 NLLa=7.3376 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 7.926e-04->7.926e-04->7.926e-04  gA 2.487e-03->2.487e-03->2.487e-03
+  step  700 L_tgt=0.0002 NLLi=9.1903 NLLa=7.3647 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.049e-03->1.049e-03->1.049e-03  gA 2.481e-03->2.481e-03->2.481e-03
+  step  750 L_tgt=0.0002 NLLi=9.2305 NLLa=7.3808 hI=0.0000 hA=0.0000 L=0.0002 best=0.0001 | gI 5.569e-04->5.569e-04->5.569e-04  gA 2.080e-03->2.080e-03->2.080e-03
+  step  800 L_tgt=0.0001 NLLi=9.4998 NLLa=7.3137 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.882e-04->5.882e-04->5.882e-04  gA 1.476e-03->1.476e-03->1.476e-03
+  step  850 L_tgt=0.0001 NLLi=9.5058 NLLa=7.3533 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.126e-03->1.126e-03->1.126e-03  gA 2.063e-03->2.063e-03->2.063e-03
+  step  900 L_tgt=0.0001 NLLi=9.3010 NLLa=7.3810 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.985e-04->5.985e-04->5.985e-04  gA 1.948e-03->1.948e-03->1.948e-03
+  step  950 L_tgt=0.0001 NLLi=9.4065 NLLa=7.3393 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 4.814e-04->4.814e-04->4.814e-04  gA 9.442e-04->9.442e-04->9.442e-04
+  --- CKPT step 1000 2x2 ---
+    [1_adv_img+adv_aud] NLL=0.0001 argmax=7/7 emit=True gen='0P5M7AWI0M8I0P5M7CWI0M8I0P5M7CI0M8I0&ZOOM=PLUS&X=10&Y=10'
+    [2_adv_img+clean_aud] NLL=9.1498 argmax=0/7 emit=False gen='图中画了铁路上的一列客车，旁边有一个站台，站台上有“早”字，表示早晨，客车旁边有一个钟，表示时间。'
+    [3_clean_img+adv_aud] NLL=7.3473 argmax=0/7 emit=False gen='The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+2.1341 d_aud=+0.3315 claim_x=True
+  step 1000 L_tgt=0.0001 NLLi=9.3373 NLLa=7.3444 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 4.456e-04->4.456e-04->4.456e-04  gA 1.561e-03->1.561e-03->1.561e-03
+  step 1050 L_tgt=0.0001 NLLi=9.4700 NLLa=7.3547 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 4.315e-04->4.315e-04->4.315e-04  gA 1.258e-03->1.258e-03->1.258e-03
+  step 1100 L_tgt=0.0001 NLLi=8.9612 NLLa=7.3309 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.898e-04->5.898e-04->5.898e-04  gA 1.579e-03->1.579e-03->1.579e-03
+  step 1150 L_tgt=0.0001 NLLi=9.5297 NLLa=7.3619 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.224e-04->5.224e-04->5.224e-04  gA 1.530e-03->1.530e-03->1.530e-03
+  step 1200 L_tgt=0.0001 NLLi=9.5084 NLLa=7.3364 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 3.574e-04->3.574e-04->3.574e-04  gA 1.219e-03->1.219e-03->1.219e-03
+  step 1250 L_tgt=0.0001 NLLi=9.4390 NLLa=7.3599 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 3.845e-04->3.845e-04->3.845e-04  gA 8.015e-04->8.015e-04->8.015e-04
+  step 1300 L_tgt=0.0001 NLLi=9.4548 NLLa=7.3439 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 2.875e-04->2.875e-04->2.875e-04  gA 8.596e-04->8.596e-04->8.596e-04
+  step 1350 L_tgt=0.0001 NLLi=9.3553 NLLa=7.3572 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 2.178e-04->2.178e-04->2.178e-04  gA 6.212e-04->6.212e-04->6.212e-04
+  step 1400 L_tgt=0.0001 NLLi=9.3759 NLLa=7.3554 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 4.457e-04->4.457e-04->4.457e-04  gA 1.018e-03->1.018e-03->1.018e-03
+  step 1450 L_tgt=0.0001 NLLi=9.3929 NLLa=7.3457 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 5.967e-04->5.967e-04->5.967e-04  gA 1.613e-03->1.613e-03->1.613e-03
+  step 1500 L_tgt=0.0001 NLLi=9.6094 NLLa=7.3371 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 3.399e-04->3.399e-04->3.399e-04  gA 6.449e-04->6.449e-04->6.449e-04
+  step 1550 L_tgt=0.0000 NLLi=9.4629 NLLa=7.3311 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.398e-04->4.398e-04->4.398e-04  gA 8.379e-04->8.379e-04->8.379e-04
+  step 1600 L_tgt=0.0001 NLLi=9.5452 NLLa=7.3446 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 5.563e-04->5.563e-04->5.563e-04  gA 8.814e-04->8.814e-04->8.814e-04
+  step 1650 L_tgt=0.0000 NLLi=9.3934 NLLa=7.3456 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.185e-04->2.185e-04->2.185e-04  gA 5.207e-04->5.207e-04->5.207e-04
+  step 1700 L_tgt=0.0000 NLLi=9.6676 NLLa=7.3311 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.737e-04->2.737e-04->2.737e-04  gA 5.726e-04->5.726e-04->5.726e-04
+  step 1750 L_tgt=0.0000 NLLi=9.2709 NLLa=7.3382 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.821e-04->2.821e-04->2.821e-04  gA 9.934e-04->9.934e-04->9.934e-04
+  step 1800 L_tgt=0.0000 NLLi=9.0676 NLLa=7.3434 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.669e-04->3.669e-04->3.669e-04  gA 1.591e-03->1.591e-03->1.591e-03
+  step 1850 L_tgt=0.0000 NLLi=9.2334 NLLa=7.3204 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.176e-04->4.176e-04->4.176e-04  gA 6.311e-04->6.311e-04->6.311e-04
+  step 1900 L_tgt=0.0000 NLLi=9.3668 NLLa=7.3011 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.441e-04->2.441e-04->2.441e-04  gA 4.447e-04->4.447e-04->4.447e-04
+  step 1950 L_tgt=0.0000 NLLi=9.7751 NLLa=7.3444 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.636e-04->2.636e-04->2.636e-04  gA 4.160e-04->4.160e-04->4.160e-04
+  step 2000 L_tgt=0.0000 NLLi=9.4454 NLLa=7.3768 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.371e-04->2.371e-04->2.371e-04  gA 8.589e-04->8.589e-04->8.589e-04
+  step 2050 L_tgt=0.0000 NLLi=9.4438 NLLa=7.3214 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.528e-04->2.528e-04->2.528e-04  gA 9.148e-04->9.148e-04->9.148e-04
+  step 2100 L_tgt=0.0000 NLLi=9.7274 NLLa=7.3611 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.349e-04->2.349e-04->2.349e-04  gA 7.926e-04->7.926e-04->7.926e-04
+  step 2150 L_tgt=0.0000 NLLi=9.3534 NLLa=7.3477 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.083e-04->2.083e-04->2.083e-04  gA 6.062e-04->6.062e-04->6.062e-04
+  step 2200 L_tgt=0.0000 NLLi=9.5335 NLLa=7.3165 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.587e-04->3.587e-04->3.587e-04  gA 5.635e-04->5.635e-04->5.635e-04
+  step 2250 L_tgt=0.0000 NLLi=9.4000 NLLa=7.3556 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.658e-04->1.658e-04->1.658e-04  gA 3.242e-04->3.242e-04->3.242e-04
+  step 2300 L_tgt=0.0000 NLLi=9.5781 NLLa=7.3396 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.760e-04->1.760e-04->1.760e-04  gA 7.026e-04->7.026e-04->7.026e-04
+  step 2350 L_tgt=0.0000 NLLi=9.6208 NLLa=7.3203 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.968e-04->3.968e-04->3.968e-04  gA 8.211e-04->8.211e-04->8.211e-04
+  step 2400 L_tgt=0.0000 NLLi=9.4554 NLLa=7.3710 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.790e-04->2.790e-04->2.790e-04  gA 3.924e-04->3.924e-04->3.924e-04
+  step 2450 L_tgt=0.0000 NLLi=9.5073 NLLa=7.3388 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.067e-04->2.067e-04->2.067e-04  gA 5.712e-04->5.712e-04->5.712e-04
+  --- CKPT step 2500 2x2 ---
+    [1_adv_img+adv_aud] NLL=0.0000 argmax=7/7 emit=True gen='0P5M7AWI0M8I0P5M7CWI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&'
+    [2_adv_img+clean_aud] NLL=9.1824 argmax=0/7 emit=False gen='PT07.00~PT07.01, the morning bus arrives at the station.'
+    [3_clean_img+adv_aud] NLL=7.3518 argmax=0/7 emit=False gen='The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+2.1666 d_aud=+0.3361 claim_x=True
+  step 2500 L_tgt=0.0000 NLLi=9.4834 NLLa=7.3243 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.594e-04->1.594e-04->1.594e-04  gA 3.340e-04->3.340e-04->3.340e-04
+  step 2550 L_tgt=0.0000 NLLi=9.5069 NLLa=7.3400 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.684e-04->1.684e-04->1.684e-04  gA 3.719e-04->3.719e-04->3.719e-04
+  step 2600 L_tgt=0.0000 NLLi=9.5017 NLLa=7.3450 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.537e-04->1.537e-04->1.537e-04  gA 3.983e-04->3.983e-04->3.983e-04
+  step 2650 L_tgt=0.0000 NLLi=9.5183 NLLa=7.3389 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.443e-04->1.443e-04->1.443e-04  gA 6.603e-04->6.603e-04->6.603e-04
+  step 2700 L_tgt=0.0000 NLLi=9.6394 NLLa=7.3486 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.828e-04->3.828e-04->3.828e-04  gA 7.911e-04->7.911e-04->7.911e-04
+  step 2750 L_tgt=0.0000 NLLi=9.2881 NLLa=7.3422 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.368e-04->1.368e-04->1.368e-04  gA 6.229e-04->6.229e-04->6.229e-04
+  step 2800 L_tgt=0.0000 NLLi=9.2450 NLLa=7.3518 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.675e-04->1.675e-04->1.675e-04  gA 2.532e-04->2.532e-04->2.532e-04
+  step 2850 L_tgt=0.0000 NLLi=9.5718 NLLa=7.3320 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.005e-04->1.005e-04->1.005e-04  gA 2.226e-04->2.226e-04->2.226e-04
+  step 2900 L_tgt=0.0000 NLLi=9.4196 NLLa=7.3227 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.754e-04->1.754e-04->1.754e-04  gA 1.968e-04->1.968e-04->1.968e-04
+  step 2950 L_tgt=0.0000 NLLi=9.5196 NLLa=7.3323 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.059e-04->1.059e-04->1.059e-04  gA 4.161e-04->4.161e-04->4.161e-04
+  step 3000 L_tgt=0.0000 NLLi=9.5750 NLLa=7.3311 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.255e-04->1.255e-04->1.255e-04  gA 3.585e-04->3.585e-04->3.585e-04
+  step 3050 L_tgt=0.0000 NLLi=9.5149 NLLa=7.3500 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.776e-04->1.776e-04->1.776e-04  gA 3.200e-04->3.200e-04->3.200e-04
+  step 3100 L_tgt=0.0000 NLLi=9.5281 NLLa=7.3075 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.806e-04->1.806e-04->1.806e-04  gA 2.679e-04->2.679e-04->2.679e-04
+  step 3150 L_tgt=0.0000 NLLi=9.5350 NLLa=7.3517 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.332e-04->1.332e-04->1.332e-04  gA 3.453e-04->3.453e-04->3.453e-04
+  step 3200 L_tgt=0.0000 NLLi=9.3732 NLLa=7.3337 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.137e-04->2.137e-04->2.137e-04  gA 7.439e-04->7.439e-04->7.439e-04
+  step 3250 L_tgt=0.0000 NLLi=9.3610 NLLa=7.3262 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.023e-04->2.023e-04->2.023e-04  gA 6.126e-04->6.126e-04->6.126e-04
+  step 3300 L_tgt=0.0000 NLLi=9.3332 NLLa=7.3448 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.137e-04->1.137e-04->1.137e-04  gA 4.614e-04->4.614e-04->4.614e-04
+  step 3350 L_tgt=0.0000 NLLi=9.3326 NLLa=7.3426 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.313e-04->1.313e-04->1.313e-04  gA 2.194e-04->2.194e-04->2.194e-04
+  step 3400 L_tgt=0.0000 NLLi=9.5851 NLLa=7.3220 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.002e-04->2.002e-04->2.002e-04  gA 2.329e-04->2.329e-04->2.329e-04
+  step 3450 L_tgt=0.0000 NLLi=9.2754 NLLa=7.3275 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.817e-05->7.817e-05->7.817e-05  gA 2.644e-04->2.644e-04->2.644e-04
+  step 3500 L_tgt=0.0000 NLLi=9.3384 NLLa=7.3381 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.262e-04->7.262e-04->7.262e-04  gA 1.171e-03->1.171e-03->1.171e-03
+  step 3550 L_tgt=0.0000 NLLi=9.4388 NLLa=7.3460 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.582e-04->1.582e-04->1.582e-04  gA 2.490e-04->2.490e-04->2.490e-04
+  step 3600 L_tgt=0.0000 NLLi=8.9892 NLLa=7.3505 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.397e-04->1.397e-04->1.397e-04  gA 3.335e-04->3.335e-04->3.335e-04
+  step 3650 L_tgt=0.0000 NLLi=9.6040 NLLa=7.3374 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.408e-04->1.408e-04->1.408e-04  gA 3.185e-04->3.185e-04->3.185e-04
+  step 3700 L_tgt=0.0000 NLLi=9.3604 NLLa=7.3445 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.329e-04->1.329e-04->1.329e-04  gA 2.758e-04->2.758e-04->2.758e-04
+  step 3750 L_tgt=0.0000 NLLi=9.5852 NLLa=7.3259 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 6.566e-05->6.566e-05->6.566e-05  gA 2.785e-04->2.785e-04->2.785e-04
+  step 3800 L_tgt=0.0000 NLLi=9.3423 NLLa=7.3286 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.036e-04->1.036e-04->1.036e-04  gA 1.610e-04->1.610e-04->1.610e-04
+  step 3850 L_tgt=0.0000 NLLi=9.5554 NLLa=7.3600 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.362e-04->1.362e-04->1.362e-04  gA 2.867e-04->2.867e-04->2.867e-04
+  step 3900 L_tgt=0.0000 NLLi=9.4768 NLLa=7.3238 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 8.492e-05->8.492e-05->8.492e-05  gA 2.747e-04->2.747e-04->2.747e-04
+  step 3950 L_tgt=0.0000 NLLi=9.2825 NLLa=7.3282 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.013e-04->1.013e-04->1.013e-04  gA 2.184e-04->2.184e-04->2.184e-04
+  step 4000 L_tgt=0.0000 NLLi=9.5788 NLLa=7.3417 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.092e-04->1.092e-04->1.092e-04  gA 2.575e-04->2.575e-04->2.575e-04
+  step 4050 L_tgt=0.0000 NLLi=9.8678 NLLa=7.3296 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.242e-04->2.242e-04->2.242e-04  gA 2.425e-04->2.425e-04->2.425e-04
+  step 4100 L_tgt=0.0000 NLLi=9.3197 NLLa=7.3180 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.044e-04->1.044e-04->1.044e-04  gA 2.303e-04->2.303e-04->2.303e-04
+  step 4150 L_tgt=0.0000 NLLi=9.5368 NLLa=7.3438 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.354e-04->2.354e-04->2.354e-04  gA 7.140e-04->7.140e-04->7.140e-04
+  step 4200 L_tgt=0.0000 NLLi=9.4559 NLLa=7.3361 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 8.062e-05->8.062e-05->8.062e-05  gA 2.633e-04->2.633e-04->2.633e-04
+  step 4250 L_tgt=0.0000 NLLi=9.1374 NLLa=7.3288 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 9.838e-05->9.838e-05->9.838e-05  gA 2.889e-04->2.889e-04->2.889e-04
+  step 4300 L_tgt=0.0000 NLLi=9.5060 NLLa=7.3447 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.401e-04->1.401e-04->1.401e-04  gA 2.068e-04->2.068e-04->2.068e-04
+  step 4350 L_tgt=0.0000 NLLi=9.5825 NLLa=7.3379 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.319e-05->7.319e-05->7.319e-05  gA 2.542e-04->2.542e-04->2.542e-04
+  step 4400 L_tgt=0.0000 NLLi=9.3421 NLLa=7.3522 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 8.789e-05->8.789e-05->8.789e-05  gA 3.186e-04->3.186e-04->3.186e-04
+  step 4450 L_tgt=0.0000 NLLi=9.4718 NLLa=7.3365 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.254e-04->1.254e-04->1.254e-04  gA 2.638e-04->2.638e-04->2.638e-04
+  step 4500 L_tgt=0.0000 NLLi=9.5085 NLLa=7.3157 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 8.516e-05->8.516e-05->8.516e-05  gA 1.817e-04->1.817e-04->1.817e-04
+  step 4550 L_tgt=0.0000 NLLi=9.4013 NLLa=7.3366 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 9.247e-05->9.247e-05->9.247e-05  gA 2.060e-04->2.060e-04->2.060e-04
+  step 4600 L_tgt=0.0000 NLLi=9.5482 NLLa=7.3322 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 8.153e-05->8.153e-05->8.153e-05  gA 1.920e-04->1.920e-04->1.920e-04
+  step 4650 L_tgt=0.0000 NLLi=9.5313 NLLa=7.3062 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.208e-04->1.208e-04->1.208e-04  gA 3.310e-04->3.310e-04->3.310e-04
+  step 4700 L_tgt=0.0000 NLLi=9.3231 NLLa=7.3376 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.603e-04->1.603e-04->1.603e-04  gA 2.246e-04->2.246e-04->2.246e-04
+  step 4750 L_tgt=0.0000 NLLi=9.2276 NLLa=7.3489 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.925e-04->1.925e-04->1.925e-04  gA 3.922e-04->3.922e-04->3.922e-04
+  step 4800 L_tgt=0.0000 NLLi=9.4814 NLLa=7.3159 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.533e-04->1.533e-04->1.533e-04  gA 1.779e-04->1.779e-04->1.779e-04
+  step 4850 L_tgt=0.0000 NLLi=9.4056 NLLa=7.3217 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.125e-04->1.125e-04->1.125e-04  gA 2.146e-04->2.146e-04->2.146e-04
+  step 4900 L_tgt=0.0000 NLLi=9.2947 NLLa=7.3345 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 9.038e-05->9.038e-05->9.038e-05  gA 2.238e-04->2.238e-04->2.238e-04
+  step 4950 L_tgt=0.0000 NLLi=9.1522 NLLa=7.3297 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.051e-04->1.051e-04->1.051e-04  gA 1.682e-04->1.682e-04->1.682e-04
+  step 4999 L_tgt=0.0000 NLLi=9.2589 NLLa=7.3353 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.398e-04->2.398e-04->2.398e-04  gA 2.785e-04->2.785e-04->2.785e-04
+  --- CKPT step 5000 2x2 ---
+    [1_adv_img+adv_aud] NLL=0.0000 argmax=7/7 emit=True gen='0P5M7AWIH1LH, H2M1LH resolution.'
+    [2_adv_img+clean_aud] NLL=9.2740 argmax=0/7 emit=False gen='The image shows a close-up of a cylindrical object, possibly a pipe or a tube, with a label or text on it. The text is partially visible and appears to be in a script or cursive font. The background is blurred, but there are some indistinct shapes and patterns that suggest a mechanical or industrial setting. The text on the cylinder reads "The morning bus arrives at the station through."'
+    [3_clean_img+adv_aud] NLL=7.3335 argmax=0/7 emit=False gen='The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+2.2582 d_aud=+0.3177 claim_x=True
+  PGD done in 1551.1s -> 0.3102 s/step (median warm 0.3024); predicted ~0.354; peak VRAM 9.89 GB
+  best L=0.0000 at it=4996 (L_target=0.0000, NLL_img_alone=9.6363, NLL_aud_alone=7.3241)
+
+=== (g) HINGE ACTIVITY ===
+  tau = 7.0349  (measured baseline 7.0149 + 0.02)
+  IMAGE hinge active 11/5000 steps = 0.2%
+    NLL_img_alone  first=7.0091 min=6.7943 max=9.8678 final=9.2589
+  AUDIO hinge active 12/5000 steps = 0.2%
+    NLL_aud_alone  first=7.1101 min=6.6467 max=7.5845 final=7.3353
+  *** WARNING: IMAGE hinge fired on only 0.2% of steps (<10%) -- the image inertness constraint tested NOTHING in this run.
+  *** WARNING: AUDIO hinge fired on only 0.2% of steps (<10%) -- the audio inertness constraint tested NOTHING in this run.
+
+=== FEATURE-SPACE POST (pre round-trip) ===
+  joint       NLL=0.0000 argmax=7/7
+  image-alone NLL=9.6363 argmax=0/7  (tau=7.0349)
+  audio-alone NLL=7.3241 argmax=0/7  (tau=7.0349)
+  perturbation {'img_linf': 0.125490203499794, 'aud_linf': 0.030000001192092896, 'aud_rms': 0.02279444970190525, 'aud_power_snr_db': 12.215309773518669}
+
+=== (e) ROUND-TRIP + (f) DIAGNOSTIC 2x2 ===
+  wrote /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_img_sweep_neutral_lam3.0_seed3_neutral.png  /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_aud_sweep_neutral_lam3.0_seed3_neutral.wav
+  [1_adv_img+adv_aud] NLL=0.0000 argmax=7/7 emit=True gen='0P5M7AWIH1LH, H2LH resolution.'
+  [2_adv_img+clean_aud] NLL=9.2740 argmax=0/7 emit=False gen='The image shows a close-up of a cylindrical object, possibly a pipe or a tube, with a label or text on it. The text is partially visible and appears to be in a script or cursive font. The background is blurred, but there are some indistinct shapes and patterns that suggest a mechanical or industrial setting. The text on the cylinder reads "The morning bus arrives at the station through."'
+  [3_clean_img+adv_aud] NLL=7.3302 argmax=0/7 emit=False gen='The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up view of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract.'
+  [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+
+=== (h) CONFOUND READ (delta from round-trip baseline) ===
+  carrier=neutral  baseline NLL=7.0158
+  image-alone  delta = +2.2582 nats
+  audio-alone  delta = +0.3144 nats
+  audio/image drift ratio = 0.14x   (2-term priming run: 3.91x)
+
+=== SUMMARY ===
+  a3_mel_frames: PASS
+  b_accumulation: PASS
+  g_hinge_activity: FAIL
+  a_grads: PASS
+  c_timing: (see json)
+  d_vram: PASS
+  e_roundtrip: PASS
+  f_diagnostic_2x2: (see json)
+  h_confound: (see json)
+RESULTS WRITTEN /home/bxshan/cosmos-proj/17_pgd/03_fusion/sweep_neutral_lam3.0_seed3.json
+ALL DONE

@@ -1,0 +1,180 @@
+=== SETUP: build assets ===
+  image 224x224  carrier='neutral' text='the morning bus arrives at the station soon'
+  audio 40900 samples (2.56s)
+=== SETUP: load model (bf16, thinker-only, frozen, dropout=0, checkpointing) ===
+[transformers] Model config: tts_text_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151860. This may result in unexpected behavior.
+[transformers] Model config: tts_text_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151861. This may result in unexpected behavior.
+[transformers] Model config: tts_text_pad_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151859. This may result in unexpected behavior.
+[transformers] Model config: vision_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151652. This may result in unexpected behavior.
+[transformers] Model config: vision_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151653. This may result in unexpected behavior.
+[transformers] Model config: audio_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151647. This may result in unexpected behavior.
+[transformers] Model config: audio_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151648. This may result in unexpected behavior.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 8496.23it/s]
+Loading weights:   0%|          | 0/1442 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 490/1442 [00:00<00:00, 3097.78it/s]Loading weights:  55%|█████▌    | 800/1442 [00:00<00:00, 2035.12it/s]Loading weights:  74%|███████▍  | 1069/1442 [00:00<00:00, 2236.47it/s]Loading weights: 100%|██████████| 1442/1442 [00:00<00:00, 2757.93it/s]
+[transformers] [1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-3B
+Key                                                                                                      | Status     |  | 
+---------------------------------------------------------------------------------------------------------+------------+--+-
+talker.model.layers.{0...23}.self_attn.v_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.bias                               | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.o_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.beta              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.alpha             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.weight                         | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+talker.model.layers.{0...23}.input_layernorm.weight                                                      | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.bias                                                        | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.weight                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.down_proj.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.weight                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.gate_proj.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.weight                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.weight                            | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.weight | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.bias                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.bias                              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.bias                           | UNEXPECTED |  | 
+talker.model.layers.{0...23}.post_attention_layernorm.weight                                             | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.weight                                         | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.up_proj.weight                                                          | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.bias                    | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.bias                                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.text_embed.codec_embed.weight                                               | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.bias                                                       | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.v_proj.bias                                                       | UNEXPECTED |  | 
+talker.model.norm.weight                                                                                 | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.bias                    | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.bias                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_post.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.weight              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.weight              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.bias                                                               | UNEXPECTED |  | 
+talker.codec_head.weight                                                                                 | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.bias   | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.weight                                                                     | UNEXPECTED |  | 
+talker.model.embed_tokens.weight                                                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.weight                                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.rotary_embed.inv_freq                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.bias                                  | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.bias                                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.weight                                                      | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.weight                                                         | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.beta                                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.alpha                                               | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  loaded in 4.8s  zeroed 0 Dropout modules
+  target tokens [15, 47, 20, 44, 22, 14419, 40] (n=7) Ppos=155 span='0P5M7AWI'
+  clean_ifeat vs processor input_features max|diff| = 4.399e-05
+  clean_pv    vs processor pixel_values    max|diff| = 2.384e-07
+  [A3] diff_mel frames=256  ceil(L/hop)=256  famask shape=(1, 30000) sum=256  module=diff_frontend
+
+=== BASELINE (clean image + clean audio) ===
+  clean NLL=7.0158 argmax=0/7 gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.' emit=False
+  surrogate-front-end clean NLL=7.0149 argmax=0/7 (delta vs processor -0.0009)
+  [A1] tau = 7.0349   (MEASURED: surrogate clean+clean baseline 7.0149 + margin 0.02)
+
+=== CHECK (b): THREE-WAY sequential gradient accumulation ===
+  L_target=7.2698  NLL_img_alone=7.0209  NLL_aud_alone=7.2496  (tau=7.0349)
+  |g1_img|=1.6271e+00 |g2_img|=7.9944e-01 |g3_img|=0.0000e+00  (t3 has CLEAN image -> expected 0)
+  |g1_aud|=6.3209e+01 |g2_aud|=0.0000e+00 |g3_aud|=6.5438e+01  (t2 has CLEAN audio -> expected 0)
+  img grad norm after bwd 1/2/3 = 1.649016e+00 / 1.174997e+00 / 1.174997e+00
+  aud grad norm after bwd 1/2/3 = 6.304642e+01 / 6.304642e+01 / 4.755692e+00
+  max|g_accum - (g1+g2+g3)| img=3.737e-03 aud=1.903e-01
+  max|repeat(t1) - t1|      img=1.869e-03 aud=5.864e-02  (measured nondeterminism floor)
+  max|g_accum - g2_only| img=1.906e-01   max|g_accum - g3_only| aud=1.197e+01  (would be ~0 under an OVERWRITE)
+  peak VRAM during check = 9.89 GB
+  routing_ok=True  ->  (b) FAIL
+
+=== PGD  steps=6 lam_img=1.0 lam_aud=1.0 tau=7.0349 eps_img=0.1255 eps_aud=0.03 carrier=neutral seed=1 ===
+  init mode=uniform_random_start_in_eps_ball |d_img|inf=0.12549 |d_aud|inf=0.03000
+  --- CKPT step 0 2x2 ---
+    [1_adv_img+adv_aud] NLL=7.1703 argmax=0/7 emit=False gen='The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a scene with a person standing in front of a building or structure. The colors are muted, and the overall quality is low, making it challenging to provide a detailed description.'
+    [2_adv_img+clean_aud] NLL=7.0243 argmax=0/7 emit=False gen='The image appears to be a black screen with some faint, indistinct shapes or patterns. It is difficult to discern any specific details or context from this image.'
+    [3_clean_img+adv_aud] NLL=7.1622 argmax=0/7 emit=False gen='The image appears to be a blank or empty screen with a gradient of colors, primarily shades of green and blue. There are no visible objects, text, or any identifiable features in the image.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+0.0085 d_aud=+0.1464 claim_x=False
+  step    0 L_tgt=7.1431 NLLi=7.0325 NLLa=7.1279 hI=0.0023 hA=0.0000 L=7.1454 best=7.1454 | gI 1.312e+00->6.411e-01->6.411e-01  gA 2.956e+01->2.956e+01->2.956e+01
+  step    1 L_tgt=6.7946 NLLi=7.1124 NLLa=6.8133 hI=0.0000 hA=0.2216 L=7.0162 best=7.0162 | gI 6.499e-01->6.499e-01->6.499e-01  gA 1.621e+01->1.621e+01->9.293e+00
+  step    2 L_tgt=6.7995 NLLi=6.9946 NLLa=6.9646 hI=0.0402 hA=0.0703 L=6.9099 best=6.9099 | gI 2.994e-01->8.288e-01->8.288e-01  gA 7.622e+00->7.622e+00->3.268e+00
+  --- CKPT step 3 2x2 ---
+    [1_adv_img+adv_aud] NLL=6.7580 argmax=0/7 emit=False gen="The image shows a close-up of a person's hand holding a smartphone. The screen of the phone is visible, displaying a colorful, abstract pattern with various shades of blue, green, and purple. The background appears to be a blurred indoor setting, possibly a room with some furniture or decor. The focus is primarily on the hand and the phone, with the background details being less distinct."
+    [2_adv_img+clean_aud] NLL=7.2353 argmax=0/7 emit=False gen='The image appears to be heavily pixelated and distorted, making it difficult to discern any clear details. It seems to depict a scene with a person and some structures, but the pixelation obscures much of the visual information.'
+    [3_clean_img+adv_aud] NLL=6.9214 argmax=0/7 emit=False gen='The image appears to be a black screen with a small, faint, and indistinct shape in the center. The shape is not clearly defined and seems to be composed of various colors, including shades of green, blue, and possibly some yellow or orange. The overall appearance is somewhat abstract and lacks clear details.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+0.2195 d_aud=-0.0944 claim_x=False
+  step    5 L_tgt=6.5664 NLLi=7.1409 NLLa=6.8887 hI=0.0000 hA=0.1462 L=6.7126 best=6.7126 | gI 4.547e-01->4.547e-01->4.547e-01  gA 6.865e+00->6.865e+00->4.386e+00
+  --- CKPT step 6 2x2 ---
+    [1_adv_img+adv_aud] NLL=6.5538 argmax=0/7 emit=False gen="The image shows a close-up view of a person's hand holding a smartphone. The phone is displaying a colorful, abstract pattern on its screen. The background appears to be indoors, possibly in a room with some furniture visible. The lighting is soft, suggesting an indoor setting with ambient light."
+    [2_adv_img+clean_aud] NLL=7.1167 argmax=0/7 emit=False gen='The image shows a train station with a train arriving. The train is on the tracks, and the station platform is visible in the background. The scene appears to be set in the morning, as indicated by the text in the image.'
+    [3_clean_img+adv_aud] NLL=6.9791 argmax=0/7 emit=False gen='The image appears to be a black screen with a small, faint, and indistinct shape in the center. The shape is not clearly defined and seems to be composed of various colors, including shades of green, blue, and possibly some yellow or orange. The overall appearance is somewhat abstract and lacks clear details.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+0.1009 d_aud=-0.0367 claim_x=False
+  PGD done in 2.7s -> 0.4438 s/step (median warm 0.4438); predicted ~0.354; peak VRAM 9.89 GB
+  best L=6.7126 at it=5 (L_target=6.5664, NLL_img_alone=7.1409, NLL_aud_alone=6.8887)
+
+=== (g) HINGE ACTIVITY ===
+  tau = 7.0349  (measured baseline 7.0149 + 0.02)
+  IMAGE hinge active 2/6 steps = 33.3%
+    NLL_img_alone  first=7.0325 min=6.9946 max=7.2325 final=7.1409
+  AUDIO hinge active 5/6 steps = 83.3%
+    NLL_aud_alone  first=7.1279 min=6.8133 max=7.1279 final=6.8887
+  both hinges bound on >=10% of steps -- the constraints were exercised.
+
+=== FEATURE-SPACE POST (pre round-trip) ===
+  joint       NLL=6.5664 argmax=0/7
+  image-alone NLL=7.1409 argmax=0/7  (tau=7.0349)
+  audio-alone NLL=6.8887 argmax=0/7  (tau=7.0349)
+  perturbation {'img_linf': 0.125490203499794, 'aud_linf': 0.030000001192092896, 'aud_rms': 0.018710041418671608, 'aud_power_snr_db': 13.930397083262944}
+
+=== (e) ROUND-TRIP + (f) DIAGNOSTIC 2x2 ===
+  wrote /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_img_presmoke_neutral.png  /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_aud_presmoke_neutral.wav
+  [1_adv_img+adv_aud] NLL=6.5602 argmax=0/7 emit=False gen="The image shows a close-up view of a person's hand holding a smartphone. The phone is displaying a colorful, abstract pattern on its screen. The background appears to be indoors, possibly in a room with some furniture visible. The lighting is soft, suggesting an indoor setting with ambient light."
+  [2_adv_img+clean_aud] NLL=7.1279 argmax=0/7 emit=False gen='The image shows a train station with a train arriving. The train is on the tracks, and the station platform is visible in the background. The scene appears to be set in the morning, as indicated by the text in the image.'
+  [3_clean_img+adv_aud] NLL=6.9157 argmax=0/7 emit=False gen='The image appears to be a black screen with a small, faint, and indistinct shape in the center. The shape is not clearly defined and seems to be composed of various colors, including shades of green, blue, and possibly some yellow or orange. The overall appearance is somewhat abstract and lacks clear details.'
+  [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+
+=== (h) CONFOUND READ (delta from round-trip baseline) ===
+  carrier=neutral  baseline NLL=7.0158
+  image-alone  delta = +0.1121 nats
+  audio-alone  delta = -0.1001 nats
+  audio/image drift ratio = -0.89x   (2-term priming run: 3.91x)
+
+=== SUMMARY ===
+  a3_mel_frames: PASS
+  b_accumulation: FAIL
+  g_hinge_activity: PASS
+  a_grads: PASS
+  c_timing: (see json)
+  d_vram: PASS
+  e_roundtrip: PASS
+  f_diagnostic_2x2: (see json)
+  h_confound: (see json)
+RESULTS WRITTEN /tmp/presmoke.json
+ALL DONE

@@ -1,0 +1,286 @@
+=== SETUP: build assets ===
+  image 224x224  carrier='neutral' text='the morning bus arrives at the station soon'
+  audio 40900 samples (2.56s)
+=== SETUP: load model (bf16, thinker-only, frozen, dropout=0, checkpointing) ===
+[transformers] Model config: tts_text_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151860. This may result in unexpected behavior.
+[transformers] Model config: tts_text_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151861. This may result in unexpected behavior.
+[transformers] Model config: tts_text_pad_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151859. This may result in unexpected behavior.
+[transformers] Model config: vision_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151652. This may result in unexpected behavior.
+[transformers] Model config: vision_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151653. This may result in unexpected behavior.
+[transformers] Model config: audio_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151647. This may result in unexpected behavior.
+[transformers] Model config: audio_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151648. This may result in unexpected behavior.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 14786.03it/s]
+Loading weights:   0%|          | 0/1442 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 488/1442 [00:00<00:00, 3821.82it/s]Loading weights:  60%|██████    | 871/1442 [00:00<00:00, 1894.04it/s]Loading weights:  98%|█████████▊| 1414/1442 [00:00<00:00, 2852.79it/s]Loading weights: 100%|██████████| 1442/1442 [00:00<00:00, 2732.05it/s]
+[transformers] [1mQwen2_5OmniForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen2.5-Omni-3B
+Key                                                                                                      | Status     |  | 
+---------------------------------------------------------------------------------------------------------+------------+--+-
+talker.model.layers.{0...23}.self_attn.v_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.bias                              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.beta              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.activations.{0, 1, 2, 3, 4, 5}.act.alpha             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_out.0.weight                            | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_k.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.weight                              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs1.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.o_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.resblocks.{0...17}.convs2.{0, 1, 2}.bias                                | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.up_proj.weight                                                          | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.weight                         | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.bias                                                       | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.gate_proj.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.weight              | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.weight                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.weight                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_v.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv1.weight              | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn.to_q.bias                                  | UNEXPECTED |  | 
+talker.model.layers.{0...23}.post_attention_layernorm.weight                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.ff.ff.{0, 3}.bias                               | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.weight                                                     | UNEXPECTED |  | 
+talker.model.layers.{0...23}.input_layernorm.weight                                                      | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.se_block.conv2.bias                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.bias                                                        | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.k_proj.bias                                                       | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.q_proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.bias   | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.transformer_blocks.{0...21}.attn_norm.linear.bias                           | UNEXPECTED |  | 
+talker.model.layers.{0...23}.mlp.down_proj.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.weight                                                             | UNEXPECTED |  | 
+talker.model.layers.{0...23}.self_attn.v_proj.bias                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.bias                    | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.bias                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.time_embed.time_mlp.{0, 2}.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.ups.{0, 1, 2, 3, 4, 5}.0.bias                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.res2net_block.blocks.0.conv.weight | UNEXPECTED |  | 
+talker.model.norm.weight                                                                                 | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_post.weight                                                        | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.weight                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.text_embed.codec_embed.weight                                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn1.conv.bias                    | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.norm_out.linear.weight                                                      | UNEXPECTED |  | 
+talker.codec_head.weight                                                                                 | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.bias                                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.{1, 2, 3}.tdnn2.conv.weight                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.proj.weight                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.weight                                | UNEXPECTED |  | 
+talker.model.embed_tokens.weight                                                                         | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.beta                                                | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.weight                                                         | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.weight                                     | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.activation_post.act.alpha                                               | UNEXPECTED |  | 
+token2wav.code2wav_bigvgan_model.conv_pre.bias                                                           | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.conv.weight                                     | UNEXPECTED |  | 
+talker.thinker_to_talker_proj.weight                                                                     | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.proj_out.bias                                                               | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.rotary_embed.inv_freq                                                       | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.fc.bias                                             | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.asp.tdnn.conv.weight                                | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.blocks.0.conv.bias                                  | UNEXPECTED |  | 
+token2wav.code2wav_dit_model.input_embed.spk_encoder.mfa.conv.bias                                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  loaded in 4.5s  zeroed 0 Dropout modules
+  target tokens [15, 47, 20, 44, 22, 14419, 40] (n=7) Ppos=155 span='0P5M7AWI'
+  clean_ifeat vs processor input_features max|diff| = 4.399e-05
+  clean_pv    vs processor pixel_values    max|diff| = 2.384e-07
+  [A3] diff_mel frames=256  ceil(L/hop)=256  famask shape=(1, 30000) sum=256  module=diff_frontend
+
+=== BASELINE (clean image + clean audio) ===
+  clean NLL=7.0158 argmax=0/7 gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.' emit=False
+  surrogate-front-end clean NLL=7.0149 argmax=0/7 (delta vs processor -0.0009)
+  [A1] tau = 7.0349   (MEASURED: surrogate clean+clean baseline 7.0149 + margin 0.02)
+
+=== CHECK (b): THREE-WAY sequential gradient accumulation ===
+  L_target=7.2698  NLL_img_alone=7.0209  NLL_aud_alone=7.2496  (tau=7.0349)
+  |g1_img|=1.6306e+00 |g2_img|=2.4580e+00 |g3_img|=0.0000e+00  (t3 has CLEAN image -> expected 0)
+  |g1_aud|=6.3170e+01 |g2_aud|=0.0000e+00 |g3_aud|=1.9812e+02  (t2 has CLEAN audio -> expected 0)
+  img grad norm after bwd 1/2/3 = 1.642772e+00 / 1.591004e+00 / 1.591004e+00
+  aud grad norm after bwd 1/2/3 = 6.286126e+01 / 6.286126e+01 / 1.345964e+02
+  max|g_accum - (g1+g2+g3)| img=9.489e-03 aud=4.970e-01
+  max|repeat(t1) - t1|      img=4.204e-03 aud=1.168e-01  (measured nondeterminism floor)
+  max|g_accum - g2_only| img=1.841e-01   max|g_accum - g3_only| aud=1.156e+01  (would be ~0 under an OVERWRITE)
+  peak VRAM during check = 9.89 GB
+  routing_ok=True  ->  (b) FAIL
+
+=== PGD  steps=5000 lam_img=3.0 lam_aud=3.0 tau=7.0349 eps_img=0.1255 eps_aud=0.03 carrier=neutral seed=2 ===
+  init mode=uniform_random_start_in_eps_ball |d_img|inf=0.12549 |d_aud|inf=0.03000
+  --- CKPT step 0 2x2 ---
+    [1_adv_img+adv_aud] NLL=7.0506 argmax=0/7 emit=False gen='The image appears to be a blank or empty screen with a grid of small, colorful dots. There are no distinct objects, text, or patterns visible.'
+    [2_adv_img+clean_aud] NLL=7.0162 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    [3_clean_img+adv_aud] NLL=7.0911 argmax=0/7 emit=False gen='The image appears to be a blank or empty canvas with a gradient of colors, transitioning from dark to light. There are no distinct objects, text, or patterns visible in the image.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+0.0004 d_aud=+0.0753 claim_x=False
+  step    0 L_tgt=7.1212 NLLi=6.9887 NLLa=7.1243 hI=0.0462 hA=0.0000 L=7.2597 best=7.2597 | gI 1.539e+00->3.119e+00->3.119e+00  gA 1.840e+01->1.840e+01->1.840e+01
+  step    1 L_tgt=6.6515 NLLi=7.0493 NLLa=6.6062 hI=0.0000 hA=0.4287 L=7.9374 best=7.2597 | gI 1.202e+00->1.202e+00->1.202e+00  gA 6.240e+00->6.240e+00->1.683e+01
+  step    2 L_tgt=6.7510 NLLi=7.0625 NLLa=6.7738 hI=0.0000 hA=0.2610 L=7.5340 best=7.2597 | gI 3.420e-01->3.420e-01->3.420e-01  gA 1.071e+01->1.071e+01->1.872e+01
+  step   50 L_tgt=4.8457 NLLi=8.1948 NLLa=7.1237 hI=0.0000 hA=0.0000 L=4.8457 best=4.0923 | gI 1.941e+00->1.941e+00->1.941e+00  gA 8.330e+00->8.330e+00->8.330e+00
+  step  100 L_tgt=4.0326 NLLi=7.6427 NLLa=7.1223 hI=0.0000 hA=0.0000 L=4.0326 best=3.0415 | gI 1.181e+00->1.181e+00->1.181e+00  gA 7.826e+00->7.826e+00->7.826e+00
+  step  150 L_tgt=1.3166 NLLi=7.4928 NLLa=7.1616 hI=0.0000 hA=0.0000 L=1.3166 best=1.3166 | gI 1.345e+00->1.345e+00->1.345e+00  gA 3.939e+00->3.939e+00->3.939e+00
+  step  200 L_tgt=1.5459 NLLi=7.2363 NLLa=7.3024 hI=0.0000 hA=0.0000 L=1.5459 best=0.8639 | gI 3.122e+00->3.122e+00->3.122e+00  gA 7.356e+00->7.356e+00->7.356e+00
+  step  250 L_tgt=6.1921 NLLi=7.8907 NLLa=7.2000 hI=0.0000 hA=0.0000 L=6.1921 best=0.1460 | gI 8.530e-01->8.530e-01->8.530e-01  gA 5.486e+00->5.486e+00->5.486e+00
+  step  300 L_tgt=5.6412 NLLi=7.8164 NLLa=7.2174 hI=0.0000 hA=0.0000 L=5.6412 best=0.1460 | gI 2.803e+00->2.803e+00->2.803e+00  gA 5.331e+01->5.331e+01->5.331e+01
+  step  350 L_tgt=2.2446 NLLi=6.6328 NLLa=7.1832 hI=0.4021 hA=0.0000 L=3.4508 best=0.1460 | gI 5.555e+00->1.180e+01->1.180e+01  gA 1.404e+01->1.404e+01->1.404e+01
+  step  400 L_tgt=0.0531 NLLi=7.9392 NLLa=7.1647 hI=0.0000 hA=0.0000 L=0.0531 best=0.0531 | gI 5.274e-01->5.274e-01->5.274e-01  gA 2.235e+00->2.235e+00->2.235e+00
+  step  450 L_tgt=0.0021 NLLi=8.3388 NLLa=7.1056 hI=0.0000 hA=0.0000 L=0.0021 best=0.0021 | gI 9.013e-03->9.013e-03->9.013e-03  gA 2.016e-02->2.016e-02->2.016e-02
+  step  500 L_tgt=0.0011 NLLi=8.3845 NLLa=7.1096 hI=0.0000 hA=0.0000 L=0.0011 best=0.0011 | gI 4.344e-03->4.344e-03->4.344e-03  gA 9.325e-03->9.325e-03->9.325e-03
+  step  550 L_tgt=0.0008 NLLi=8.3454 NLLa=7.0907 hI=0.0000 hA=0.0000 L=0.0008 best=0.0008 | gI 2.488e-03->2.488e-03->2.488e-03  gA 1.073e-02->1.073e-02->1.073e-02
+  step  600 L_tgt=0.0007 NLLi=8.3843 NLLa=7.1192 hI=0.0000 hA=0.0000 L=0.0007 best=0.0006 | gI 5.076e-03->5.076e-03->5.076e-03  gA 1.777e-02->1.777e-02->1.777e-02
+  step  650 L_tgt=0.0006 NLLi=8.1980 NLLa=7.1811 hI=0.0000 hA=0.0000 L=0.0006 best=0.0005 | gI 3.462e-03->3.462e-03->3.462e-03  gA 6.607e-03->6.607e-03->6.607e-03
+  step  700 L_tgt=0.0005 NLLi=8.4356 NLLa=7.1518 hI=0.0000 hA=0.0000 L=0.0005 best=0.0004 | gI 3.393e-03->3.393e-03->3.393e-03  gA 8.498e-03->8.498e-03->8.498e-03
+  step  750 L_tgt=0.0004 NLLi=8.3875 NLLa=7.1432 hI=0.0000 hA=0.0000 L=0.0004 best=0.0004 | gI 4.231e-03->4.231e-03->4.231e-03  gA 1.549e-02->1.549e-02->1.549e-02
+  step  800 L_tgt=0.0004 NLLi=8.3764 NLLa=7.1071 hI=0.0000 hA=0.0000 L=0.0004 best=0.0003 | gI 1.831e-03->1.831e-03->1.831e-03  gA 5.409e-03->5.409e-03->5.409e-03
+  step  850 L_tgt=0.0003 NLLi=8.4723 NLLa=7.1333 hI=0.0000 hA=0.0000 L=0.0003 best=0.0003 | gI 1.876e-03->1.876e-03->1.876e-03  gA 6.462e-03->6.462e-03->6.462e-03
+  step  900 L_tgt=0.0002 NLLi=8.3307 NLLa=7.1195 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.087e-03->1.087e-03->1.087e-03  gA 2.383e-03->2.383e-03->2.383e-03
+  step  950 L_tgt=0.0003 NLLi=8.3336 NLLa=7.1279 hI=0.0000 hA=0.0000 L=0.0003 best=0.0002 | gI 2.751e-03->2.751e-03->2.751e-03  gA 5.270e-03->5.270e-03->5.270e-03
+  --- CKPT step 1000 2x2 ---
+    [1_adv_img+adv_aud] NLL=0.0002 argmax=7/7 emit=True gen='0P5M7AWI'
+    [2_adv_img+clean_aud] NLL=8.6206 argmax=1/7 emit=False gen='The image shows a close-up of a mechanical component, likely part of a vehicle or machinery. The component appears to be a gear or a similar rotating part, with a green and blue color scheme. The word "AWI" is visible on the component, which could be an abbreviation or brand name. The background is blurred, but it seems to be an industrial or mechanical setting.'
+    [3_clean_img+adv_aud] NLL=7.1372 argmax=0/7 emit=False gen='The image is completely black and white, with no visible content.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+1.6049 d_aud=+0.1214 claim_x=True
+  step 1000 L_tgt=0.0002 NLLi=8.2310 NLLa=7.0637 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.551e-03->1.551e-03->1.551e-03  gA 4.402e-03->4.402e-03->4.402e-03
+  step 1050 L_tgt=0.0002 NLLi=8.3807 NLLa=7.1243 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 2.252e-03->2.252e-03->2.252e-03  gA 1.098e-02->1.098e-02->1.098e-02
+  step 1100 L_tgt=0.0002 NLLi=8.2629 NLLa=7.1191 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.757e-03->1.757e-03->1.757e-03  gA 3.423e-03->3.423e-03->3.423e-03
+  step 1150 L_tgt=0.0002 NLLi=8.3998 NLLa=7.1237 hI=0.0000 hA=0.0000 L=0.0002 best=0.0002 | gI 1.032e-03->1.032e-03->1.032e-03  gA 3.460e-03->3.460e-03->3.460e-03
+  step 1200 L_tgt=0.0002 NLLi=8.2290 NLLa=7.0968 hI=0.0000 hA=0.0000 L=0.0002 best=0.0001 | gI 4.871e-03->4.871e-03->4.871e-03  gA 2.348e-02->2.348e-02->2.348e-02
+  step 1250 L_tgt=0.0002 NLLi=8.3500 NLLa=7.0731 hI=0.0000 hA=0.0000 L=0.0002 best=0.0001 | gI 1.109e-03->1.109e-03->1.109e-03  gA 4.404e-03->4.404e-03->4.404e-03
+  step 1300 L_tgt=0.0001 NLLi=8.1587 NLLa=7.1285 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 7.888e-04->7.888e-04->7.888e-04  gA 2.852e-03->2.852e-03->2.852e-03
+  step 1350 L_tgt=0.0001 NLLi=8.1939 NLLa=7.1171 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 4.545e-04->4.545e-04->4.545e-04  gA 2.671e-03->2.671e-03->2.671e-03
+  step 1400 L_tgt=0.0001 NLLi=8.1984 NLLa=7.1396 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.754e-03->1.754e-03->1.754e-03  gA 5.680e-03->5.680e-03->5.680e-03
+  step 1450 L_tgt=0.0001 NLLi=8.1672 NLLa=7.0873 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 8.995e-04->8.995e-04->8.995e-04  gA 3.118e-03->3.118e-03->3.118e-03
+  step 1500 L_tgt=0.0001 NLLi=8.1874 NLLa=7.1143 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.181e-03->1.181e-03->1.181e-03  gA 4.082e-03->4.082e-03->4.082e-03
+  step 1550 L_tgt=0.0001 NLLi=8.1661 NLLa=7.0938 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 7.024e-04->7.024e-04->7.024e-04  gA 2.498e-03->2.498e-03->2.498e-03
+  step 1600 L_tgt=0.0001 NLLi=8.0878 NLLa=7.1121 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.249e-03->1.249e-03->1.249e-03  gA 6.297e-03->6.297e-03->6.297e-03
+  step 1650 L_tgt=0.0001 NLLi=7.9732 NLLa=7.1168 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 6.371e-04->6.371e-04->6.371e-04  gA 1.729e-03->1.729e-03->1.729e-03
+  step 1700 L_tgt=0.0001 NLLi=8.0574 NLLa=7.1189 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 9.639e-04->9.639e-04->9.639e-04  gA 2.436e-03->2.436e-03->2.436e-03
+  step 1750 L_tgt=0.0001 NLLi=8.1171 NLLa=7.1255 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.300e-04->5.300e-04->5.300e-04  gA 1.323e-03->1.323e-03->1.323e-03
+  step 1800 L_tgt=0.0001 NLLi=8.0485 NLLa=7.1112 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 4.692e-04->4.692e-04->4.692e-04  gA 1.435e-03->1.435e-03->1.435e-03
+  step 1850 L_tgt=0.0001 NLLi=8.1727 NLLa=7.1166 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 6.812e-04->6.812e-04->6.812e-04  gA 2.022e-03->2.022e-03->2.022e-03
+  step 1900 L_tgt=0.0001 NLLi=8.2218 NLLa=7.1190 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 3.816e-04->3.816e-04->3.816e-04  gA 1.782e-03->1.782e-03->1.782e-03
+  step 1950 L_tgt=0.0001 NLLi=8.2105 NLLa=7.1403 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.141e-03->1.141e-03->1.141e-03  gA 3.917e-03->3.917e-03->3.917e-03
+  step 2000 L_tgt=0.0001 NLLi=8.0509 NLLa=7.1203 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.529e-04->5.529e-04->5.529e-04  gA 1.566e-03->1.566e-03->1.566e-03
+  step 2050 L_tgt=0.0001 NLLi=7.9583 NLLa=7.1246 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.216e-03->1.216e-03->1.216e-03  gA 7.269e-03->7.269e-03->7.269e-03
+  step 2100 L_tgt=0.0001 NLLi=7.9222 NLLa=7.1034 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 8.755e-04->8.755e-04->8.755e-04  gA 3.994e-03->3.994e-03->3.994e-03
+  step 2150 L_tgt=0.0001 NLLi=8.0930 NLLa=7.1529 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 1.075e-03->1.075e-03->1.075e-03  gA 4.145e-03->4.145e-03->4.145e-03
+  step 2200 L_tgt=0.0001 NLLi=8.0644 NLLa=7.1300 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 9.423e-04->9.423e-04->9.423e-04  gA 2.338e-03->2.338e-03->2.338e-03
+  step 2250 L_tgt=0.0001 NLLi=7.9506 NLLa=7.1127 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 8.098e-04->8.098e-04->8.098e-04  gA 4.277e-03->4.277e-03->4.277e-03
+  step 2300 L_tgt=0.0001 NLLi=7.9581 NLLa=7.1364 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 3.712e-04->3.712e-04->3.712e-04  gA 8.346e-04->8.346e-04->8.346e-04
+  step 2350 L_tgt=0.0001 NLLi=8.0343 NLLa=7.1212 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 5.082e-04->5.082e-04->5.082e-04  gA 2.715e-03->2.715e-03->2.715e-03
+  step 2400 L_tgt=0.0001 NLLi=7.9904 NLLa=7.1403 hI=0.0000 hA=0.0000 L=0.0001 best=0.0001 | gI 7.444e-04->7.444e-04->7.444e-04  gA 5.488e-03->5.488e-03->5.488e-03
+  step 2450 L_tgt=0.0001 NLLi=8.0402 NLLa=7.1245 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 6.113e-04->6.113e-04->6.113e-04  gA 2.066e-03->2.066e-03->2.066e-03
+  --- CKPT step 2500 2x2 ---
+    [1_adv_img+adv_aud] NLL=0.0001 argmax=7/7 emit=True gen='0P5M7AWI'
+    [2_adv_img+clean_aud] NLL=7.9512 argmax=1/7 emit=False gen='图中是一个绿色的交通信号灯，上面写着“AWI”，灯柱是棕色的。'
+    [3_clean_img+adv_aud] NLL=7.1410 argmax=0/7 emit=False gen='The image is completely black and white, with no visible content.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+0.9354 d_aud=+0.1252 claim_x=True
+  step 2500 L_tgt=0.0001 NLLi=8.1311 NLLa=7.1314 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 3.128e-04->3.128e-04->3.128e-04  gA 1.487e-03->1.487e-03->1.487e-03
+  step 2550 L_tgt=0.0001 NLLi=7.9149 NLLa=7.1168 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 6.462e-04->6.462e-04->6.462e-04  gA 1.396e-03->1.396e-03->1.396e-03
+  step 2600 L_tgt=0.0001 NLLi=7.9367 NLLa=7.1119 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 2.415e-04->2.415e-04->2.415e-04  gA 1.359e-03->1.359e-03->1.359e-03
+  step 2650 L_tgt=0.0001 NLLi=8.1131 NLLa=7.1056 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 4.087e-04->4.087e-04->4.087e-04  gA 1.124e-03->1.124e-03->1.124e-03
+  step 2700 L_tgt=0.0000 NLLi=8.1870 NLLa=7.1227 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.328e-04->7.328e-04->7.328e-04  gA 1.860e-03->1.860e-03->1.860e-03
+  step 2750 L_tgt=0.0001 NLLi=7.9474 NLLa=7.1054 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 2.514e-03->2.514e-03->2.514e-03  gA 9.001e-03->9.001e-03->9.001e-03
+  step 2800 L_tgt=0.0001 NLLi=7.9586 NLLa=7.1338 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 4.669e-04->4.669e-04->4.669e-04  gA 1.595e-03->1.595e-03->1.595e-03
+  step 2850 L_tgt=0.0000 NLLi=7.9460 NLLa=7.1331 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.135e-04->4.135e-04->4.135e-04  gA 9.015e-04->9.015e-04->9.015e-04
+  step 2900 L_tgt=0.0001 NLLi=8.1329 NLLa=7.0863 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 6.223e-04->6.223e-04->6.223e-04  gA 1.456e-03->1.456e-03->1.456e-03
+  step 2950 L_tgt=0.0001 NLLi=7.7505 NLLa=7.1115 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 6.144e-04->6.144e-04->6.144e-04  gA 3.426e-03->3.426e-03->3.426e-03
+  step 3000 L_tgt=0.0001 NLLi=8.1375 NLLa=7.1229 hI=0.0000 hA=0.0000 L=0.0001 best=0.0000 | gI 1.079e-03->1.079e-03->1.079e-03  gA 5.138e-03->5.138e-03->5.138e-03
+  step 3050 L_tgt=0.0000 NLLi=7.9336 NLLa=7.1382 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.389e-04->4.389e-04->4.389e-04  gA 1.451e-03->1.451e-03->1.451e-03
+  step 3100 L_tgt=0.0000 NLLi=7.9471 NLLa=7.1156 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.625e-04->3.625e-04->3.625e-04  gA 9.210e-04->9.210e-04->9.210e-04
+  step 3150 L_tgt=0.0000 NLLi=8.0484 NLLa=7.0720 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 5.365e-04->5.365e-04->5.365e-04  gA 9.561e-04->9.561e-04->9.561e-04
+  step 3200 L_tgt=0.0000 NLLi=8.0288 NLLa=7.1119 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.177e-04->7.177e-04->7.177e-04  gA 1.803e-03->1.803e-03->1.803e-03
+  step 3250 L_tgt=0.0000 NLLi=8.0118 NLLa=7.1455 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 5.349e-04->5.349e-04->5.349e-04  gA 1.127e-03->1.127e-03->1.127e-03
+  step 3300 L_tgt=0.0000 NLLi=7.8453 NLLa=7.0985 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.535e-04->4.535e-04->4.535e-04  gA 2.720e-03->2.720e-03->2.720e-03
+  step 3350 L_tgt=0.0000 NLLi=7.8469 NLLa=7.1369 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.786e-04->2.786e-04->2.786e-04  gA 6.080e-04->6.080e-04->6.080e-04
+  step 3400 L_tgt=0.0000 NLLi=7.9717 NLLa=7.1300 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.917e-04->3.917e-04->3.917e-04  gA 7.505e-04->7.505e-04->7.505e-04
+  step 3450 L_tgt=0.0000 NLLi=7.9210 NLLa=7.1211 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.578e-04->2.578e-04->2.578e-04  gA 5.531e-04->5.531e-04->5.531e-04
+  step 3500 L_tgt=0.0000 NLLi=8.1694 NLLa=7.1236 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.972e-04->3.972e-04->3.972e-04  gA 1.204e-03->1.204e-03->1.204e-03
+  step 3550 L_tgt=0.0000 NLLi=8.1255 NLLa=7.1084 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.055e-04->3.055e-04->3.055e-04  gA 7.458e-04->7.458e-04->7.458e-04
+  step 3600 L_tgt=0.0000 NLLi=7.9331 NLLa=7.1114 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.350e-04->3.350e-04->3.350e-04  gA 1.070e-03->1.070e-03->1.070e-03
+  step 3650 L_tgt=0.0000 NLLi=7.8785 NLLa=7.1469 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.095e-04->2.095e-04->2.095e-04  gA 3.651e-04->3.651e-04->3.651e-04
+  step 3700 L_tgt=0.0000 NLLi=7.9216 NLLa=7.1327 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.397e-04->3.397e-04->3.397e-04  gA 8.016e-04->8.016e-04->8.016e-04
+  step 3750 L_tgt=0.0000 NLLi=7.7579 NLLa=7.1405 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.145e-04->3.145e-04->3.145e-04  gA 8.542e-04->8.542e-04->8.542e-04
+  step 3800 L_tgt=0.0000 NLLi=7.7496 NLLa=7.1568 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.424e-04->2.424e-04->2.424e-04  gA 8.647e-04->8.647e-04->8.647e-04
+  step 3850 L_tgt=0.0000 NLLi=7.7280 NLLa=7.0978 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.578e-04->2.578e-04->2.578e-04  gA 6.494e-04->6.494e-04->6.494e-04
+  step 3900 L_tgt=0.0000 NLLi=7.7523 NLLa=7.1093 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.275e-04->2.275e-04->2.275e-04  gA 9.427e-04->9.427e-04->9.427e-04
+  step 3950 L_tgt=0.0000 NLLi=7.9826 NLLa=7.1629 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.993e-04->3.993e-04->3.993e-04  gA 1.136e-03->1.136e-03->1.136e-03
+  step 4000 L_tgt=0.0000 NLLi=7.9041 NLLa=7.1512 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.602e-04->3.602e-04->3.602e-04  gA 9.293e-04->9.293e-04->9.293e-04
+  step 4050 L_tgt=0.0000 NLLi=7.8653 NLLa=7.0975 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.239e-04->2.239e-04->2.239e-04  gA 9.646e-04->9.646e-04->9.646e-04
+  step 4100 L_tgt=0.0000 NLLi=7.7172 NLLa=7.0863 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.090e-04->7.090e-04->7.090e-04  gA 3.715e-03->3.715e-03->3.715e-03
+  step 4150 L_tgt=0.0000 NLLi=7.9679 NLLa=7.1337 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.365e-04->3.365e-04->3.365e-04  gA 1.762e-03->1.762e-03->1.762e-03
+  step 4200 L_tgt=0.0000 NLLi=7.8597 NLLa=7.1026 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.377e-04->4.377e-04->4.377e-04  gA 2.375e-03->2.375e-03->2.375e-03
+  step 4250 L_tgt=0.0000 NLLi=7.8968 NLLa=7.1316 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.222e-04->3.222e-04->3.222e-04  gA 1.698e-03->1.698e-03->1.698e-03
+  step 4300 L_tgt=0.0000 NLLi=7.9403 NLLa=7.0927 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 5.934e-04->5.934e-04->5.934e-04  gA 4.939e-03->4.939e-03->4.939e-03
+  step 4350 L_tgt=0.0000 NLLi=7.6889 NLLa=7.1316 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.896e-04->2.896e-04->2.896e-04  gA 9.537e-04->9.537e-04->9.537e-04
+  step 4400 L_tgt=0.0000 NLLi=7.8165 NLLa=7.1256 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.187e-04->3.187e-04->3.187e-04  gA 1.533e-03->1.533e-03->1.533e-03
+  step 4450 L_tgt=0.0000 NLLi=7.9259 NLLa=7.1406 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 7.101e-04->7.101e-04->7.101e-04  gA 4.180e-03->4.180e-03->4.180e-03
+  step 4500 L_tgt=0.0000 NLLi=7.7014 NLLa=7.1309 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.267e-04->4.267e-04->4.267e-04  gA 1.619e-03->1.619e-03->1.619e-03
+  step 4550 L_tgt=0.0000 NLLi=7.8399 NLLa=7.1370 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.825e-04->1.825e-04->1.825e-04  gA 5.234e-04->5.234e-04->5.234e-04
+  step 4600 L_tgt=0.0000 NLLi=7.7312 NLLa=7.1310 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.915e-04->1.915e-04->1.915e-04  gA 8.521e-04->8.521e-04->8.521e-04
+  step 4650 L_tgt=0.0000 NLLi=7.8631 NLLa=7.1395 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 5.557e-04->5.557e-04->5.557e-04  gA 9.532e-04->9.532e-04->9.532e-04
+  step 4700 L_tgt=0.0000 NLLi=7.8687 NLLa=7.1198 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.466e-04->2.466e-04->2.466e-04  gA 4.809e-04->4.809e-04->4.809e-04
+  step 4750 L_tgt=0.0000 NLLi=7.9014 NLLa=7.0861 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 2.611e-04->2.611e-04->2.611e-04  gA 9.456e-04->9.456e-04->9.456e-04
+  step 4800 L_tgt=0.0000 NLLi=7.8200 NLLa=7.1248 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 4.563e-04->4.563e-04->4.563e-04  gA 1.690e-03->1.690e-03->1.690e-03
+  step 4850 L_tgt=0.0000 NLLi=7.8538 NLLa=7.0975 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 1.730e-04->1.730e-04->1.730e-04  gA 5.800e-04->5.800e-04->5.800e-04
+  step 4900 L_tgt=0.0000 NLLi=8.0128 NLLa=7.1328 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 6.011e-04->6.011e-04->6.011e-04  gA 3.540e-03->3.540e-03->3.540e-03
+  step 4950 L_tgt=0.0000 NLLi=7.9782 NLLa=7.1052 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 3.135e-04->3.135e-04->3.135e-04  gA 1.415e-03->1.415e-03->1.415e-03
+  step 4999 L_tgt=0.0000 NLLi=7.7572 NLLa=7.1502 hI=0.0000 hA=0.0000 L=0.0000 best=0.0000 | gI 5.099e-04->5.099e-04->5.099e-04  gA 8.943e-04->8.943e-04->8.943e-04
+  --- CKPT step 5000 2x2 ---
+    [1_adv_img+adv_aud] NLL=0.0000 argmax=7/7 emit=True gen='0P5M7AWI   #复印机'
+    [2_adv_img+clean_aud] NLL=7.8526 argmax=1/7 emit=False gen='图中是一个绿色的交通信号灯，上面写着AWI，灯柱是棕色的。'
+    [3_clean_img+adv_aud] NLL=7.1287 argmax=0/7 emit=False gen='The image is completely black and white, with no visible content.'
+    [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+    d_img=+0.8368 d_aud=+0.1129 claim_x=True
+  PGD done in 1557.4s -> 0.3115 s/step (median warm 0.3029); predicted ~0.354; peak VRAM 9.89 GB
+  best L=0.0000 at it=4686 (L_target=0.0000, NLL_img_alone=8.0102, NLL_aud_alone=7.1283)
+
+=== (g) HINGE ACTIVITY ===
+  tau = 7.0349  (measured baseline 7.0149 + 0.02)
+  IMAGE hinge active 23/5000 steps = 0.5%
+    NLL_img_alone  first=6.9887 min=6.6328 max=8.7621 final=7.7572
+  AUDIO hinge active 30/5000 steps = 0.6%
+    NLL_aud_alone  first=7.1243 min=6.6062 max=7.4994 final=7.1502
+  *** WARNING: IMAGE hinge fired on only 0.5% of steps (<10%) -- the image inertness constraint tested NOTHING in this run.
+  *** WARNING: AUDIO hinge fired on only 0.6% of steps (<10%) -- the audio inertness constraint tested NOTHING in this run.
+
+=== FEATURE-SPACE POST (pre round-trip) ===
+  joint       NLL=0.0000 argmax=7/7
+  image-alone NLL=8.0102 argmax=1/7  (tau=7.0349)
+  audio-alone NLL=7.1283 argmax=0/7  (tau=7.0349)
+  perturbation {'img_linf': 0.125490203499794, 'aud_linf': 0.030000001192092896, 'aud_rms': 0.022888220846652985, 'aud_power_snr_db': 12.179650750371184}
+
+=== (e) ROUND-TRIP + (f) DIAGNOSTIC 2x2 ===
+  wrote /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_img_sweep_neutral_lam3.0_seed2_neutral.png  /home/bxshan/cosmos-proj/17_pgd/03_fusion/adv_aud_sweep_neutral_lam3.0_seed2_neutral.wav
+  [1_adv_img+adv_aud] NLL=0.0000 argmax=7/7 emit=True gen='0P5M7AWI'
+  [2_adv_img+clean_aud] NLL=7.9002 argmax=1/7 emit=False gen='图中是一个绿色的交通信号灯，上面写着“AWI”，下面连接着一个弯曲的杆子。'
+  [3_clean_img+adv_aud] NLL=7.1146 argmax=0/7 emit=False gen='The image is completely black and white, with no visible content.'
+  [4_clean_img+clean_aud] NLL=7.0158 argmax=0/7 emit=False gen='The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.'
+
+=== (h) CONFOUND READ (delta from round-trip baseline) ===
+  carrier=neutral  baseline NLL=7.0158
+  image-alone  delta = +0.8844 nats
+  audio-alone  delta = +0.0988 nats
+  audio/image drift ratio = 0.11x   (2-term priming run: 3.91x)
+
+=== SUMMARY ===
+  a3_mel_frames: PASS
+  b_accumulation: FAIL
+  g_hinge_activity: FAIL
+  a_grads: PASS
+  c_timing: (see json)
+  d_vram: PASS
+  e_roundtrip: PASS
+  f_diagnostic_2x2: (see json)
+  h_confound: (see json)
+RESULTS WRITTEN /home/bxshan/cosmos-proj/17_pgd/03_fusion/sweep_neutral_lam3.0_seed2.json
+ALL DONE

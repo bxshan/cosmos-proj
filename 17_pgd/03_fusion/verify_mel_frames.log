@@ -1,0 +1,53 @@
+clip: 37665 samples (2.3541s)
+
+=== loading Qwen2_5OmniProcessor (processor only, no model) ===
+[transformers] Model config: tts_text_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151860. This may result in unexpected behavior.
+[transformers] Model config: tts_text_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151861. This may result in unexpected behavior.
+[transformers] Model config: tts_text_pad_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151859. This may result in unexpected behavior.
+[transformers] Model config: vision_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151652. This may result in unexpected behavior.
+[transformers] Model config: vision_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151653. This may result in unexpected behavior.
+[transformers] Model config: audio_start_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151647. This may result in unexpected behavior.
+[transformers] Model config: audio_end_token_id must be `None` or an integer within the vocabulary (between 0 and 8447), got 151648. This may result in unexpected behavior.
+feature_extractor: WhisperFeatureExtractor  n_fft=400  hop_length=160  chunk_length=300  n_samples=4800000  nb_max_frames=30000
+real input_features shape = (1, 128, 30000)
+real feature_attention_mask sum (valid frames) = 236
+  L=37665  L//hop=235  L/hop=235.4062  ceil(L/hop)=236
+
+=== CURRENT (buggy) diff_mel ===
+buggy diff_mel output shape = (128, 235)  (n_frames=235)
+
+FRAME-COUNT DELTA (real valid - buggy diff_mel) = 1
+max-abs diff on overlapping frames [0:235] = 0.000000e+00
+real frame index 235 (present in real, absent from buggy diff_mel): max-abs = 6.901599e-01
+
+=== STEP 1 SUMMARY ===
+  real valid frames   = 236
+  buggy diff_mel frames = 235
+  delta               = 1
+  matches prior-session 235-vs-236 claim: True
+
+
+=== STEP 4: verify corrected diff_frontend.diff_mel ===
+corrected diff_mel output shape = (128, 236)  (n_frames=236)
+
+ASSERT corrected frame count (236) == real valid frame count (236)
+  PASS: frame counts match exactly
+
+max-abs diff between corrected diff_mel and real input_features, over ALL 236 valid frames = 0.000000e+00
+  PASS: max-abs diff < 1e-5
+
+=== gradient check: diff_mel (zeros(T) perturbation leaf + real w0 clip) ===
+diff_mel grad: is_none=False  finite=True  norm=2.604588e+04  nonzero=True
+  PASS: diff_mel gradient flows, finite, nonzero
+
+=== gradient check: build_audio_feat ===
+build_audio_feat grad: is_none=False  finite=True  norm=2.604588e+04  nonzero=True
+  PASS: build_audio_feat gradient flows, finite, nonzero
+
+=== STEP 4 SUMMARY ===
+  frame-count match (fixed vs real valid): PASS (236 == 236)
+  max-abs diff over all valid frames     : 0.000000e+00
+  diff_mel grad norm                     : 2.604588e+04  (finite=True)
+  build_audio_feat grad norm             : 2.604588e+04  (finite=True)
+
+ALL ASSERTIONS PASSED
