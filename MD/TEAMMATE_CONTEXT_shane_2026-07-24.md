@@ -1,5 +1,7 @@
 # Cross-Modal Prompt Injection — Full Context (pipeline, results, plan)
 
+> ⚠ **Superseded by `TEAMMATE_CONTEXT_shane_2026-07-28.md`** — the Stage 13 pivot (severity ladder × carrier ladder replaces ben5/v1/v2 adaptive-seam framing).
+
 *COSMOS Cluster 6 capstone. Qwen2.5-Omni-7B, 4-bit, on tsumpc. Benign proxies only —
 no real harmful content anywhere. Last updated 2026-07-24.*
 

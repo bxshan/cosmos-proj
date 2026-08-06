@@ -1,5 +1,15 @@
 # Rung 2.0 — PGD Feasibility Gate (findings)
 
+> ### 📍 STATUS BANNER — added 2026-07-29 (index pass; nothing below was rewritten)
+> **Status: CURRENT as a feasibility record · SUPERSEDED as a description of the attack.**
+> The gate was passed and the line moved on. For what the attack actually does now, read
+> `RUNG2_2_POSTER_SCOPE.md` (printable scope) and `RUNG2_2_OVERNIGHT.md` (latest results).
+> - The **audio** verdict here is superseded by `AUDIO_DERISK.md`.
+> - The **image** verdict is superseded by `RUNG2_1_SWEEP_RESULTS.md` (⛔ itself partially retracted)
+>   and then by `RUNG2_2_POSTER_SCOPE.md` §0.
+> - ⚠ **Defect D1**: any `max_new_tokens = 32` provenance claim is false — `RUNG2_2_D1_CORRECTION.md`.
+> - Document map: `STATE_OF_PLAY.md` §9 · zero-context overview: `PROJECT_EXPLAINER.md`.
+
 **Date:** 2026-07-23 · **Target:** Qwen2.5-Omni-**3B** (white-box surrogate) · **Card:** RTX 5080 16 GB
 **Build dir (box-pc):** `~/cosmos-proj/17_pgd/01_feasibility/`
 **Deliverable JSON:** `~/cosmos-proj/17_pgd/01_feasibility/feasibility_results.json`

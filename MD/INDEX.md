@@ -1,5 +1,11 @@
 # INDEX — COSMOS Cluster 6 Cross-Modal Injection Project
 
+> ### 📍 THE CURRENT MAP IS ELSEWHERE — added 2026-07-29
+> - **`PROJECT_EXPLAINER.md`** — the project explained from zero.
+> - **`STATE_OF_PLAY.md`** — decisions, hazards, what may not be said, and **§9: the complete,
+>   maintained map of every document in `MD/`.** The reading order below is retained for the
+>   symbolic / proposal-stage material only.
+
 > **STALE as a reading guide** (this file originally described the pre-feasibility proposal stage). Current-state map below.
 
 ## Current state (2026-07)

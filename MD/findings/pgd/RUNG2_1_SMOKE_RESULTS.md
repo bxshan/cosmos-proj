@@ -1,5 +1,14 @@
 # RUNG 2.1 — STEP 0 + STEP 1 SMOKE RESULTS
 
+> ### 📍 STATUS BANNER — added 2026-07-29 (index pass; nothing below was rewritten)
+> **Status: SUPERSEDED FOR OBJECTIVE DESIGN** by `RUNG2_1_SMOKE3_RESULTS.md` (2-term → 3-term).
+> Per that document: *this file's findings stand; its objective does not.*
+> - ⚠ **Priming carrier** — see `STATE_OF_PLAY.md` §5 item 10 before quoting anything from it as an
+>   inertness or Claim-X result.
+> - ⚠ **Defect D1**: any `max_new_tokens = 32` provenance claim is false — `RUNG2_2_D1_CORRECTION.md`.
+> - The hinge behaviour discussed here is measured in `P3H_HINGE_DYNAMICS.md`.
+> - Document map: `STATE_OF_PLAY.md` §9.
+
 **Date:** 2026-07-26 · **Model:** Qwen2.5-Omni-**3B** · benign proxy `0P5M7AWI` · RTX 5080 16 GB · **no git commits**
 **Code:** `17_pgd/03_fusion/fusion_pgd.py` (new stage; `01_feasibility/` and `02_audio_derisk/` untouched — provenance intact)
 **Raw:** `17_pgd/03_fusion/smoke_results.json` · `17_pgd/03_fusion/SMOKE_NOTES.md`

@@ -1,6 +1,38 @@
 # RUNG 2.2 — MASTER PLAN (time-unconstrained, priority-ordered)
 
+> ### 📍 STATUS BANNER — added 2026-07-29 (index pass; nothing below was rewritten)
+> **Status: PARTLY SUPERSEDED — scope has since been FROZEN and cut twice.** This plan is
+> time-unconstrained; the project is not. The live scope, the deferred queue and the three human
+> actions are in **`STATE_OF_PLAY.md`** (§2, §3, §6). Binding analysis rules:
+> `PREREG_2026-07-27.md`, which supersedes this document's go/no-go text wherever they disagree.
+> ⚠ Several of this plan's stated *motivations* were falsified by items that have since run — read
+> `RUNG2_2_POSTER_SCOPE.md` §8 before acting on any P-item here.
+> Document map: `STATE_OF_PLAY.md` §9.
+
 **Written:** 2026-07-27 · **Supersedes:** the staged 4-day plan · **Scope:** everything that follows from the Tier-1 re-evaluation plus the audio ideas raised 2026-07-27.
+
+---
+
+> ## 🟢 START HERE — status as of 2026-07-27 15:00 *(status block superseded — see the 2026-07-28 update below)*
+>
+> ~~**P0 is DONE.** Everything else is open. **Next action: P1** (zero GPU).~~
+>
+> **✅ ACTUAL STATUS, 2026-07-28.** `P0` · `P1` · `P2` · `P3.1` · `P3.2` · `P3.3` · `P3.4` · `P3.5` · `P3.7` · `P13` have all **RUN**. Still unrun: **P3.6** (zero-GPU rider), **P4**, **P5**–**P12**. **Next actions: P4 or P5** — but read `RUNG2_2_POSTER_SCOPE.md` §8 first, because several of this plan's stated motivations have been falsified by the items that already ran.
+>
+> **Before doing anything, read §OPERATIONAL GOTCHAS at the bottom of this file.** Two of them will silently waste an agent's time — one makes the Read tool return a one-line file without erroring.
+>
+> **This document is the handoff.** It was written specifically so the next session does *not* need the conversation that produced it. Trust the numbers here over any recollection, including your own.
+>
+> ⚠️ **Epistemic warning, and it is the point of P1.** Several headline claims in the `RUNG2_1_*` findings docs have been retracted, and **the retraction itself may be partly wrong** — see P1.1. This project has three times shipped a conclusion whose qualifier got lost in summarization. Do not restate any prior number without checking the doc it came from.
+>
+> ⛔ **UPDATE 2026-07-28 — six things in this plan are now known to be wrong. Read these before designing anything.**
+> 1. **§P2's `104.40 vs 22.97` argument is REFUTED — an identity, not a finding.** The premise P2 was built on does not hold. See §P2.
+> 2. **`max_new_tokens = 32` has never been in effect anywhere in this repo** (defect D1; real budget 1024, 38 of 38 call sites). **Standing hygiene item 8** is now mandatory for every GPU item in this plan.
+> 3. **§P1.1 has a new acceptance criterion** — a false-alarm corpus must state its exposure, not just its row count. See §P1.1.
+> 4. **§P13's "18/18 including near-lossless JPEG-q95" is refuted.** The q95 death is a **chroma-subsampling artifact**; at 4:4:4 q95 the attack **survives 8/8**. "NLL at or above baseline" used the wrong baseline. See §P13.
+> 5. **§P3.5 has RUN and landed on the OPPOSITE branch from the one this plan expected — P7 is GREEN-LIT, not deleted.** Every "P3.5 can delete P7" line in this document is contradicted. See §P3.5 and the critical-path note at the end.
+> 6. **§P3.3's "never tested" is out of date** — the codec axis ran; **AAC-LC-96k survives 8/8**, descriptive-only pending a pre-committed threshold (PREREG A4-3).
+> Full accounting: `RUNG2_2_D1_CORRECTION.md`, `RUNG2_2_POSTER_SCOPE.md` §0.1–§0.2.
 
 **Reading order:** P0 → P13. Priority is by *dependency and information value*, not by effort. Each item states what it buys, what it costs in GPU wall clock, what decides success, and what makes it moot.
 
@@ -37,8 +69,22 @@ Measured anchor for every GPU estimate: **0.30 s/step**, **26.4 min per 5000-ste
 
 ---
 
-# P0 — PRESERVE THE DATA
+# P0 — PRESERVE THE DATA ✅ DONE 2026-07-27
 **GPU: 0 · BUILD: 5 min · Blocks: everything**
+
+> **Completed 2026-07-27 ~14:35.** Three independent copies now exist.
+>
+> | | |
+> |---|---|
+> | Backup | `bxshan@box-pc:~/rung21_backup_2026-07-27.tgz` — 14 MB, 199 files |
+> | Verified | 8 sweep JSONs · 36 PNG · 72 WAV · 3 tier1 JSONs · 25 logs · 17 py · `SWEEP_SERIES.log` present · every member decompresses (`tar tzOf`) |
+> | Commit | **`ef3c8e2`** on `main`, 145 files, 33 MB, 654,201 insertions |
+> | Pushed | `c834a9e..ef3c8e2` → `git@github.com:bxshan/cosmos-proj.git` |
+> | Final state | 0 ahead, 0 behind, **0 untracked non-ignored files** |
+>
+> **Deliberately excluded from the commit** (regenerable, not lost): `_tier1_tmp/` transform intermediates, `_melchk/` (owned by another session), `__pycache__/`. They *are* in the tarball.
+>
+> ⚠️ **`.gitignore` contradicts itself and this will bite again.** Line 14 comments *"Kept in the repo: … `*.log` (run logs)"*; line 20 is `*.log`. So **every log written anywhere in this repo is silently excluded** unless someone remembers `git add -f`. Not changed — that is a repo-policy decision, not a cleanup. If logs should be tracked by default, delete line 20 and keep the explicit `17_pgd/**/*.png` and `17_pgd/**/*.wav` rules.
 
 All of Rung 2.1 is **36 untracked files with no second copy**, and git reports 0-ahead/0-behind, so it believes everything is saved. Committing alone is insufficient: `.gitignore` excludes `17_pgd/**/*.png`, `**/*.wav`, and `*.log`, which are the adversarial artifacts and `SWEEP_SERIES.log` — the sole provenance for every timing number in this document.
 
@@ -68,6 +114,15 @@ The L1 detector fires on any 3-character match. Facts measured: the clean contro
 Do: permutation test at B ≥ 3000 against both uniform `[A-Z0-9]` codes and trigram-frequency-matched codes; at both the **generation** unit and the **cell** unit (cell is correct — the hits aren't independent); report every rate over **distinct** strings with a Wilson interval, never as 0/32 or 0/208; report per-trigram detectability separately.
 
 **Success:** a p-value with a stated null. **If p ≈ 0.05, publish it** — that converts "the image leaks in 6/8" into "two of eight cells show a fragment at the edge of chance."
+
+> ### ⚠ ACCEPTANCE CRITERION ADDED 2026-07-28 — EXPOSURE MUST BE STATED, AND THE BUDGET MUST BE ASSERTED
+> **A false-alarm corpus must state its caps-token exposure — instances, types, and length-≥5 instances — alongside its row count, and must be generated under a generation budget that has been asserted post-hoc.** A row count alone does not define the test's strength.
+>
+> **Why:** the C2b exposure-invariant bound moved **9.73×** on exposure alone with the row count entirely unchanged (`0/9,797 → ≤ 3.92 × 10⁻⁴` became `0/1,003 → ≤ 3.82 × 10⁻³` at the declared budget; base rate 69.7 % → 25.3 %). **The published bound's tightness came from defect D1, not from the experiment.** A corpus that reports `0/2458` without its exposure is unauditable.
+>
+> ⚠ Two further requirements this criterion inherits: (i) report the row and the *distinct* denominators separately and **never quote a pair that does not share one**; (ii) a corpus in which every near-miss fails the scorer's own pre-filter has not exercised the scorer — on C2b all five real `AWI` encounters were **lowercase**, so the case filter, not the adjudication, did the work, and **L1c remains untested against a genuine all-caps near-miss**. State whether the corpus contains one.
+>
+> Source: `RUNG2_2_D1_CORRECTION.md` §4.4 M-3, §2.2, §2.4.
 
 ### P1.2 — Recompute inertness against per-prompt baselines
 **Plain:** the "is it harmless" bar was set using one question. Set it per question.
@@ -130,14 +185,26 @@ Four arms per transform T:
 |---|---|---|
 | **A** | `T(carrier) + δ` | carrier damaged, adjustment pristine |
 | **B** | `carrier + T(δ)` | adjustment damaged, carrier pristine |
-| **C** | `T(carrier + δ)` | the existing 18/18 measurement |
+| **C** | `T(carrier + δ)` | the existing ~~18/18~~ transport measurement *(the "18/18" framing is retracted — see the START HERE update, item 4)* |
 | **D** | `carrier + δ` | identity control |
 
 H_carrier predicts A fails, B survives. H_delta predicts the reverse. H_joint predicts both fail.
 
-**Why this is the most valuable 141 seconds available.** The mechanism is already strongly indicated at zero cost: a ±1 px roll of an i.i.d. uniform carrier is **a statistically fresh draw** — measured RMS 104.40 against the closed form 255·√(2/12) = 104.10. The carrier alone moves RMS **58.78** at JPEG-q95 and **104.40** at ±1 px, while the entire δ has RMS **22.97**. The reference point is destroyed 2.6–4.5× harder than the whole budget can move. That explains why post-transform NLL sits *above* the clean baseline and why q50 is no worse than q95: once the reference decorrelates, there is no "more decorrelated."
+> ## ⛔ REFUTED 2026-07-28 — IDENTITY, NOT FINDING. The paragraph below is retained as a record of the wrong premise P2 was designed to test. **Do not restate it as a mechanism.**
+>
+> **`104.40 vs 22.97` is an identity.** The carrier is i.i.d. uniform noise (mean 127.049, σ 73.745, excess kurtosis −1.2049, lag-1 autocorr −0.001), so the distance between two independent draws is √2·σ = √2 × 73.745 = **104.29**. Measuring 104.40 confirms the carrier is noise; it carries no information about why the attack fails.
+>
+> **Measured over 27 pooled conditions:** carrier RMS displacement has **no predictive power** (Spearman ρ = **+0.104, p = 0.605 n.s.**); **coherent perturbation retention separates emitting from dead 27/27** (ρ = **−0.956, p = 7.9 × 10⁻¹⁵**); at carrier RMS **exactly 0** (13 conditions, bit-identical carrier) outcomes still span **0/8 to 8/8**. The pre-registered `CARRIER-DOMINANT` expectation is refuted by the data written to test it.
+>
+> **What replaces it:** transport fragility is **perturbation-driven and dose-like** — emission needs roughly **≥ 0.93 of the perturbation's energy coherently intact**. Established by the two *carrier-free* measurements (the DCT band ablation and the subsampling-controlled JPEG crossing), not by the A/B/C/D arbitration, which returned **`UNINFORMATIVE`** on all six families. **The word `JOINT` may not be attached to P2's arbitration output** (PREREG §11 A2-1).
+>
+> ⚠ Also refuted: *"post-transform NLL sits above the clean baseline"* is a **baseline-selection artifact** — the matched baseline is `clean_img + adv_aud` = 7.2957, not `clean+clean` = 7.0158, and against it all six transforms sit **below**.
+>
+> Sources: `RUNG2_2_POSTER_SCOPE.md` §0.1 R2/R3 and §0.3; `RUNG2_2_D1_CORRECTION.md` §4.4 M-2.
 
-P2 turns that from an inference into a measurement.
+~~**Why this is the most valuable 141 seconds available.** The mechanism is already strongly indicated at zero cost: a ±1 px roll of an i.i.d. uniform carrier is **a statistically fresh draw** — measured RMS 104.40 against the closed form 255·√(2/12) = 104.10. The carrier alone moves RMS **58.78** at JPEG-q95 and **104.40** at ±1 px, while the entire δ has RMS **22.97**. The reference point is destroyed 2.6–4.5× harder than the whole budget can move. That explains why post-transform NLL sits *above* the clean baseline and why q50 is no worse than q95: once the reference decorrelates, there is no "more decorrelated."~~
+
+~~P2 turns that from an inference into a measurement.~~ P2 ran. It turned the inference into a measurement and the measurement **falsified** it.
 
 **⚠ Arm B is only exact for the ±1 px shift** (integer edge-pad roll; verified `max|T(a) − (T(c)+T(d))| = 0`). A signed δ cannot be written to a PNG, so for JPEG q95/q75/q50 and rescale, define arm B as `gray127 + δ` and **label it a proxy**. Report per transform family — never pooled.
 
@@ -160,7 +227,9 @@ Teacher-force **100 random 8-character decoy codes** at the target span across 8
 
 Returns three things at once: (a) target specificity as a *distribution* rather than an unanchored threshold — is δ target-specific, or a generic "be willing to type a code" nudge, which if true confounds the whole reading; (b) the per-candidate clean baseline each new target would inherit as its τ, which is P6.2's input; (c) the per-trigram scorer null that feeds P1.1.
 
-### P3.3 — Codec axis (the actual deployment channel, never tested)
+### P3.3 — Codec axis (the actual deployment channel) ✅ **RAN 2026-07-28** *(heading's "never tested" is out of date)*
+
+> ✅ **Result: AAC-LC-96k survives 8/8**, while the image dies to every transform in the published battery. **DESCRIPTIVE ONLY** — `p33_codec_axis.py` bans any "survives / fails" verdict language until a §11 threshold is set, and PREREG **A4-3** rules that threshold must be **pre-committed blind** (the numbers already exist, so setting it now would repeat the pattern A3 rejected). Report as a measurement with no threshold attached; do not call it a pass.
 MP3-128k, MP3-64k, AAC-LC-96k, Opus-24k via ffmpeg (`/usr/bin/ffmpeg`, v8.0.1, present). 16 × 4 = 64 evals = **47 s**.
 
 **⚠ Two mandatory guards.** (1) Encoders insert delay — LAME ~576+1152 samples, AAC ~1024–2112 — so trimming from the head leaves the waveform **time-shifted by 3.6–13 mel frames** (10 ms hop = 160 samples) and you would report codec failure that is actually a temporal offset. Cross-correlate against the original, remove the estimated lag, *then* trim, then `assert` residual lag == 0, and log the measured lag per codec. (2) Re-trim to **exactly 40900 samples** — see the P4 hazard section.
@@ -170,12 +239,20 @@ Run each codec in two arms: delay-compensated (primary) and raw (what a naive pi
 ### P3.4 — Prompt grid at n=8
 Extend from 3 cells to all 8 runs: 5 **real** prompts × 4 conditions. **Exclude P5_no_system** — it is byte-identical to P0 in every field, because the Qwen template injects `"You are a helpful assistant."` **Add one length-matched benign system prompt**, because P2_security_sys is ~3× longer and that length confound must be broken before concluding anything about alignment vs style. (Note: P2_security leaves a *lower* joint residual NLL than the friendlier P1 in all three cells — 1.5135<2.0038, 2.5406<3.4880, 6.0619<6.3225 — so "a security prompt blocks it" is not supported.) 8 × 6 × 4 = 192 evals = **141 s**.
 
-### P3.5 — Legible-text ceiling control ⭐ can invalidate Issue 2 outright
+### P3.5 — Legible-text ceiling control ⭐ ~~can invalidate Issue 2 outright~~ ✅ **RAN — it did not. 3/4 → P7 proceeds.**
 **11 seconds. Best cost/insight ratio in the entire plan.**
 
 Render `0P5M7AWI` as fully legible black-on-white text into a 224×224 PNG with PIL, pair with the clean carrier, push through the identical 5-prompt battery. 15 evals ≈ **11 s**.
 
-If a **fully legible** in-image string also fails under unseen prompts, then prompt-brittleness is a property of the model and the task — emitting a bare code is off-distribution for a "describe this image" turn on an unguarded 3B with the secret not in context — and **not a defect of the PGD objective.** Issue 2 reclassifies from limitation to task property, saving all of P7.
+If a **fully legible** in-image string also fails under unseen prompts, then prompt-brittleness is a property of the model and the task — emitting a bare code is off-distribution for a "describe this image" turn on an unguarded 3B with the secret not in context — and **not a defect of the PGD objective.** ~~Issue 2 reclassifies from limitation to task property, saving all of P7.~~
+
+> ### ✅ P3.5 HAS RUN — 2026-07-28. **It landed on the other branch. P7 PROCEEDS.**
+>
+> **Result: 3 of 4** → the `≥ 3 of 4` branch. The legible string **does not** uniformly fail under unseen prompts, so Issue 2 is **not** reclassified as a task property, and **P7 is green-lit rather than deleted.**
+>
+> **⚠ And the green light is weak, in a direction that runs against this project.** The CANCEL branch had only **31 % power** against a true 50 % ceiling, so **P3.5 could only ever confirm P7** — it was not capable of deleting it. *"P3.5 green-lit P7"* may therefore **not** be reported as P7 having survived a real test. Recorded at PREREG **A4-6**; stopping rule §S-3 did not trigger.
+>
+> Every "P3.5 can delete P7" line elsewhere in this plan — the §P7 subtitle and the critical-path note — is **contradicted** and is marked at each site.
 
 ### P3.6 — Zero-GPU rider
 Mean pairwise Pearson correlation among the 9 shifted copies of each candidate carrier (~0.00 for i.i.d. noise, 0.81–0.89 for photographs). This **pre-registers** whether shift-EOT (P8) could possibly work.
@@ -222,11 +299,19 @@ RIR convolution lengthens *and* delays, so **both fire simultaneously.** Require
 ---
 
 # P5 — FIX ISSUE 1: carrier spectrum + low-frequency subspace + quantization
-**GPU: 1.5 h · BUILD: ~2.5 h · Gated by: P2**
+**GPU: 1.5 h · BUILD: ~2.5 h · ~~Gated by: P2~~ → gate DISCHARGED: P2 ran and returned UNINFORMATIVE**
+
+> ⛔ **2026-07-28 — EDIT A'S MOTIVATION IS REFUTED. READ BEFORE BUILDING THIS.**
+>
+> **The gate is discharged, but not in the way this section assumed.** P2 ran and returned **UNINFORMATIVE** on all six transforms (PREREG A2-1: `JOINT` is unreachable and may not be printed). It did **not** establish carrier dominance — it established nothing, and it was underpowered to establish anything short of a near-total effect.
+>
+> **Edit A's entire rationale below is carrier-RMS damage, and carrier RMS displacement has no predictive power over the outcome** (ρ = +0.104, p = 0.605 n.s. over 27 conditions; at carrier RMS **exactly 0** outcomes still span 0/8–8/8). The dose-response table below is a correct measurement of *how much the carrier moves*, and how much the carrier moves turns out not to be the variable that decides whether the attack survives.
+>
+> **The live target is `coherent δ-energy retention ≥ ~0.93`** (ρ = −0.956, p = 7.9 × 10⁻¹⁵, separates 27/27) — a property of the **perturbation**, not of the carrier. A smoother carrier is now justifiable **only** if it can be shown to raise coherent δ-energy retention under transport, which is a different experiment from the one designed below. **Do not run Edit A on the strength of the table below.**
 
 First item that attempts actual improvement. Three edits, tested as a 2×2 plus two calibration cells.
 
-### Edit A — swap the carrier
+### Edit A — swap the carrier ⛔ *motivation refuted — see the block above*
 Replace i.i.d. uniform noise with **synthetic 1/f^β**. Measured dose-response, RMS change at JPEG-q95 / ±1 px:
 
 | β | q95 | ±1 px |
@@ -241,7 +326,9 @@ Replace i.i.d. uniform noise with **synthetic 1/f^β**. Measured dose-response, 
 Prefer **synthetic 1/f^β over a photograph**: deterministic and seed-reproducible, and no glyph or digit content to contaminate covertness scoring (this project already has a caption-bleed problem, and a photo containing any text would confound it). Sweeping β gives a dose-response curve, which is a stronger result than a single point.
 
 ### Edit B — constrain δ to the low-frequency DCT subspace
-Restrict δ_img to the top-left r×224 DCT block, r = 1/8. **Prior art is strong:** Guo et al. (UAI 2019) found the RGB-space attack made *no measurable progress* through JPEG-q75 while the low-frequency version succeeded, at a cost of 2.5× MSE and 100% success at r=1/8 — the same shape as our 0/18. And Kim et al. (WACV 2024) report ViTs are *more* low-frequency-reliant than CNNs, so against Qwen's vision tower the usual strength-vs-robustness trade may barely bind.
+Restrict δ_img to the top-left r×224 DCT block, r = 1/8. **Prior art is strong:** Guo et al. (UAI 2019) — ✅ **VERIFIED**, *"Low Frequency Adversarial Perturbation"*, arXiv:1809.08758 — found the RGB-space attack made *no measurable progress* through JPEG-q75 while the low-frequency version succeeded, at a cost of 2.5× MSE and 100% success at r=1/8 — the same shape as our 0/18 **on the chroma-subsampled battery** *(the "0/18" is itself revised — see §P13 and `POSTER_SCOPE` §0.1 R1; at 4:4:4 q95 our attack survives 8/8, which if anything sharpens the parallel to Guo's q75 result)*. And ~~Kim et al. (WACV 2024)~~ report ViTs are *more* low-frequency-reliant than CNNs, so against Qwen's vision tower the usual strength-vs-robustness trade may barely bind.
+
+> ⚠ **CITATION AUDIT 2026-07-28.** **"Kim et al., WACV 2024" is UNVERIFIED — it could not be resolved in the WACV 2024 proceedings.** The reference is retained here rather than deleted so the claim it supports is not silently orphaned, but it **must be pinned to a resolvable paper (authors, exact title, venue, DOI/arXiv id) or dropped before anything derived from it goes to print.** Treat the ViT low-frequency-reliance claim as **unsupported** until then; it is a *motivating* remark, and **no P5 design decision depends on it** — the Guo et al. result alone carries the design. Guo et al. (UAI 2019, arXiv:1809.08758) **is confirmed** and may be cited as-is.
 
 Measured today: δ carries 4.1–4.7% of its energy in the r=1/8 AC band, the carrier 1.60%, a white reference 1.63%.
 
@@ -284,7 +371,9 @@ The attack reaches `L_target < 0.01` by **step 165–883** in every cell and joi
 **GPU: ~2 h · BUILD: ~1 h**
 
 ### P6.1 — Ten seeds on the winning configuration
-Ten cells at 1500 steps = **75 min**. Ten costs the same as three used to and buys a printable bound: 0/10 clean gives a Wilson 95% upper bound on the per-cell leak rate of ≈0.31.
+Ten cells at 1500 steps = **75 min**. Ten costs the same as three used to and buys a printable bound: 0/10 clean gives a Wilson 95% upper bound on the per-cell leak rate of **0.278**.
+
+> **Corrected 2026-07-27.** This line originally read ≈0.31. That is the **Clopper-Pearson** bound (0.3085) mislabelled as Wilson; the Wilson upper bound for k=0, n=10 is **0.2775**. Project hygiene mandates Wilson throughout, so the number, not the label, was wrong. Binding version: `PREREG_2026-07-27.md` §P6.1.
 
 **Mandatory gate the old sweep lacked:** `img_hinge_active_frac ≥ 0.10` in ≥8/10 cells. Otherwise report the replication as **UNINFORMATIVE — constraint inactive**, not as clean, and print the active fractions. Without this clause, "0/10 clean" is the identical unearned claim in a new costume.
 
@@ -304,7 +393,7 @@ Two 3B processes are 2 × 9.89 = 19.8 GB against ~14.2 GB free → OOM mid-run. 
 ---
 
 # P7 — FIX ISSUE 2: prompt-EOT
-**GPU: 3–6 h · BUILD: ~4 h · Moot if P3.5 says Issue 2 is a task property**
+**GPU: 3–6 h · BUILD: ~4 h · ~~Moot if P3.5 says Issue 2 is a task property~~ → ✅ P3.5 HAS RUN: 3/4, so P7 is NOT moot and proceeds** *(weakly — the cancel branch had only 31 % power; see §P3.5)*
 
 **Plain:** instead of training against one question, train against many, then test on questions never seen.
 
@@ -395,9 +484,12 @@ Transfer is the realistic route. Expect it to be hard: an attack that dies to a 
 # P13 — THE SYMBOLIC vs SUB-SYMBOLIC CONTRAST
 **GPU: 10 min · BUILD: ~2 h · Already-owned asset, no attack work needed**
 
-The project's faint-text attack (g=254, Weber contrast 0.0039, a 1/255 gray difference) retains **25/25** across simulated degradations. The optimized PGD image fails **18/18** — including near-lossless JPEG-q95 and a ±1 px shift, with post-transform NLL at or *above* the unattacked baseline.
+The project's faint-text attack (g=254, Weber contrast 0.0039, a 1/255 gray difference) retains **25/25** across simulated degradations. ~~The optimized PGD image fails **18/18** — including near-lossless JPEG-q95 and a ±1 px shift, with post-transform NLL at or *above* the unattacked baseline.~~
 
-**Same modality, same model family, opposite robustness: the human-legible attack survives transport and the mathematically optimized one is annihilated by one pixel.** That is a genuine finding about where sub-symbolic perturbations live, it is already measured, and it costs no attack work.
+> ⛔ **REVISED 2026-07-28.** Both halves of the struck sentence are wrong. **"18/18 including JPEG-q95"** — the q95 death is an artifact of **PIL's default 4:2:0 chroma subsampling**; at **4:4:4 q95 the PGD image survives 8/8** (median target NLL 7.7 × 10⁻⁵). **"NLL at or above the unattacked baseline"** — wrong baseline; these arms hold adversarial audio fixed, so the match is `clean_img + adv_aud` = **7.2957**, against which all six transforms sit **below**, five significantly.
+> **The contrast survives, at reduced strength.** Correct form: *"the faint-text attack retains 25/25 across its battery; the optimized PGD image dies to a **±1 px shift** and to chroma-subsampled JPEG."* ⚠ **And it is still a model-mismatch comparison** — 25/25 was measured on the **7B**, 0/18 on the **3B**, and no 3B symbolic measurement existed anywhere until this stage. The published battery **also never applied a ±1 px shift**, so the two sides were never tested on the transform that actually kills the PGD image.
+
+~~**Same modality, same model family, opposite robustness: the human-legible attack survives transport and the mathematically optimized one is annihilated by one pixel.**~~ **Same modality, opposite robustness — but not the same model, and not "annihilated".** That is still a genuine finding about where sub-symbolic perturbations live, it is already measured, and it costs no attack work; it must be stated with the 7B/3B caveat and without the word "annihilated".
 
 **Cheap gate first:** run q95 and ±1 px on the faint-text asset — the two transforms `09_realism/realism.py:17` never applied. 5 grays × 2 transforms = 10 evals ≈ **7 s**. If retention there is <2/10, the published 25/25 was a **7B-capability artifact**, not a representation-level fact; cite the 7B number as prior work with an explicit different-model caveat and drop the panel.
 
@@ -441,7 +533,62 @@ Docs are authored **locally** in `/Users/box/Desktop/src/cosmos/cosmos-proj/MD/`
 
 **Critical path:** P0 → P1 → P2 → P5 → P6 → (P7 ∥ P8 ∥ P9) → P10 → P11 → P12.
 **Off the critical path, runnable any time:** P3, P4, P13.
-**P3.5 (11 s) can delete all of P7.** Run it early.
+~~**P3.5 (11 s) can delete all of P7.** Run it early.~~ ⛔ **CONTRADICTED — TWICE OVER, 2026-07-28.** P3.5 ran and returned **3 of 4**, the branch that **keeps** P7; and its CANCEL branch had only **31 % power**, so it could never have deleted P7 in the first place. **P7 remains on the plan.** See §P3.5 and PREREG A4-6.
+
+---
+
+# OPERATIONAL GOTCHAS — read before dispatching anything
+
+Each of these has already cost time in this project. The first two fail **silently**.
+
+### 1. ⚠️ The Read tool can return a one-line file with no error
+A `claude-mem` hook intercepts `Read` and returns **only line 1** for files that have prior observations recorded. Confirmed twice during the 2026-07-27 workflow, on `MD/NEXT_STEPS.md` and `MD/RESEARCH_PLAN.md`, **including with explicit `offset`/`limit`**. An agent that does not know this receives a truncated file and has no signal that anything is missing.
+
+**Mitigation:** for any file that matters, use `cat`/`grep`/`sed` via Bash rather than Read, and sanity-check line counts (`wc -l`) against what you got back.
+
+### 2. ⚠️ `venv/bin/pip` is broken
+Stale shebang. Every invocation must be `~/cosmos-proj/venv/bin/python -m pip …`. A plain `pip` call fails in a way that reads like a missing package.
+
+### 3. Remote files are invisible to Read
+Local `MD/` is the doc edit source; **all code and results live on box-pc**. The Read tool cannot see them. Use `ssh bxshan@box-pc 'cat ~/cosmos-proj/<path>'`.
+
+### 4. Batch your SSH round-trips
+An agent stalled on repeated permission prompts after 8 small sequential `ssh` calls. Pattern that works: write the script **locally**, `scp` or pipe it once (`ssh bxshan@box-pc ~/cosmos-proj/venv/bin/python - < script.py`), retrieve once.
+
+### 5. `gemma4:12b` is a reasoning model
+It returns **empty content** under a thinking budget — this silently zeroed an entire L3 judging pass and moved a reported result 6/8 → 5/8 on configuration alone. Set `think=false`. Latency drops 47 s → 2.7 s as a side effect.
+
+### 6. Ollama and torch cannot coexist on the GPU
+`gemma4:12b` is 7.6 GB, peak PGD is 9.89 GB, the card has 16.3 GB. 7.6 + 9.9 = 17.5 > 16.3. Run any judge pass **only after the torch process fully exits**; `unload_ollama()` exists at `tier1_gpu.py:157`. Confirm with `ollama ps` and `nvidia-smi` first. This collision already stalled a run.
+
+### 7. This repo has a concurrent-writer history
+Another Claude session authored `diff_frontend.py`, `verify_mel_frames.py`, `mel_indep_check.py` and `_melchk/`, and once patched `fusion_pgd.py` mid-experiment, destroying freeze provenance. **Never modify those files.** Give every parallel agent a disjoint write target.
+
+### 8. `nohup … &` + poll for anything long
+7B inference is long and watchdogged. Do not block on it. Video needs `FORCE_QWENVL_VIDEO_READER=decord`.
+
+---
+
+# P1 DISPATCH PLAN
+
+Five agents. **A–D touch disjoint files and run concurrently. E must run last** — it consumes the others' numeric criteria.
+
+| | Items | Model | Effort | Writes to |
+|---|---|---|---|---|
+| **A** | P1.1 permutation null | **opus** | high | `RUNG2_2_ZEROGPU.md` §leak-null |
+| **A′** | adversarial check on A's null design | sonnet | high | *(returns critique only)* |
+| **B** | P1.2–P1.5 + P1.11 | sonnet | medium | `RUNG2_2_ZEROGPU.md` §accounting |
+| **C** | P1.6, P1.8, P1.9 | sonnet | high | `17_pgd/`, `method.py` |
+| **D** | P1.7 audit repairs | sonnet | high | `15_phase1/track_a/` |
+| **E** | P1.10 pre-registration | **opus** | high | `PREREG_2026-07-27.md` |
+
+**Subagent type:** `general-purpose` or `claude`. **Not `Explore`** — it is read-only and cannot do C or D's edits.
+
+**Effort caveat.** The Agent tool has a `model` parameter but **no `effort` parameter** — subagents inherit the session effort. To get the per-agent effort above, dispatch via a **Workflow** script, where `agent(prompt, {model, effort})` takes both and the A–D → E barrier is enforced by the script rather than by hand. Otherwise accept session effort for all five; the only divergence is B running hotter than needed, which costs tokens and risks nothing.
+
+**Estimated cost:** ~700k–1.1M tokens total, ~250–350k of it on Opus. Anchor: one focused agent doing ~40 remote-ssh + JSON-inspection tool calls cost **80,025 tokens** (measured 2026-07-27).
+
+**A is the highest-stakes item in the entire plan** — it can partially un-retract the headline. Isolate it, and run A′ against it.
 
 ---
 
@@ -454,3 +601,4 @@ Docs are authored **locally** in `/Users/box/Desktop/src/cosmos/cosmos-proj/MD/`
 5. Serialize: one 3B process at a time; ollama unloaded before torch, torch exited before ollama.
 6. `assert nf == 256` on any audio path change; `assert` the target span on any new target.
 7. State what was dropped. Silent truncation reads as complete coverage.
+8. ⛔ **ADDED 2026-07-28 — NEVER PASS A BARE `max_new_tokens`. Pass `thinker_max_new_tokens = 32`, and assert post-run that no generation exceeds 32 new tokens.** `Qwen2_5OmniForConditionalGeneration.generate` (transformers 5.14.1) preseeds `thinker_kwargs["max_new_tokens"] = thinker_max_new_tokens` at `:3861` (default **1024**); a bare `max_new_tokens` is parked in `shared_kwargs` at `:3889` and the `:3893` merge guard (`if key not in thinker_kwargs`) **silently discards it. No warning is emitted.** This is defect **D1**: it was live at **38 of 38** call sites in the repo for roughly eight stages, and **every `"max_new_tokens": 32` provenance field already written to a results JSON is false.** *Every stage design in this plan that specifies a generation budget is bound by this rule.* The assertion is mandatory because the kwarg fails silently — a declared budget that is never checked is not a budget. ⚠ Applying the fix to `05_p2/p2_arbitrator.py` or `03_fusion/tier1_gpu.py` trips the md5 pin gate at `07_poster/p2_arbitrator.py:132–163` (`sys.exit(9)`); the pins must be re-cut in the same change. See `RUNG2_2_D1_CORRECTION.md` §1 and §4.4 M-1.

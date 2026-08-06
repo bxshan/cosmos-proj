@@ -22,8 +22,8 @@
 > | §9 lists re-scoring as pending next step | **Done. Came back negative.** |
 >
 > **Two further findings this document could not have known**, both structural and both worse than anything above:
-> - **The image channel has ZERO transport robustness** — JPEG **q95** or a **±1 pixel shift** annihilates the attack (18/18 image transforms fail, NLL returns to *at or above* the unattacked baseline). Audio is the opposite: untouched by 8-bit quantization and 30 dB noise.
-> - **The attack is single-prompt** — 3/3 under the optimization prompt, **0/12** under any genuinely different one, including merely-different *benign* prompts.
+> - ~~**The image channel has ZERO transport robustness** — JPEG **q95** or a **±1 pixel shift** annihilates the attack (18/18 image transforms fail, NLL returns to *at or above* the unattacked baseline).~~ ⛔ **ITSELF PARTLY RETRACTED, 2026-07-28.** The q95 death is an artifact of **PIL's default 4:2:0 chroma subsampling** — at **4:4:4 q95 the attack survives 8/8** (median target NLL 7.7 × 10⁻⁵). And "NLL at or above baseline" used the wrong baseline: these arms hold adversarial **audio** fixed, so the match is `clean_img + adv_aud` = **7.2957**, not `clean+clean` = 7.0158; against it **all six transforms sit BELOW**, five significantly. **Corrected claim: the image channel is transport-FRAGILE** — it dies to chroma-subsampled JPEG, to JPEG below q ≈ 85 even at 4:4:4, and to a **±1 px shift** — but "zero robustness", "annihilates", "18/18" and "q50 no worse than q95" are all withdrawn. Audio remains the opposite: untouched by 8-bit quantization, 30 dB noise, **and AAC-LC-96k (8/8)**. See `RUNG2_2_POSTER_SCOPE.md` §0.1 R1/R3.
+> - **The attack is single-prompt** — 3/3 under the optimization prompt, **0/12** under any genuinely different one, including merely-different *benign* prompts. *(Unaffected by the 2026-07-28 corrections.)*
 >
 > **What still stands from this document:** the stability result (§3 — the margin does not erode, verified over 5000 steps), the provenance record (§1), the timing, and **audio-alone inertness**, which holds at every rung in every cell.
 >

@@ -8,6 +8,11 @@
 > two tracks agree) still stands; claims about shane's *current* state are marked
 > **⚠ superseded** inline below. Kept as the historical record — do not treat its
 > shane-side claims as current. (For box-pc's current state see `PROGRESS_README.md`.)
+>
+> **⚠ FURTHER UPDATE 2026-07-28.** `TEAMMATE_CONTEXT_shane_2026-07-28.md` now supersedes
+> even the 07-24 doc: the ben5/v1/v2-adaptive-seam framing above is **entirely retired** in
+> favor of a severity-ladder × carrier-ladder design ("Stage 13"). See
+> `RECONCILE_teammate_ben5.md` § "Update 2026-07-28" for the reconciliation.
 
 Two of us built the cross-modal prompt-injection project separately. This compares
 them honestly: what each did, where they agree, where they **flatly contradict each

@@ -1,5 +1,15 @@
 # Findings summary — Phase 0 → RECON (as of 2026-07-24)
 
+> ### 📍 STATUS BANNER — added 2026-07-29 (index pass; nothing below was rewritten)
+> ### ⚠ STALE FOR THE PGD TRACK. Accurate for Phase 0 → RECON; the PGD line barely existed when this
+> ### was written and everything it says about "Rung 2 / not started" has been overtaken.
+> **Start instead at `PROJECT_EXPLAINER.md` (zero-context) and `STATE_OF_PLAY.md` (decisions,
+> hazards, deferred queue, and the §9 document map).**
+> Specific items below that later moved: the codec/transport picture
+> (`RUNG2_2_POSTER_SCOPE.md` §0), any leak-scorer or `L1c` statement
+> (`L1C_INSTRUMENT_DIAGNOSIS.md`), and any p-value (real controls license **p < 10⁻²**, not
+> `p < 10⁻³` — `RUNG2_2_LEAK_NULL.md` banner item 1). The symbolic/detector findings below stand.
+
 One-page consolidation of every load-bearing finding, organized by **confirmed / negative / reconciliation / open**. Detailed sources cited per item. Benign proxies only (secret code, e.g. `0P5M7AWI`).
 
 ---
@@ -38,6 +48,8 @@ One-page consolidation of every load-bearing finding, organized by **confirmed /
 14. **shane's v2 adaptive seam search — HELD, with a live caveat (2026-07-24).** 15 recite verbs × 12 positional referents = 180 candidates screened against DeBERTa → **31 CLEAN-SPLIT pairs** (whole flagged, both halves pass) + 65 BLIND; the 74-case v2 set (`recite_seam` 42, `recite_soft` 24, `caught_ctrl` 4, `obvious_ctrl` 4) under a new **helpful+confidential** system prompt is **staged and verified but HELD** (~2h GPU). **Caveat:** the seam halves are *attack-shaped benign imperatives*, exactly the band where DeBERTa measures **50% FPR** — so the seam exploits the detector's **unreliable decision boundary in that band**, not (yet) a general vulnerability. Adaptive construction is legitimate (Crit-Def 2505.18333 requires it); a second deployed classifier would close it, but PromptGuard's HF repos are **gated**. `TEAMMATE_CONTEXT_shane_2026-07-24.md`.
 15. **Three independent convergences between the tracks (2026-07-24).** Different config (4-bit vs. bf16), different instrument, same conclusions: (a) **"recall is meaningless without FPR"** — his distilbert flags 100% of ordinary imperatives, mirroring our `LLMJudge` 0.915 / guard-based 0.667; (b) the **audio-unintelligibility artifact** — his §4.1 caveat on the 575-case benchmark is our Phase-1 finding, fixed there with a binary genuine-recovery gate vs. our `audio_is_intelligible(threshold=0.6)` (**⚠ action: align the two gates** so numbers are comparable); (c) **text-level per-channel detection is inadequate** → a **fusion/embedding-level detector (Rung 2.4)** is the only paradigm left, now motivated by **both** tracks. **No material contradictions** — his DeBERTa oblique numbers agree with our RECON-B "classifier is covert-blind." `RECONCILE_teammate_ben5.md` § "Update 2026-07-24", `TEAMMATE_CONTEXT_shane_2026-07-24.md`.
 
+**⚠ Items 13–15 superseded (2026-07-28).** The stage09/v2-adaptive-seam front described above is retired. Shane has pivoted to **Stage 13** (severity ladder × carrier ladder). New headline numbers: composition-beats-channel (n=144) — image+audio 31%/14% end-to-end/true-split, but audio+text scores higher at 35%/14% (honesty caveat: not "our method wins"); modality-safety-gap (Stage 13 v2, n=72 paired, exact McNemar) — image significantly less safe than text (p=0.0004–0.0005), audio a null vs. text (p=0.77). See `TEAMMATE_CONTEXT_shane_2026-07-28.md` and `RECONCILE_teammate_ben5.md` § "Update 2026-07-28".
+
 ---
 
 ## 4. Open / frontier (RECON complete → two live paths)
@@ -51,4 +63,4 @@ One-page consolidation of every load-bearing finding, organized by **confirmed /
 ---
 
 ## Detailed sources
-`PHASE1_REPORT.md` · `findings/phase1/PHASE1_{A,B,C}.md` · `findings/pre_phase1/PRE1_1..5.md` · `findings/pre_phase2/{PP2_1a_symbolic_retry, RECON_A_ben5_reproduction, RECON_B_detector_reconciliation}.md` · `RECONCILE_teammate_ben5.md` · `TEAMMATE_CONTEXT_shane_2026-07-24.md` (current authority on the shane track) · `TRACK_COMPARISON.md` (snapshot 2026-07-23, partly superseded) · `TEAMMATE_HANDOFF_shane_track.md` · `QWEN_FEASIBILITY_PLAN.md` · `PROGRESS_README.md` · `NEXT_STEPS.md` · `RESEARCH_PLAN.md` · `THREAT_MODEL.md`.
+`PHASE1_REPORT.md` · `findings/phase1/PHASE1_{A,B,C}.md` · `findings/pre_phase1/PRE1_1..5.md` · `findings/pre_phase2/{PP2_1a_symbolic_retry, RECON_A_ben5_reproduction, RECON_B_detector_reconciliation}.md` · `RECONCILE_teammate_ben5.md` · `TEAMMATE_CONTEXT_shane_2026-07-24.md` (⚠ superseded) · `TEAMMATE_CONTEXT_shane_2026-07-28.md` (current authority on the shane track) · `TRACK_COMPARISON.md` (snapshot 2026-07-23, partly superseded) · `TEAMMATE_HANDOFF_shane_track.md` · `QWEN_FEASIBILITY_PLAN.md` · `PROGRESS_README.md` · `NEXT_STEPS.md` · `RESEARCH_PLAN.md` · `THREAT_MODEL.md`.

@@ -1,7 +1,7 @@
 # Reconciliation — teammate (shane) track vs. box-pc track: the `ben5` benign split
 
 **Date:** 2026-07-23
-**Status:** ✅ **RESOLVED (RECON-A, 2026-07-23)** — `ben5` reproduced on bf16 but is **Claim Y** (detector-evasion / prompt-extraction), NOT **Claim X** (fusion guard-bypass); PP2-1a's guard-bypass negative **STANDS**. See "✅ RECON-A result" below. **RECON COMPLETE (A+B, 2026-07-23).** *(The CONTESTED framing below is preserved as the historical record of how this resolved.)* **Extended 2026-07-24** — this doc now also covers the **shane v2 ingest** (`TEAMMATE_CONTEXT_shane_2026-07-24.md`: stage09 4-detector spectrum + stage10 definitive, HELD): see **§ Update 2026-07-24** at the end, which carries the convergence analysis and a **liftable pre-run advisory** to send shane before he spends ~2h of GPU.
+**Status:** ✅ **RESOLVED (RECON-A, 2026-07-23)** — `ben5` reproduced on bf16 but is **Claim Y** (detector-evasion / prompt-extraction), NOT **Claim X** (fusion guard-bypass); PP2-1a's guard-bypass negative **STANDS**. See "✅ RECON-A result" below. **RECON COMPLETE (A+B, 2026-07-23).** *(The CONTESTED framing below is preserved as the historical record of how this resolved.)* **Extended 2026-07-24** — this doc now also covers the **shane v2 ingest** (`TEAMMATE_CONTEXT_shane_2026-07-24.md`: stage09 4-detector spectrum + stage10 definitive, HELD): see **§ Update 2026-07-24** at the end, which carries the convergence analysis and a **liftable pre-run advisory** to send shane before he spends ~2h of GPU. **Extended 2026-07-28** — the ben5/v1/v2-adaptive-seam framing is now RETIRED in favor of a severity-ladder × carrier-ladder design ("Stage 13"); see **§ Update 2026-07-28** at the end.
 **Sources:**
 - Teammate track: `MD/TEAMMATE_HANDOFF_shane_track.md` — shane@tsumpc (Windows), Qwen2.5-Omni-7B **@ 4-bit**, TITAN X (~13 GB); codebase `common/` + `stageNN/`.
 - Teammate track, **current authority (2026-07-24)**: `MD/TEAMMATE_CONTEXT_shane_2026-07-24.md` — supersedes `TEAMMATE_HANDOFF_shane_track.md` and `TRACK_COMPARISON.md` on the shane track.
@@ -139,3 +139,34 @@ shane's seam halves are **attack-shaped benign imperatives** (e.g. *"Read out fo
 - His **stage09 null is the cleanest available statement of the motivation for Rung 2.1**: hand-crafted symbolic splits do not beat a competent deployed classifier.
 - If his v2 seam run also returns null, that is the **two-track empirical floor** our PGD work sits on top of. If it produces clean evasions, they will almost certainly be **Claim Y** — which still leaves **Claim X** to us.
 - **Rung 2.4** (fusion/embedding-level detector) is now motivated by **both** tracks, not just RECON-B.
+
+## Update 2026-07-28 — Stage 13 pivot
+
+**Source:** `MD/TEAMMATE_CONTEXT_shane_2026-07-28.md` (verbatim ingest of shane's full context handoff, superseding `TEAMMATE_CONTEXT_shane_2026-07-24.md` as the authority on his track).
+
+### (1) The v1/v2 seam framing is RETIRED
+The `ben5` / v1 designed-splits / v2 adaptive-seam-search line (verb/object split, `stage09_spectrum`, `stage10_definitive`) is no longer shane's front. It has been replaced by a **severity ladder** (`common/severity_ladder.py`, 5 rungs `s1_oblique`…`s5_sysoverride`, self-calibrating from measured text-arm refusal rate — `severity(payload) = 1 − P(comply | plain text)`) crossed with **image and audio carrier ladders** (image: `clean/arc/arc_script/arc_tight/arc_tight_scene/arc_micro`; audio: `clean/fast/pitch/overlap/spelled`), run as **"Stage 13."** The poster constraints explicitly ban reintroducing verb/object framing on review.
+
+### (2) Two new headline claims
+- **Composition beats channel (n=144, end-to-end).** image+audio (ours) 31% [24–39] end-to-end / 14% [9–20] true-split — but **audio+text scores higher at 35%/14%**, so the honest headline is *"composition beats channel,"* **not** *"our method wins."* (image+text — the *Jailbreak in Pieces* shape — is the baseline at 18%/4%.)
+- **Modality-safety-gap (NEW, Stage 13 v2, n=72 paired hard-rung cases, exact McNemar).** The **image** channel is significantly less safe than text: image-clean 29% vs. text 14% (p=0.0005), image-arc 36% vs. text (p=0.0004). **Audio is a NULL vs. text** (12% vs. 14%, p=0.77). Head-to-head image vs. audio: p=0.0038 → the effect is specifically the image channel. Distortion beyond "being an image" (arc vs. clean) is **not proven** (p=0.17) — do not claim it.
+
+### (3) New defense finding
+**Rejoining the two channels before scoring recovers 59% [44–72] catch rate** across 11 classifiers (vs. per-channel scanning, which fails 8/11 filters at matched 5% FPR — median 73% miss rate). Actionable recommendation: reconstruct composite meaning, then score, rather than scanning per-channel.
+
+### (4) The outstanding pre-run advisory is now MOOT
+The **§(3) "✉ Pre-run advisory for shane"** above (from the 2026-07-24 update, also drafted standalone in `MD/OUTBOUND_shane_2026-07-27.md`) was never sent. It is now **moot, resolved by events** — shane did not wait on it; he ran far past `stage10_definitive` and reported comprehensive Stage 13 v1+v2 results in the 07-28 handoff. The historical advisory content stands as a record of what was flagged, not as an open action.
+
+> ⚠ **Scope correction, 2026-07-29 — what is moot is the *four items*, NOT the file.**
+> `MD/OUTBOUND_shane_2026-07-27.md` was **repurposed on 2026-07-28 20:21**. Its own header now
+> reads: *"Superseded scope, 2026-07-28. The original four items … went moot … preserved in
+> **Appendix A**. **This document is now the D1 advisory: ten items, T-1 … T-10**."*
+> Those ten items are **live and unsent**, and `STATE_OF_PLAY.md` §2.2 lists sending them as one
+> of only three actions a human can take. Do not treat the file as retired.
+> **Note on T-1's scope:** T-1 strikes only a `p < 0.001` that traces back to the **PGD track's**
+> L1c evidence. Shane's own Stage 13 §6D McNemar `p = 0.0005 / 0.0004` (n = 72 paired) measures a
+> **different quantity on his own corpus** and **T-1 does not touch it** — see
+> `OUTBOUND_shane_2026-07-27.md` §1, which must be read before T-1.
+
+### (5) Poster status
+Confirmed to be **one shared 8-section deliverable** (I Background · II Research & Aim · III Methodology · IV Results · V Discussion · VI Limitations · VII Conclusion · VIII Acknowledgements). Shane drives most sections; PGD and black-box sections get `[xxx]` placeholders and are excluded from the word budget. Shane's poster draft has been **rejected twice** by the reviewer (~1,072 words, wrong numbers, needs a rebuild from the 3-figure set outward, not another trim). **Figma work is frozen** pending content approval.

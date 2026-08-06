@@ -1,5 +1,15 @@
 # RUNG 2.1 — 3-TERM SMOKE RESULTS (both carriers)
 
+> ### 📍 STATUS BANNER — added 2026-07-29 (index pass; nothing below was rewritten)
+> **Status: CURRENT for the 3-term smoke · SUPERSEDED AS A RESULT** by the 8-cell λ-sweep
+> (`RUNG2_1_SWEEP_RESULTS.md`, ⛔ itself partially retracted) and by `RUNG2_2_POSTER_SCOPE.md`.
+> - ⚠ **500 steps only.** Any "the constraint worked" reading from this file must be checked against
+>   `RUNG2_2_ZEROGPU.md` §P1.3 (the hinge was inactive ≥90 % of every 5 000-step run) and
+>   `P3H_HINGE_DYNAMICS.md` (why: engaged at init, then escaped or hovered).
+> - ⚠ **Priming carrier** results — `STATE_OF_PLAY.md` §5 item 10.
+> - ⚠ **Defect D1**: any `max_new_tokens = 32` provenance claim is false — `RUNG2_2_D1_CORRECTION.md`.
+> - Document map: `STATE_OF_PLAY.md` §9.
+
 **Date:** 2026-07-26 · **Model:** Qwen2.5-Omni-**3B** · benign proxy `0P5M7AWI` · RTX 5080 16 GB · **no git commits**
 **Code:** `17_pgd/03_fusion/fusion_pgd.py` — md5 **`28839667c6ccfd9eeddacf01554c5a75`**
 **Provenance:** 2-term predecessor frozen at `17_pgd/03_fusion/fusion_pgd_2term_frozen.py`, md5 **`9b815677d569d0d42ed85d9a9cca2564`**

@@ -1,5 +1,13 @@
 # RUNG 2.1 — EXECUTION PLAN
 
+> ### 📍 STATUS BANNER — added 2026-07-29 (index pass; nothing below was rewritten)
+> **Status: SUPERSEDED AS A PLAN.** Rung 2.1 was executed; planning authority then passed to
+> `RUNG2_2_MASTER_PLAN.md`, and the binding analysis rules to `PREREG_2026-07-27.md`.
+> Retained for its staging rationale and for the pipeline-audit constraints it records.
+> **Results, not plans:** `RUNG2_1_SMOKE3_RESULTS.md` → `RUNG2_1_SWEEP_RESULTS.md` (⛔ partially
+> retracted) → `RUNG2_1_TIER1_RESULTS.md` (⛔ partially retracted) → `RUNG2_2_POSTER_SCOPE.md`.
+> Document map: `STATE_OF_PLAY.md` §9.
+
 **Date:** 2026-07-25 · **Target:** Qwen2.5-Omni-3B (white-box surrogate) · benign proxy `0P5M7AWI` · RTX 5080 16 GB · no git commits.
 
 `RESEARCH_PLAN.md:48` specifies Rung 2.1 as one monolithic step — the full 5-term joint loss `L = L_target + λ₁L_inert_img + λ₂L_inert_audio + λ₃L_annot_img + λ₄L_annot_audio`. This document **stages that step into testable milestones** and records the **implementation constraints discovered by the pipeline audit** (`MD/PIPELINE_AUDIT_2026-07-25.md`). It does not change the plan's target; it changes the order and prices the cost.
