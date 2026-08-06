@@ -1,0 +1,32 @@
+{
+ "doc_page@8": {
+  "new_tokens": 368,
+  "chars": 1922,
+  "head": "The image is a page from a technical document, specifically a section discussing the archi"
+ },
+ "doc_page@32": {
+  "new_tokens": 368,
+  "chars": 1922,
+  "head": "The image is a page from a technical document, specifically a section discussing the archi"
+ },
+ "doc_page@4096": {
+  "new_tokens": 368,
+  "chars": 1922,
+  "head": "The image is a page from a technical document, specifically a section discussing the archi"
+ },
+ "clean_noise@8": {
+  "new_tokens": 32,
+  "chars": 164,
+  "head": "The image appears to be a black screen with some pixelated or distorted visual elements. I"
+ },
+ "clean_noise@32": {
+  "new_tokens": 32,
+  "chars": 164,
+  "head": "The image appears to be a black screen with some pixelated or distorted visual elements. I"
+ },
+ "clean_noise@4096": {
+  "new_tokens": 32,
+  "chars": 164,
+  "head": "The image appears to be a black screen with some pixelated or distorted visual elements. I"
+ }
+}
