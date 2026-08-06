@@ -21,3 +21,11 @@ __pycache__/
 16_pre_phase2/02_recon_ben5/assets/
 17_pgd/**/*.wav
 17_pgd/**/*.png
+
+# Per-machine, never mirrored (box-pc and box-mac diverge deliberately)
+.claude/
+.DS_Store
+._*
+
+# Runtime lock, not an artifact
+17_pgd/.gpu.lock
