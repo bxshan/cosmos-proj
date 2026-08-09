@@ -29,3 +29,21 @@ __pycache__/
 
 # Runtime lock, not an artifact
 17_pgd/.gpu.lock
+
+# ── Reorganisation Phase 0, 2026-08-08 ──────────────────────────────────────
+# Source archives. Blanket rule: a 151 MB drop archive was previously untracked
+# here by luck, not by rule, and GitHub hard-fails any file over 100 MB.
+*.zip
+
+# The forensic original of the teammate handoff. Kept ON DISK as the provenance
+# source for the eventual MD/TEAMMATE_CONTEXT_shane_2026-08-07.md; never tracked.
+/context.md
+
+# Regenerable intermediates, relocated here by a later migration phase.
+derived/
+
+# NOTE — verified 2026-08-08, no rule needed: the teammate tree's own .gitignore
+# misses six asset dirs (assets_screen 1724, assets_t2 2026, assets_exp 19,
+# probe_assets 33, probe_assets2 33, stage08_evasion/_t 5), but the *.png / *.wav
+# rules above already exclude 3,840 of its 3,993 files. A naive `git add -A`
+# stages 153 paths / 4.7 MB with zero media. Confirmed by `git add -An`.

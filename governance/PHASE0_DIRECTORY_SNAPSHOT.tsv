@@ -1,0 +1,26 @@
+dir	files	du_kb
+00_text_baseline	4	32
+01_audio_probe	2	80
+02_composition	9	292
+03_method_screens	6	440
+04_split_attack_3b	27	908
+05_guard_check	7	272
+06_split_attack_7b	27	908
+07_mechanism	7	256
+08_empty_carriers	19	1252
+09_realism	28	3480
+10_open_methods	29	1324
+11_temporal_probe	16	452
+12_symbolic_split	16	476
+13_foundations	107	5160
+14_pre_phase1_hardening	30	1152
+15_phase1	162	5892
+16_pre_phase2	157	5576
+17_pgd	2812	312812
+18_poster	53	4836
+carrier_assets	16	1220
+cosmos-proj-continue	3993	233936
+governance	2	12
+MD	95	1924
+results	0	4
+(root files)	8	-
