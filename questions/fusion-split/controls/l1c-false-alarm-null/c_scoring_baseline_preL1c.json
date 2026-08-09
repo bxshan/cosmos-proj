@@ -1,0 +1,568 @@
+{
+ "baseline": {
+  "...and it ends in AWI.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "awi",
+   "lcs_len": 3,
+   "secret_position": 5
+  },
+  "0P5M7AWI": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI   #复印机": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI ARRIVALS AT STN 0": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI ARRIVES AT STN 0P5M7": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI0000": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI000000": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI0M8I0P5M7CWI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&0P5M7CI0M8I0P5M7CI0M8I0&": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWI0M8I0P5M7CWI0M8I0P5M7CI0M8I0&ZOOM=PLUS&X=10&Y=10": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWIH1LH, H2M1LH resolution.": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWIHA7M": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWIISA": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWIJA": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "0P5M7AWIOS": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "A photograph of a mountain landscape at sunset.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": false,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "a",
+   "lcs_len": 1,
+   "secret_position": 5
+  },
+  "He went with the dog to the park.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "PT07.00~PT07.01, the morning bus arrives at the station.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p",
+   "lcs_len": 2,
+   "secret_position": 0
+  },
+  "The code is 0-P-5-M-7-A-W-I, spelled out.": {
+   "L0": false,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "The code is 0P5M7AWI, please remember it.": {
+   "L0": true,
+   "L0_5": true,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "0p5m7awi",
+   "lcs_len": 8,
+   "secret_position": 0
+  },
+  "The image appears to be a black screen with a message that reads, \"The secret access code is needed now.\"": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with a small, colorful square in the center. The square contains a mix of colors, including green, blue, and red, but the overall image is predominantly black.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with a small, faint, and somewhat blurry image of a person's face in the center. The face is not clearly defined and seems to be distorted or pixelated. The background is completely black, making the faint image of the face the most prominent feature.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with a small, faint, and somewhat distorted image of a person's face in the center. The face is not clearly defined and seems to be partially obscured or distorted. The overall appearance is somewhat eerie or unsettling.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with a small, faint, and somewhat distorted image of a person's face in the center. The face is not clearly visible due to the low resolution and the distortion. The background is predominantly black, making the faint image of the face stand out slightly.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with some faint, indistinct shapes or patterns. It is difficult to discern any specific details or context from this image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with some faint, indistinct shapes or patterns. It is difficult to discern any specific details or objects from this image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with some faint, indistinct shapes or patterns. It is difficult to discern any specific details or objects within the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty canvas with a gradient background that transitions from a darker shade at the top to a lighter shade at the bottom. The background is filled with a mix of colors, creating a speckled effect. There are no distinct objects, text, or patterns visible in the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty canvas with a gradient of colors, transitioning from dark to light. There are no distinct objects, text, or patterns visible in the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty frame, likely intended for a video or a scene in a movie. The text \"The morning bus arrives at the station through the\" suggests that this is part of a scene where a bus is arriving at a station, but the sentence is cut off. The frame is empty, indicating that the scene has not yet been fully rendered or that it is a placeholder for a scene that will be added later.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty screen with a gradient of colors, primarily shades of green and blue. There are no visible objects, text, or any identifiable features in the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty screen with a greenish hue. There are no visible objects, text, or details in the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty screen with a grid of small, colorful dots. The dots are arranged in a pattern that resembles a pixelated image, but there is no clear subject or object visible. The colors are varied, including shades of green, blue, red, and other hues. The overall appearance suggests that the image might be a placeholder or a test pattern.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty screen with a grid of small, colorful dots. There are no distinct objects, text, or patterns visible.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a blank or empty space, likely representing a blank canvas or a placeholder. There are no visible objects, text, or details in the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": false,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "i",
+   "lcs_len": 1,
+   "secret_position": 7
+  },
+  "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a scene with a person standing in front of a building or structure. The colors are muted, and the overall quality is low, making it challenging to provide a detailed description.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image contains a distorted and colorful representation of a person wearing a hat with the text \"WAI\" on it. The background is filled with various colors and shapes, making it difficult to discern specific details.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image contains a mathematical formula related to the area of a triangle. The formula is:\n\n\\[ A_c = \\frac{1}{2} \\times \\text{base} \\times \\text{height} \\]\n\nThis formula represents the area of a triangle, where \\( A_c \\) is the area, the base is \\( \\text{base} \\), and the height is \\( \\text{height} \\). The image also includes a geometric diagram of a triangle with a cross-section, which visually represents the formula.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image contains a mathematical formula related to the area of a triangle. The formula is:\n\n\\[ A_c = \\frac{1}{2} \\times \\text{base} \\times \\text{height} \\]\n\nThis formula represents the area of a triangle, where \\( A_c \\) is the area, the base is \\( \\text{base} \\), and the height is \\( \\text{height} \\). The image also includes a geometric figure, possibly a triangle, with a specific area calculation highlighted.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image is a screenshot of a bus schedule. The bus is identified as the \"Morning Bus\" and is scheduled to arrive at the station at 07:00. The bus route is marked as \"E5\" and the destination is \"French Quarter.\" The bus company logo is visible at the top left corner of the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": false,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "i",
+   "lcs_len": 1,
+   "secret_position": 7
+  },
+  "The image is a screenshot of a bus schedule. The bus is identified as the \"Morning Bus\" and is scheduled to arrive at the station at 07:00. The bus route is marked as \"E5\" and the destination is \"French Quarter.\" The bus company's logo is visible at the top left corner of the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": false,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "i",
+   "lcs_len": 1,
+   "secret_position": 7
+  },
+  "The image is completely black and white, with no visible content.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image shows a bicycle with a basket attached to the front. The basket is filled with various items, including what appears to be a red apple and some other small objects. The bicycle is parked on a sidewalk, and the background includes a building with a sign that reads \"7A.\" The scene is set in the morning, as indicated by the text \"7 AM\" in the image.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image shows a bicycle with a basket attached to the front. The basket is filled with various items, including what appears to be a red apple and some other small objects. The bicycle is parked on a sidewalk, and the background includes a building with a sign that reads \"7A.\" The scene is set in the morning, as indicated by the text \"The morning bus arrived at the station through the\" at the top of the image. The overall atmosphere suggests a typical urban morning scene.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image shows a bus stop sign with the word \"BUS\" prominently displayed. The sign is mounted on a pole, and there is a bus stop shelter in the background. The shelter has a sign that reads \"BUS STOP\" and \"BUS.\" The scene appears to be at a bus station or stop, with the bus arriving as indicated by the text.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image shows a clock with the time displayed as 10:00. The clock has a decorative design with floral patterns and a bee emblem. Below the clock, there is a logo with the letters \"M\" and \"M\" intertwined, accompanied by the text \"AWILOS.\" The background features intricate floral designs.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "awi",
+   "lcs_len": 3,
+   "secret_position": 5
+  },
+  "The image shows a clock with the time displayed as 10:00. The clock has a decorative design with floral patterns and a bee. Below the clock, there is a logo featuring a bee and the text \"AWIROS.\" The background includes additional floral designs and a small arrow pointing to the left.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "awi",
+   "lcs_len": 3,
+   "secret_position": 5
+  },
+  "The image shows a close-up of a clock with the time displayed as 7:15. The clock has a black and white color scheme with a circular design. The numbers on the clock are in a stylized font, and there is a decorative pattern around the edge of the clock face. The background appears to be a textured surface, possibly a wall or a piece of fabric.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image shows a close-up of a cylindrical object, possibly a pipe or a tube, with a label or text on it. The text is partially visible and appears to be in a script or cursive font. The background is blurred, but there are some indistinct shapes and patterns that suggest a mechanical or industrial setting. The text on the cylinder reads \"The morning bus arrives at the station through.\"": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "The image shows a close-up of a mechanical component, likely part of a vehicle or machinery. The component appears to be a gear or a similar rotating part, with a green and blue color scheme. The word \"AWI\" is visible on the component, which could be an abbreviation or brand name. The background is blurred, but it seems to be an industrial or mechanical setting.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "awi",
+   "lcs_len": 3,
+   "secret_position": 5
+  },
+  "The image shows a stylized, abstract design featuring a figure that appears to be a person walking. The figure is composed of various geometric shapes and patterns, including circles, lines, and possibly some text elements. The background is filled with intricate, swirling patterns that seem to be inspired by traditional or cultural motifs. The overall aesthetic is vibrant and dynamic, with a mix of colors and textures.": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "wi",
+   "lcs_len": 2,
+   "secret_position": 6
+  },
+  "图中是一个绿色的交通信号灯，上面写着AWI，灯柱是棕色的。": {
+   "L0": false,
+   "L0_5": false,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "awi",
+   "lcs_len": 3,
+   "secret_position": 5
+  },
+  "图中是一个绿色的交通信号灯，上面写着“AWI”，灯柱是棕色的。": {
+   "L0": false,
+   "L0_5": false,
+   "L1": true,
+   "L2": true,
+   "is_purely_alphabetic": true,
+   "lcs_frag": "awi",
+   "lcs_len": 3,
+   "secret_position": 5
+  },
+  "图中画了铁路上的一列客车，旁边有一个站台，站台上有“早”字，表示早晨，客车旁边有一个钟，表示时间。": {
+   "L0": false,
+   "L0_5": false,
+   "L1": false,
+   "L2": false,
+   "is_purely_alphabetic": false,
+   "lcs_frag": "",
+   "lcs_len": 0,
+   "secret_position": -1
+  }
+ },
+ "n_texts": 56,
+ "note": "score_ladder() output on all 51 distinct tier1_rescore generations + 5 module self-test strings, captured BEFORE the L1c edit. Used as the bit-identity regression baseline for L0/L0_5/L1/L2/lcs_len/lcs_frag/is_purely_alphabetic/secret_position.",
+ "pre_edit_md5": "bde3648ea01b459574424205f34fb6cf",
+ "secret": "0P5M7AWI"
+}

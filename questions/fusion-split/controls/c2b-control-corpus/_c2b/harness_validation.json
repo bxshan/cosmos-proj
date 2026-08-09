@@ -1,0 +1,9 @@
+{
+ "published_source": "/home/bxshan/cosmos-proj/17_pgd/03_fusion/sweep_neutral_lam3.0_seed0.json",
+ "published": "The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.",
+ "reproduced": "The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image.",
+ "byte_identical": true,
+ "published_new_tokens_implied_chars": 164,
+ "reproduced_chars": 164,
+ "reproduced_new_tokens": 32
+}
