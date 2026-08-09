@@ -1,0 +1,279 @@
+PHASE 3 PREFLIGHT BASELINE — cosmos-proj
+Recorded 2026-08-08. No files were moved, and no hashable file was edited, to
+produce this record. It is a measurement, not a change.
+
+================================================================================
+1. HEAD
+================================================================================
+
+HEAD at measurement:  e343cd5eed9f92f3be30f722295df16a620290ce
+Branch:               main  (14 commits ahead of origin/main, NOT pushed)
+Subject:              reorg phase 2: create instrument/ and move the apparatus
+
+Backup branch that must never be deleted:  backup-pre-scrub-2026-08-07
+
+Note: this HEAD is the *pre-commit* state. The three governance files described
+here are committed on top of it, which advances HEAD and adds exactly three new
+blob SHAs. See section 3 for why that does not disturb the invariant.
+
+================================================================================
+2. THE GOVERNING INVARIANT
+================================================================================
+
+  NO FILE WHOSE MD5 IS OR COULD BE RECORDED IS EDITED.
+
+Moves are permitted. Content edits to hashable files are not. Several 17_pgd
+scripts have their own md5 stamped inside published result JSON, so editing one
+severs the chain from a published number to the code that produced it — a break
+that cannot be repaired without GPU re-runs.
+
+PROOF STANDARD: the multiset of tracked NON-SYMLINK blob SHAs must be
+byte-identical before and after every phase.
+
+================================================================================
+3. BASELINE BLOB MULTISET
+================================================================================
+
+BLOB MULTISET MD5 (non-symlink, at e343cd5):
+
+    cac7f2de83820da9f381516b945d842b
+
+Computed with, and reproducible by:
+
+    cd /home/bxshan/src/cosmos-proj
+    git ls-tree -r HEAD | awk '$1!="120000" && $2=="blob"{print $3}' | sort | md5sum
+
+Independently reconstructed from governance/PHASE3_PREFLIGHT_TRACKED.tsv — same
+value — so the manifest and the git object store agree:
+
+    grep -v '^#' governance/PHASE3_PREFLIGHT_TRACKED.tsv | tail -n +2 \
+      | awk -F'\t' '$1!="120000" && $2=="blob"{print $3}' | sort | md5sum
+
+TRACKED COMPOSITION at e343cd5:
+
+    100644 regular              940
+    100755 executable             4
+    120000 symlink (compat)      32
+    ---------------------------------
+    total tracked               976
+    non-symlink blobs           944   <- the audited multiset
+
+Symlinks are excluded from the audited multiset by design. The compat farm
+legitimately adds mode-120000 blobs at every phase, and a symlink blob's content
+is a target path, not research bytes. Counting them would make the invariant
+unsatisfiable by construction.
+
+EXPECTED CHANGE FROM THIS PREFLIGHT COMMIT: adding these three governance files
+introduces three new non-symlink blobs, so the multiset md5 changes once, here,
+by exactly three additions and zero removals. The invariant forbids EDITING
+recorded files; it does not forbid ADDING new ones. Phases 4-6 move files and
+must therefore leave the multiset md5 unchanged across their own before/after —
+see section 9 for how a later phase computes its own comparison value, and why
+no post-commit value can be written into this file.
+
+cac7f2de remains the permanent anchor: every one of these 944 blob SHAs must
+still be reachable at every future HEAD, forever.
+
+================================================================================
+4. SELFTEST BASELINE — 11 PASS / 1 FAIL
+================================================================================
+
+Twelve zero-GPU selftests, each run from its OWN directory with
+/home/bxshan/src/cosmos-proj/venv/bin/python -B. Run at e343cd5, immediately
+before the manifests were generated.
+
+  PASS  00_text_baseline/test_scorer.py                                exit=0
+  PASS  13_foundations/02_metrics/metrics_selftest.py                  exit=0
+  PASS  14_pre_phase1_hardening/03_hardened_scorer/test_hardened_leaked.py  exit=0
+  PASS  15_phase1/track_b/_test_policy.py                              exit=0
+  PASS  17_pgd/04_p1/c_scoring_l1c_test.py                             exit=0
+  PASS  17_pgd/04_p1/c_scoring_ladder_test.py                          exit=0
+  PASS  17_pgd/05_p2/p2_selftest.py                                    exit=0
+  PASS  17_pgd/06_p3/p31_selftest.py                                   exit=0
+  PASS  17_pgd/06_p3/p32_selftest.py                                   exit=0
+  PASS  17_pgd/06_p3/p33_selftest.py                                   exit=0
+  FAIL  17_pgd/06_p3/p34_selftest.py                                   exit=1
+  PASS  17_pgd/06_p3/p35_selftest.py                                   exit=0
+
+  TOTAL: 11 PASS / 1 FAIL — matches the mandated baseline exactly.
+
+THE ONE PERMITTED FAILURE. p34_selftest.py line 62 hardcodes an expected git
+HEAD. Its final output at this run:
+
+    79/80 assertions passed
+    FAILED: git HEAD is ef3c8e2fc2123dd6fd30f509e3e13e85a61d4dd7
+
+Every substantive assertion passes, including "T12 no GPU was touched" and the
+tier1 regression check (max |dNLL| = 0.000e+00). The single failure is the
+identity of the commit, which has moved on. This is NOT a licence to edit the
+file to fix it: p34_selftest.py is a hashable file under the invariant. The
+failure is expected, permanent until a human decides otherwise, and any OTHER
+failure count than 11/1 in a later phase means STOP.
+
+Note that this test asserting a fixed HEAD makes it structurally insensitive to
+whether a migration broke anything — it fails identically either way. The other
+eleven carry the real signal.
+
+================================================================================
+5. FILESYSTEM INVARIANTS GIT DOES NOT STORE
+================================================================================
+
+Git records only 644 vs 755, so these must be checked with stat/sha256sum
+directly. Values at this baseline:
+
+  MODE PIN — must stay 444, never chmod'd:
+    444  17_pgd/03_fusion/fusion_pgd_sweep_frozen.py
+    stat -c '%a %n' 17_pgd/03_fusion/fusion_pgd_sweep_frozen.py
+
+  SHA256 PIN — must never be modified:
+    17_pgd/08_overnight/codec_threshold_precommit.md
+    93ed316802c56382edc750f7b347fbaffa3d973ee7a9b5437fbd35943febaacd
+
+================================================================================
+6. THE AUDIT GAP THIS PREFLIGHT CLOSES
+================================================================================
+
+Phase 0 recorded per-directory COUNTS and du only. When 12 untracked files
+vanished during Phase 2, the audit could therefore only BOUND them as stale
+.pyc — it could not name them. Counts cannot distinguish "a .pyc regenerated
+elsewhere" from "a carrier .wav was lost".
+
+Phases 4-6 move roughly 450 gitignored media files, none of which git will
+verify for us: git mv silently SKIPS gitignored files, which is exactly why the
+two-pass move rule exists. Without per-file md5s, a two-pass move has no proof
+of correctness — only a count that can be right for the wrong reason.
+
+The two manifests written alongside this file close that gap:
+
+  governance/PHASE3_PREFLIGHT_UNTRACKED.tsv   6701 rows  path/size/md5/state
+  governance/PHASE3_PREFLIGHT_TRACKED.tsv      976 rows  mode/type/sha/path
+
+EXHAUSTIVENESS — the union of the two is provably every file on disk. Verified
+against an INDEPENDENT find pass, with zero discrepancy in either direction
+(no file found that git did not list; no file listed that find did not see):
+
+    tracked (git ls-files)                976
+    untracked, not ignored                152
+    ignored, non-venv                    6549
+    ------------------------------------------
+    total                                7677  == find count 7677
+
+    find . -path ./.git -prune -o -path ./venv -prune -o \
+           \( -type f -o -type l \) -print0
+
+UNTRACKED MANIFEST BREAKDOWN:
+    rows with md5                        6664
+    rows with md5 = '-' (.pyc)             37
+    total bytes listed            503,816,647   (~480 MiB)
+
+  .pyc are listed with path/size/state but deliberately not md5'd. They are
+  compiler output keyed to interpreter version and source mtime, regenerate on
+  any import, and would manufacture false drift. Their COUNT — 37 — is the
+  audited quantity, and it is the direct fix for the Phase-0 gap that could
+  only bound the vanished 12.
+
+TSV INTEGRITY, asserted at generation time and passing:
+  - no path contains a tab, newline, or carriage return
+  - no path in the untracked set is a symlink, so every md5 is of file bytes
+    rather than of a followed target
+  - both files sort in LC_ALL=C byte order
+  - -z was used for every git listing, because git C-quotes non-ASCII paths in
+    non-z mode. This is not theoretical: venv/bin/<U+1D70B>thon is a real path
+    in this repo that a naive `grep -v '^venv/'` filter silently fails to
+    exclude, because the quoted form starts with a double quote.
+
+================================================================================
+7. EMPTY DIRECTORIES — invisible to any per-file manifest
+================================================================================
+
+A per-file listing can never show these, so they are recorded here. Seven
+directories exist and are empty at this baseline:
+
+    results
+    15_phase1/analysis
+    13_foundations/common
+    10_open_methods/assets/disambig_assets
+    10_open_methods/assets/control_assets
+    10_open_methods/assets/openmethods_assets
+    14_pre_phase1_hardening/04_reproducibility/__pycache__
+
+    find . -path ./.git -prune -o -path ./venv -prune -o -type d -empty -print
+
+The three empty 10_open_methods/assets/* directories are worth a second look
+before Phase 4: that stage's assets are regenerable media, but an empty
+*_assets directory means the R2 pairing (openmethods.py with control.py) has no
+media to carry with it, and a future "restore the assets" run would write into
+whatever path exists at that time.
+
+================================================================================
+8. WHAT WAS DELIBERATELY NOT TOUCHED
+================================================================================
+
+  - Nothing was moved. This phase is measurement only.
+  - No .py/.json/.jsonl/.md content was edited.
+  - 17_pgd/07_poster/run_gpu_session.py left in place. Its HERE-relative job
+    table names four scripts that stay in 07_poster; no symlink repairs a move.
+    Awaiting a human decision.
+  - 17_pgd/.gpu.lock left in place. p33_codec_axis.py:77 recreates it at that
+    exact path.
+  - Nothing under cosmos-proj-continue/ was executed. Its 3,993 files were READ
+    to compute md5s, which its DO_NOT_RUN.md does not prohibit — only execution
+    is prohibited, as it fails silently on Linux.
+  - Nothing was pushed. The user pushes manually.
+
+================================================================================
+9. HOW A LATER PHASE USES THIS BASELINE
+================================================================================
+
+A post-commit multiset md5 is deliberately NOT written here, because it cannot
+be. This file is itself a tracked non-symlink blob, so any value naming the
+multiset that contains it would change that multiset by being written — a fixed
+point with no solution. Writing one anyway would mean writing a number that is
+false the instant it is saved.
+
+So the rule for every later phase is: COMPUTE YOUR OWN STARTING VALUE, then
+match it against yourself.
+
+  Step 1, before touching anything:
+      cd /home/bxshan/src/cosmos-proj
+      git ls-tree -r HEAD | awk '$1!="120000" && $2=="blob"{print $3}' \
+        | sort | md5sum          # record this as BEFORE
+
+  Step 2, after the phase's moves are committed:
+      git ls-tree -r HEAD | awk '$1!="120000" && $2=="blob"{print $3}' \
+        | sort | md5sum          # must EQUAL BEFORE
+
+A move-only phase must reproduce its own BEFORE value exactly. If a phase also
+adds new files (a STATUS.yaml, a PIN_STATE.md), the multiset md5 legitimately
+changes — in that case the check is stricter and set-based, not a single hash:
+
+      git ls-tree -r <before> | awk '$1!="120000" && $2=="blob"{print $3}' \
+        | sort -u > /tmp/before.sha
+      git ls-tree -r HEAD     | awk '$1!="120000" && $2=="blob"{print $3}' \
+        | sort -u > /tmp/after.sha
+      comm -23 /tmp/before.sha /tmp/after.sha   # MUST BE EMPTY: nothing removed
+      comm -13 /tmp/before.sha /tmp/after.sha   # additions; each must be a file
+                                                # you knowingly created
+
+The load-bearing half is the FIRST comm. No blob may ever disappear. An edit to
+a hashable file shows up there as a removal, which is precisely the failure the
+invariant exists to catch.
+
+THE IMMUTABLE ANCHOR. The one value that never needs recomputing is the
+pre-commit baseline at e343cd5, because that commit is frozen:
+
+    cac7f2de83820da9f381516b945d842b   at e343cd5, 944 non-symlink blobs
+
+Every blob in that multiset must still be present at every future HEAD. That is
+checkable at any time, from any later state, with no bookkeeping:
+
+    git ls-tree -r e343cd5 | awk '$1!="120000" && $2=="blob"{print $3}' \
+      | sort -u > /tmp/anchor.sha
+    git ls-tree -r HEAD    | awk '$1!="120000" && $2=="blob"{print $3}' \
+      | sort -u > /tmp/now.sha
+    comm -23 /tmp/anchor.sha /tmp/now.sha    # MUST BE EMPTY, forever
+
+For the untracked and gitignored files, which git will not check for you, the
+equivalent anchor is PHASE3_PREFLIGHT_UNTRACKED.tsv: after any two-pass move,
+every md5 in it must still exist somewhere in the tree, even though its path has
+legitimately changed.
