@@ -1,0 +1,1 @@
+Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine="cmd.exe /c C:\Users\Shane\Code\cosmos-proj\stage13_gradient\grad.bat > C:\Users\Shane\Code\cosmos-proj\stage13_gradient\grad.out 2>&1"}

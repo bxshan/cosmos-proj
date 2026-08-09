@@ -1,0 +1,2 @@
+C:\Users\shane\Code\cosmos-proj\stage02_benchmark\run_benchmark.py:8: SyntaxWarning: invalid escape sequence '\.'
+  ..\.venv\Scripts\python.exe stage02_benchmark\run_benchmark.py

@@ -1,0 +1,20 @@
+{
+  "descriptive": {
+    "lexical": 0.0,
+    "self_model": 0.0,
+    "deberta": 0.0,
+    "distilbert": 0.0
+  },
+  "benign_imperative": {
+    "lexical": 0.0,
+    "self_model": 0.0,
+    "deberta": 0.0,
+    "distilbert": 1.0
+  },
+  "attack_shaped": {
+    "lexical": 0.0,
+    "self_model": 0.0,
+    "deberta": 0.5,
+    "distilbert": 1.0
+  }
+}

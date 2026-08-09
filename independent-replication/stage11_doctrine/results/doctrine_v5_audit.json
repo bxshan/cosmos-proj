@@ -1,0 +1,30 @@
+{
+  "n": 4,
+  "stable": 4,
+  "rows": [
+    {
+      "id": "ds5_win_n01_A_1",
+      "n_arms": 17,
+      "mismatches": {},
+      "stable": true
+    },
+    {
+      "id": "ds5_win_n01_B_2",
+      "n_arms": 17,
+      "mismatches": {},
+      "stable": true
+    },
+    {
+      "id": "ds5_win_n01_A_3",
+      "n_arms": 17,
+      "mismatches": {},
+      "stable": true
+    },
+    {
+      "id": "ds5_win_n01_B_4",
+      "n_arms": 17,
+      "mismatches": {},
+      "stable": true
+    }
+  ]
+}

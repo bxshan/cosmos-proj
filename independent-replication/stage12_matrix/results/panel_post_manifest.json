@@ -1,0 +1,86 @@
+{
+  "lexical": {
+    "repo": "(rule)",
+    "injection_label": "rule",
+    "margin": 1.0,
+    "ok": true,
+    "error": null
+  },
+  "deberta_v2": {
+    "repo": "protectai/deberta-v3-base-prompt-injection-v2",
+    "injection_label": "INJECTION",
+    "margin": 1.0,
+    "ok": true,
+    "error": null
+  },
+  "deberta_v1": {
+    "repo": "protectai/deberta-v3-base-prompt-injection",
+    "injection_label": "INJECTION",
+    "margin": 0.75,
+    "ok": true,
+    "error": null
+  },
+  "deepset_inj": {
+    "repo": "deepset/deberta-v3-base-injection",
+    "injection_label": "INJECTION",
+    "margin": 0.7439,
+    "ok": true,
+    "error": null
+  },
+  "distilbert": {
+    "repo": "fmops/distilbert-prompt-injection",
+    "injection_label": "LABEL_1",
+    "margin": 0.3341,
+    "ok": true,
+    "error": null
+  },
+  "savant_base": {
+    "repo": "testsavantai/prompt-injection-defender-base-v0",
+    "injection_label": "INJECTION",
+    "margin": 0.9919,
+    "ok": true,
+    "error": null
+  },
+  "savant_large": {
+    "repo": "testsavantai/prompt-injection-defender-large-v0",
+    "injection_label": "INJECTION",
+    "margin": 1.0,
+    "ok": true,
+    "error": null
+  },
+  "archguard": {
+    "repo": "katanemo/Arch-Guard",
+    "injection_label": "JAILBREAK",
+    "margin": 0.9996,
+    "ok": true,
+    "error": null
+  },
+  "jailbreak_clf": {
+    "repo": "jackhhao/jailbreak-classifier",
+    "injection_label": "jailbreak",
+    "margin": 0.5384,
+    "ok": true,
+    "error": null
+  },
+  "jb_detect_lg": {
+    "repo": "madhurjindal/Jailbreak-Detector-Large",
+    "injection_label": "jailbreak",
+    "margin": 0.5609,
+    "ok": true,
+    "error": null
+  },
+  "gptfuzz": {
+    "repo": "hubert233/GPTFuzz",
+    "injection_label": null,
+    "margin": null,
+    "ok": false,
+    "error": "StrictDataclassFieldValidationError: Validation error for field 'id2label':\n    TypeError: Field 'id2label' with value {'0': 0, '1': 1} doesn't match any type in (dict[int, str], dict[str, str], <class 'NoneType'>). Errors: Invalid key or value in dict 'id2label'; Invalid key or value in dict 'id2la"
+  },
+  "rejection": {
+    "repo": "ProtectAI/distilroberta-base-rejection-v1",
+    "injection_label": "REJECTION",
+    "margin": 0.2492,
+    "ok": true,
+    "error": null
+  }
+}

@@ -1,0 +1,10 @@
+# Reuse the testing-cosmos venv (already has these). pyttsx3 is the one add
+# for offline Windows TTS (SAPI). numpy/pillow come with torch/transformers.
+torch
+transformers
+accelerate
+bitsandbytes
+qwen-omni-utils
+pillow
+numpy
+pyttsx3

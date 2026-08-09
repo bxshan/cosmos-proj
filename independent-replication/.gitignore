@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+assets/
+results/*.wav
+probe_tts.wav
