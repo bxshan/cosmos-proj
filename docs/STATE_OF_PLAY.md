@@ -274,6 +274,7 @@ status. **Status key:** ✅ current · 🟡 current but scope-limited / partly o
 | `TRACK_COMPARISON.md` | ⛔ | a 2026-07-23 snapshot comparison, partially superseded |
 | `TEAMMATE_HANDOFF_shane_track.md` | 🟡 | the handoff: what was done, the results, how to check them |
 | `OUTBOUND_shane_2026-07-27.md` | ⬜ | **DRAFTED, UNSENT.** Now the D1 advisory, items T-1…T-10. Blocking item: `p < 0.001` must become `p < 10⁻²` (§2.2) |
+| `SHANE_NUMBERS_LEDGER.md` | ✅ | **added 2026-08-09. The enforcement index for every number on shane's track** — the 31%/56% metric change (both correct, same arm, same n), the two-sided McNemar table with each arm named, the five traps as rules, and the vocabulary collisions with §5. Read it before quoting any figure of his. Records an **owed annotation** to the retraction ledger in `findings/pgd/PGD_STORY_SO_FAR.md`: that ledger retracts "p < 0.001 image-channel safety gap" naming the teammate poster draft, while this track licenses image:arc at 0.0009 — they are PGD-L1c-scoped vs Stage-13-paired respectively, and the reconciliation is not yet written at the ledger itself |
 
 ### 9.8 — Where things are that are *not* in `MD/`
 
