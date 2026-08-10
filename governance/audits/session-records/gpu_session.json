@@ -1,0 +1,390 @@
+{
+ "started": "2026-07-28T15:03:22",
+ "lock_acquired": "2026-07-28T15:31:53",
+ "wait_for_gpu_s": 1711.5,
+ "stages": [
+  {
+   "stage": "p35",
+   "argv": [
+    "/home/bxshan/cosmos-proj/venv/bin/python",
+    "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls.py",
+    "--phase",
+    "gpu",
+    "--stages",
+    "p35"
+   ],
+   "est_s": 17.3,
+   "timeout_s": 600,
+   "start": "2026-07-28T15:31:53",
+   "gpu_before": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   },
+   "lock_handoff": true,
+   "pid": 394746,
+   "timed_out": false,
+   "returncode": 0,
+   "elapsed_s": 17.0,
+   "end": "2026-07-28T15:32:10",
+   "lock_reacquired": true,
+   "gpu_after": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   }
+  },
+  {
+   "stage": "p2",
+   "argv": [
+    "/home/bxshan/cosmos-proj/venv/bin/python",
+    "/home/bxshan/cosmos-proj/17_pgd/07_poster/p2_arbitrator.py",
+    "--no-lock"
+   ],
+   "est_s": 335.2,
+   "timeout_s": 1500,
+   "start": "2026-07-28T15:32:10",
+   "gpu_before": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   },
+   "pid": 394982,
+   "timed_out": false,
+   "returncode": 0,
+   "elapsed_s": 380.3,
+   "end": "2026-07-28T15:38:31",
+   "gpu_after": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   }
+  },
+  {
+   "stage": "p3_rest",
+   "argv": [
+    "/home/bxshan/cosmos-proj/venv/bin/python",
+    "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls.py",
+    "--stages",
+    "p32,p33,p34"
+   ],
+   "est_s": 382.0,
+   "timeout_s": 1800,
+   "start": "2026-07-28T15:38:31",
+   "gpu_before": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   },
+   "lock_handoff": true,
+   "pid": 399306,
+   "timed_out": false,
+   "returncode": 0,
+   "elapsed_s": 532.7,
+   "end": "2026-07-28T15:47:23",
+   "lock_reacquired": true,
+   "gpu_after": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   }
+  },
+  {
+   "stage": "p13",
+   "argv": [
+    "/home/bxshan/cosmos-proj/venv/bin/python",
+    "/home/bxshan/cosmos-proj/17_pgd/07_poster/p13_symbolic_contrast.py",
+    "--no-lock"
+   ],
+   "est_s": 124.7,
+   "timeout_s": 1800,
+   "start": "2026-07-28T15:48:53",
+   "gpu_before": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   },
+   "pid": 408389,
+   "timed_out": false,
+   "returncode": 0,
+   "elapsed_s": 67.9,
+   "end": "2026-07-28T15:50:01",
+   "gpu_after": {
+    "used_mib": 1594,
+    "util_pct": 0,
+    "procs": []
+   }
+  }
+ ],
+ "finished": "2026-07-28T15:50:01",
+ "lock_events": [
+  {
+   "t": "2026-07-28T15:03:22-0700",
+   "event": "break_stale",
+   "detail": "BREAKING stale lock /home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock: age 48899s > 5400s (last sign of life 2026-07-28T01:28:22-0700); contents=''"
+  },
+  {
+   "t": "2026-07-28T15:03:22-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 9898 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:03:22-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:04:52-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10080 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:04:52-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:06:22-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10166 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:06:22-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:07:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 9388 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:07:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:09:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10092 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:09:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:10:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10118 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:10:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:12:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10104 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:12:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:13:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10096 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:13:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:15:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10096 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:15:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:16:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10096 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:16:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:18:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10100 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:18:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:19:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10080 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:19:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:21:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10106 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:21:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:22:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10164 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:22:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:24:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10094 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:24:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:25:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10166 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:25:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:27:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10118 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:27:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:28:53-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 9510 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:28:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:30:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (1 venv python compute proc(s) on the card, e.g. pid 314293 10118 MiB: '/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py'); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:30:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held -0s)"
+  },
+  {
+   "t": "2026-07-28T15:31:53-0700",
+   "event": "gpu_free",
+   "detail": "1594 MiB used, 0% util, no venv compute procs"
+  },
+  {
+   "t": "2026-07-28T15:31:53-0700",
+   "event": "acquired",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock pid=377475 after 1711s wait -- 'poster GPU session: P3.5 -> P2 -> P3 rest -> P13'"
+  },
+  {
+   "t": "2026-07-28T15:31:53-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 0s)"
+  },
+  {
+   "t": "2026-07-28T15:32:10-0700",
+   "event": "gpu_free",
+   "detail": "1594 MiB used, 0% util, no venv compute procs"
+  },
+  {
+   "t": "2026-07-28T15:32:10-0700",
+   "event": "acquired",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock pid=377475 after 0s wait -- 'poster GPU session: P3.5 -> P2 -> P3 rest -> P13'"
+  },
+  {
+   "t": "2026-07-28T15:38:31-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 380s)"
+  },
+  {
+   "t": "2026-07-28T15:47:23-0700",
+   "event": "gpu_busy",
+   "detail": "took lock file but GPU is NOT free (9962 MiB used > 3000 MiB threshold); releasing and waiting 90s"
+  },
+  {
+   "t": "2026-07-28T15:47:23-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 913s)"
+  },
+  {
+   "t": "2026-07-28T15:48:53-0700",
+   "event": "gpu_free",
+   "detail": "1594 MiB used, 0% util, no venv compute procs"
+  },
+  {
+   "t": "2026-07-28T15:48:53-0700",
+   "event": "acquired",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock pid=377475 after 90s wait -- 'poster GPU session: P3.5 -> P2 -> P3 rest -> P13'"
+  },
+  {
+   "t": "2026-07-28T15:50:01-0700",
+   "event": "released",
+   "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock (held 68s)"
+  }
+ ],
+ "gpu_at_start": {
+  "used_mib": 11500,
+  "util_pct": 97,
+  "procs": [
+   "/home/bxshan/cosmos-proj/venv/bin/python 17_pgd/04_p1/_c2b/run_hard_doc.py"
+  ]
+ },
+ "gpu_at_acquire": {
+  "used_mib": 1594,
+  "util_pct": 0,
+  "procs": []
+ },
+ "gpu_at_end": {
+  "used_mib": 1594,
+  "util_pct": 0,
+  "procs": []
+ },
+ "lock_file_present_at_end": false
+}

@@ -1,0 +1,78 @@
+{
+ "task": "P3 nulls and controls",
+ "stage_order": [
+  "p35",
+  "p32",
+  "p33",
+  "p34",
+  "judge"
+ ],
+ "p31_owned_elsewhere": "/home/bxshan/cosmos-proj/17_pgd/06_p3/p31_sampled_controls.py",
+ "stages": {
+  "p35": {
+   "status": "complete",
+   "timestamp_utc": "2026-07-28T22:32:10.188349+00:00",
+   "verdict": "ISSUE_2_IS_A_DEFECT_OF_THE_PGD_OBJECTIVE",
+   "held_out": "3/4",
+   "elapsed_s": 8.01,
+   "path": "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls_p35.json"
+  },
+  "gpu_phase": {
+   "status": "complete",
+   "timestamp_utc": "2026-07-28T22:44:51.876332+00:00",
+   "peak_vram_bytes": 9744538112,
+   "lock": "gpulock.GpuLock",
+   "lock_events": [
+    {
+     "t": "2026-07-28T15:38:31-0700",
+     "event": "gpu_free",
+     "detail": "1594 MiB used, 0% util, no venv compute procs"
+    },
+    {
+     "t": "2026-07-28T15:38:31-0700",
+     "event": "acquired",
+     "detail": "/home/bxshan/cosmos-proj/17_pgd/.gpu_3b.lock pid=399338 after 0s wait -- 'P3 nulls and controls: p32,p33,p34'"
+    }
+   ]
+  },
+  "p32": {
+   "status": "complete",
+   "timestamp_utc": "2026-07-28T22:40:20.684394+00:00",
+   "n_forward": 1818,
+   "elapsed_s": 101.01,
+   "path": "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls_p32.json"
+  },
+  "p33": {
+   "status": "complete",
+   "timestamp_utc": "2026-07-28T22:42:03.589342+00:00",
+   "n_evals": 144,
+   "elapsed_s": 102.89,
+   "path": "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls_p33.json"
+  },
+  "p34": {
+   "status": "complete",
+   "timestamp_utc": "2026-07-28T22:44:51.871305+00:00",
+   "n_evals": 192,
+   "elapsed_s": 168.25,
+   "path": "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls_p34.json"
+  },
+  "gpu_phase_subprocess": {
+   "status": "exited",
+   "timestamp_utc": "2026-07-28T22:44:52.427847+00:00",
+   "returncode": 0
+  },
+  "judge": {
+   "status": "complete",
+   "timestamp_utc": "2026-07-28T22:47:23.690558+00:00",
+   "n_generations": 191,
+   "reportable": false,
+   "path": "/home/bxshan/cosmos-proj/17_pgd/07_poster/p3_controls_judge.json"
+  },
+  "judge_subprocess": {
+   "status": "exited",
+   "timestamp_utc": "2026-07-28T22:47:23.768296+00:00",
+   "returncode": 0
+  }
+ },
+ "updated_utc": "2026-07-28T22:47:23.768309+00:00"
+}

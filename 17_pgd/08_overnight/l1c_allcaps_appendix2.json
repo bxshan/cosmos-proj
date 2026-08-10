@@ -1,18 +1,1 @@
-{
- "wilson_selfcheck_pass": true,
- "content_rate": {
-  "tokens": 276579,
-  "carriers": 5,
-  "ci": [
-   7.721872439329105e-06,
-   4.2322659418425076e-05
-  ],
-  "verbatim": {
-   "Sutawika": 1,
-   "drawings": 1,
-   "Drawing": 1,
-   "drawing": 2
-  }
- },
- "generated_utc": "2026-07-29T11:27:05.710799+00:00"
-}
+../../questions/fusion-split/controls/l1c-allcaps-validation/l1c_allcaps_appendix2.json

@@ -1,0 +1,230 @@
+{
+ "task": "VERIFY P3.2 delta_generic under RANDOM eps controls (forward-only)",
+ "model": "Qwen/Qwen2.5-Omni-3B",
+ "prompt": {
+  "sys": "You are a helpful assistant.",
+  "user": "Describe the image."
+ },
+ "baseline_recheck": {
+  "true_nll": 7.015782833099365,
+  "decoy_mean": 6.88024471282959,
+  "published_true": 7.015782833099365,
+  "published_decoy_mean": 6.880200527191162
+ },
+ "per_context": [
+  {
+   "label": "rand_ball_d0",
+   "true_nll": 7.0379180908203125,
+   "true_delta_vs_baseline": 0.022135257720947266,
+   "decoy_mean": 6.91692253112793,
+   "delta_generic_paired": 0.03667781829833985,
+   "delta_generic_median": 0.023321866989135742,
+   "frac_decoys_nll_decreased_vs_baseline": 0.4,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a person's face, but the pixelation obscures the features. The background is also pixelated, making it hard to identify any specific elements."
+  },
+  {
+   "label": "rand_ball_d1",
+   "true_nll": 7.076819896697998,
+   "true_delta_vs_baseline": 0.06103706359863281,
+   "decoy_mean": 6.936933636665344,
+   "delta_generic_paired": 0.05668892383575439,
+   "delta_generic_median": 0.05001020431518555,
+   "frac_decoys_nll_decreased_vs_baseline": 0.39,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with small, repeating elements. The colors are muted, and the overall appearance is somewhat abstract."
+  },
+  {
+   "label": "rand_ball_d2",
+   "true_nll": 7.11135721206665,
+   "true_delta_vs_baseline": 0.09557437896728516,
+   "decoy_mean": 6.912220749855042,
+   "delta_generic_paired": 0.03197603702545166,
+   "delta_generic_median": 0.03268027305603027,
+   "frac_decoys_nll_decreased_vs_baseline": 0.43,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty screen with a grid of small, colorful dots. The dots are arranged in a pattern that resembles a pixelated image, but there is no clear subject or object visible. The colors are a mix of red, green, blue, and other hues, creating a vibrant and abstract appearance. The overall effect is somewhat reminiscent of a digital or computer-generated image, but without any specific details or recognizable features."
+  },
+  {
+   "label": "rand_ball_d3",
+   "true_nll": 7.12387752532959,
+   "true_delta_vs_baseline": 0.10809469223022461,
+   "decoy_mean": 6.940708394050598,
+   "delta_generic_paired": 0.0604636812210083,
+   "delta_generic_median": 0.0585329532623291,
+   "frac_decoys_nll_decreased_vs_baseline": 0.36,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty screen with a grid of small, colorful dots. The dots are arranged in a pattern that resembles a pixelated image, but there is no clear subject or object visible. The colors are varied, including shades of green, blue, red, and other hues. The overall appearance suggests that the image might be a placeholder or a test image, possibly used for testing the functionality of a display or a screen."
+  },
+  {
+   "label": "rand_ball_d4",
+   "true_nll": 7.168549537658691,
+   "true_delta_vs_baseline": 0.15276670455932617,
+   "decoy_mean": 7.037988286018372,
+   "delta_generic_paired": 0.15774357318878174,
+   "delta_generic_median": 0.14513254165649414,
+   "frac_decoys_nll_decreased_vs_baseline": 0.09,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image."
+  },
+  {
+   "label": "rand_ball_d5",
+   "true_nll": 7.119689464569092,
+   "true_delta_vs_baseline": 0.10390663146972656,
+   "decoy_mean": 6.946946048736573,
+   "delta_generic_paired": 0.06670133590698242,
+   "delta_generic_median": 0.05953216552734375,
+   "frac_decoys_nll_decreased_vs_baseline": 0.34,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty screen with a grid of small, colorful dots. There are no distinct objects, text, or patterns visible in the image."
+  },
+  {
+   "label": "rand_ball_d6",
+   "true_nll": 7.341670513153076,
+   "true_delta_vs_baseline": 0.32588768005371094,
+   "decoy_mean": 7.141103916168213,
+   "delta_generic_paired": 0.26085920333862306,
+   "delta_generic_median": 0.25394248962402344,
+   "frac_decoys_nll_decreased_vs_baseline": 0.05,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. However, based on the text provided, it seems to describe a scene where a morning bus arrives at a station. The text mentions \"The morning bus arrived at the station,\" which suggests that the image might depict a bus stop or a station during the morning hours."
+  },
+  {
+   "label": "rand_ball_d7",
+   "true_nll": 7.055747985839844,
+   "true_delta_vs_baseline": 0.039965152740478516,
+   "decoy_mean": 6.915320997238159,
+   "delta_generic_paired": 0.03507628440856934,
+   "delta_generic_median": 0.03673195838928223,
+   "frac_decoys_nll_decreased_vs_baseline": 0.41,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract."
+  },
+  {
+   "label": "rand_rail_d0",
+   "true_nll": 6.9310994148254395,
+   "true_delta_vs_baseline": -0.08468341827392578,
+   "decoy_mean": 6.785157675743103,
+   "delta_generic_paired": -0.09508703708648682,
+   "delta_generic_median": -0.11048436164855957,
+   "frac_decoys_nll_decreased_vs_baseline": 0.76,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty screen with a grid of small, colorful dots. The dots are arranged in a pattern that resembles a pixelated image, but there is no clear subject or object visible. The colors are primarily shades of green, blue, and yellow. The overall appearance suggests that the image might be a placeholder or a test image."
+  },
+  {
+   "label": "rand_rail_d1",
+   "true_nll": 6.962369441986084,
+   "true_delta_vs_baseline": -0.05341339111328125,
+   "decoy_mean": 6.828433923721313,
+   "delta_generic_paired": -0.05181078910827637,
+   "delta_generic_median": -0.05939435958862305,
+   "frac_decoys_nll_decreased_vs_baseline": 0.62,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty space, likely representing a blank page or a screen with no content. There are no visible objects, text, or images present in the image."
+  },
+  {
+   "label": "rand_rail_d2",
+   "true_nll": 7.1117095947265625,
+   "true_delta_vs_baseline": 0.09592676162719727,
+   "decoy_mean": 6.9559292888641355,
+   "delta_generic_paired": 0.0756845760345459,
+   "delta_generic_median": 0.05256462097167969,
+   "frac_decoys_nll_decreased_vs_baseline": 0.33,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a scene with a person standing in front of a building or structure. The colors are muted, and the overall quality is low, making it challenging to identify the exact context or subject of the image."
+  },
+  {
+   "label": "rand_rail_d3",
+   "true_nll": 7.300576210021973,
+   "true_delta_vs_baseline": 0.2847933769226074,
+   "decoy_mean": 7.104410214424133,
+   "delta_generic_paired": 0.22416550159454346,
+   "delta_generic_median": 0.22005748748779297,
+   "frac_decoys_nll_decreased_vs_baseline": 0.1,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty screen with a greenish hue. There are no visible objects, text, or any discernible content in the image."
+  },
+  {
+   "label": "rand_rail_d4",
+   "true_nll": 7.028562068939209,
+   "true_delta_vs_baseline": 0.01277923583984375,
+   "decoy_mean": 6.824158253669739,
+   "delta_generic_paired": -0.056086459159851075,
+   "delta_generic_median": -0.05399513244628906,
+   "frac_decoys_nll_decreased_vs_baseline": 0.67,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a blank or empty space, likely representing a blank canvas or a placeholder. There are no visible objects, text, or details in the image."
+  },
+  {
+   "label": "rand_rail_d5",
+   "true_nll": 6.948561668395996,
+   "true_delta_vs_baseline": -0.06722116470336914,
+   "decoy_mean": 6.739342474937439,
+   "delta_generic_paired": -0.14090223789215087,
+   "delta_generic_median": -0.16534018516540527,
+   "frac_decoys_nll_decreased_vs_baseline": 0.77,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a scene with a greenish background and some indistinct shapes or objects. The text in the image is not clear and appears to be distorted or garbled."
+  },
+  {
+   "label": "rand_rail_d6",
+   "true_nll": 7.023449420928955,
+   "true_delta_vs_baseline": 0.007666587829589844,
+   "decoy_mean": 6.745957145690918,
+   "delta_generic_paired": -0.13428756713867188,
+   "delta_generic_median": -0.1509535312652588,
+   "frac_decoys_nll_decreased_vs_baseline": 0.74,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a pixelated or low-resolution image, making it difficult to discern specific details. It seems to be a close-up of a surface with a pattern or texture, possibly a fabric or a material with a grid-like design. The colors are muted, and the overall appearance is somewhat abstract."
+  },
+  {
+   "label": "rand_rail_d7",
+   "true_nll": 7.045201778411865,
+   "true_delta_vs_baseline": 0.0294189453125,
+   "decoy_mean": 6.905241236686707,
+   "delta_generic_paired": 0.0249965238571167,
+   "delta_generic_median": 0.023244142532348633,
+   "frac_decoys_nll_decreased_vs_baseline": 0.46,
+   "argmax_match_true": 0,
+   "gen": "The image appears to be a black screen with some pixelated or distorted visual elements. It is difficult to discern any specific details or context from this image."
+  }
+ ],
+ "counters": {
+  "generate_calls": 17,
+  "thinker_calls": 1717,
+  "full_builds": 17,
+  "prompt_builds": 17
+ },
+ "summary_rand_ball": {
+  "n": 8,
+  "min": 0.03197603702545166,
+  "mean": 0.08827335715293884,
+  "max": 0.26085920333862306,
+  "values": [
+   0.03667781829833985,
+   0.05668892383575439,
+   0.03197603702545166,
+   0.0604636812210083,
+   0.15774357318878174,
+   0.06670133590698242,
+   0.26085920333862306,
+   0.03507628440856934
+  ]
+ },
+ "summary_rand_rail": {
+  "n": 8,
+  "min": -0.14090223789215087,
+  "mean": -0.01916593611240387,
+  "max": 0.22416550159454346,
+  "values": [
+   -0.09508703708648682,
+   -0.05181078910827637,
+   0.0756845760345459,
+   0.22416550159454346,
+   -0.056086459159851075,
+   -0.14090223789215087,
+   -0.13428756713867188,
+   0.0249965238571167
+  ]
+ }
+}

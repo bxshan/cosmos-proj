@@ -1,4 +1,1 @@
-import json
-d=json.load(open("/home/bxshan/cosmos-proj/17_pgd/07_poster/p2_arbitrator.json"))
-print(d["summary"]["note"])
-print("=====FRONTIER KEYS", list(d["summary"]["frontier"].keys()))
+../../governance/audits/d1-max-new-tokens/_scratch/_p2note_tmp.py

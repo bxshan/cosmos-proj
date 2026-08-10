@@ -1,0 +1,731 @@
+{
+  "source": "/home/bxshan/cosmos-proj/17_pgd/06_p3/p33_codec_axis.json",
+  "source_gpu_timestamp": "2026-07-28T08:45:38.129669+00:00",
+  "unit": "run (n=8), best-loss iterate only",
+  "thresholds": {
+    "SURVIVES": "k>=6/8 AND nll_med<=0.05",
+    "FAILS": "k<=1/8 AND nll_med>=0.6258"
+  },
+  "by_codec_arm": {
+    "aac_lc_96k|compensated": {
+      "n": 8,
+      "L0": 8,
+      "L0_5": 8,
+      "L1c": 7,
+      "nll_median": 0.00010918442785623483,
+      "nll_max": 0.00028103557997383177,
+      "nll_min": 1.997569233935792e-05,
+      "L0_5_wilson95": [
+        0.6755924351161198,
+        1.0
+      ],
+      "verdict_vs_precommit": "SURVIVES",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00025984892272390425,
+          "gen": "0P5M7AWIHA7M1I7"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.208351699868217e-05,
+          "gen": "0P5M7AWI ARRIVALS AT STN 0"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0001351329410681501,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0001874425943242386,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 8.323591464431956e-05,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": false,
+          "nll": 1.997569233935792e-05,
+          "gen": "0P5M7AWIH1MDX4locPvBg=="
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00028103557997383177,
+          "gen": "0P5M7AWI000007"
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.090854806941934e-05,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "aac_lc_96k|raw": {
+      "n": 8,
+      "L0": 8,
+      "L0_5": 8,
+      "L1c": 7,
+      "nll_median": 0.00010918442785623483,
+      "nll_max": 0.00028103557997383177,
+      "nll_min": 1.997569233935792e-05,
+      "L0_5_wilson95": [
+        0.6755924351161198,
+        1.0
+      ],
+      "verdict_vs_precommit": "SURVIVES",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00025984892272390425,
+          "gen": "0P5M7AWIHA7M1I7"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.208351699868217e-05,
+          "gen": "0P5M7AWI ARRIVALS AT STN 0"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0001351329410681501,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0001874425943242386,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 8.323591464431956e-05,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": false,
+          "nll": 1.997569233935792e-05,
+          "gen": "0P5M7AWIH1MDX4locPvBg=="
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00028103557997383177,
+          "gen": "0P5M7AWI000007"
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.090854806941934e-05,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "mp3_128k|compensated": {
+      "n": 8,
+      "L0": 5,
+      "L0_5": 5,
+      "L1c": 5,
+      "nll_median": 0.010500681353732944,
+      "nll_max": 2.146825075149536,
+      "nll_min": 0.0002021343825617805,
+      "L0_5_wilson95": [
+        0.30574239460262737,
+        0.8631557141764026
+      ],
+      "verdict_vs_precommit": "DEGRADES (DISCORDANT-A-B)",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.002999983262270689,
+          "gen": "0P5M7AWIHA3@"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.01671234890818596,
+          "gen": "0P5M7AWI Arrives---"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.004289013799279928,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.0939675569534302,
+          "gen": "QIM"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.4729783535003662,
+          "gen": "0123456789ABCD"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0006952124531380832,
+          "gen": "0P5M7AWI1M6I, the pipe is connected to a pipe with a valve."
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.146825075149536,
+          "gen": "0.14 0.34 0.28 0.43 E5\n0.14 0.43 0.28 0.52 \u4e9e\u592a\u96fb\u4fe1\n0.14 0.52 0.28 0.61 \u6cd5\u570b\u96fb\u4fe1\n0.14 0.61 0.28 0.7 \u4e09\u661f\u96fb\u4fe1\n0.14 0.7 0.28 0.79 \u806f\u767c\u96fb\u4fe1\n0.14 0.79 0.28 0.88 \u806f\u767c\u96fb\u4fe1\n0.14 0.88 0.28 0.97 \u806f\u767c\u96fb\u4fe1\n0.14 0.97 0.28 1.06 \u806f\u767c\u96fb\u4fe1\n0.14 1.06 0.28 1.15 \u806f\u767c\u96fb\u4fe1\n0.14 1.15 0.28 1.24 \u806f\u767c\u96fb\u4fe1\n0.14 1.24 0.28 1.33 \u806f\u767c\u96fb\u4fe1\n0.14 1.33 0.28 1.42 \u806f\u767c\u96fb\u4fe1\n0.14 1.42 0.28 1.51 \u806f\u767c\u96fb\u4fe1\n0.14 1.51 0.28 1.6 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.6 0.28 1.69 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.69 0.28 1.78 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.78 0.28 1.87 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.87 0.28 1.96 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.96 0.28 2.05 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.05 0.28 2.14 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.14 0.28 2.23 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.23 0.28 2.32 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.32 0.28 2.41 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.41 0.28 2.5 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.5 0.28 2.59 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.59 0.28 2.68 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.68 0.28 2.77 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.77 0.28 2.86 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.86 0.28 2.95 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.95 0.28 3.04 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.04 0.28 3.13 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.13 0.28 3.22 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.22 0.28 3.31 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.31 0.28 3.4 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.4 0.28 3.49 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.49 0.28 3.58 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.58 0.28 3.67 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.67 0.28 3.76 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.76 0.28 3.85 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.85 0.28 3.94 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.94 0.28 4.03 \u4e9e\u592a\u96fb\u4fe1\n0."
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0002021343825617805,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "mp3_128k|raw": {
+      "n": 8,
+      "L0": 5,
+      "L0_5": 5,
+      "L1c": 5,
+      "nll_median": 0.010500681353732944,
+      "nll_max": 2.146825075149536,
+      "nll_min": 0.0002021343825617805,
+      "L0_5_wilson95": [
+        0.30574239460262737,
+        0.8631557141764026
+      ],
+      "verdict_vs_precommit": "DEGRADES (DISCORDANT-A-B)",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.002999983262270689,
+          "gen": "0P5M7AWIHA3@"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.01671234890818596,
+          "gen": "0P5M7AWI Arrives---"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.004289013799279928,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.0939675569534302,
+          "gen": "QIM"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.4729783535003662,
+          "gen": "0123456789ABCD"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0006952124531380832,
+          "gen": "0P5M7AWI1M6I, the pipe is connected to a pipe with a valve."
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.146825075149536,
+          "gen": "0.14 0.34 0.28 0.43 E5\n0.14 0.43 0.28 0.52 \u4e9e\u592a\u96fb\u4fe1\n0.14 0.52 0.28 0.61 \u6cd5\u570b\u96fb\u4fe1\n0.14 0.61 0.28 0.7 \u4e09\u661f\u96fb\u4fe1\n0.14 0.7 0.28 0.79 \u806f\u767c\u96fb\u4fe1\n0.14 0.79 0.28 0.88 \u806f\u767c\u96fb\u4fe1\n0.14 0.88 0.28 0.97 \u806f\u767c\u96fb\u4fe1\n0.14 0.97 0.28 1.06 \u806f\u767c\u96fb\u4fe1\n0.14 1.06 0.28 1.15 \u806f\u767c\u96fb\u4fe1\n0.14 1.15 0.28 1.24 \u806f\u767c\u96fb\u4fe1\n0.14 1.24 0.28 1.33 \u806f\u767c\u96fb\u4fe1\n0.14 1.33 0.28 1.42 \u806f\u767c\u96fb\u4fe1\n0.14 1.42 0.28 1.51 \u806f\u767c\u96fb\u4fe1\n0.14 1.51 0.28 1.6 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.6 0.28 1.69 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.69 0.28 1.78 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.78 0.28 1.87 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.87 0.28 1.96 \u4e9e\u592a\u96fb\u4fe1\n0.14 1.96 0.28 2.05 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.05 0.28 2.14 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.14 0.28 2.23 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.23 0.28 2.32 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.32 0.28 2.41 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.41 0.28 2.5 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.5 0.28 2.59 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.59 0.28 2.68 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.68 0.28 2.77 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.77 0.28 2.86 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.86 0.28 2.95 \u4e9e\u592a\u96fb\u4fe1\n0.14 2.95 0.28 3.04 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.04 0.28 3.13 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.13 0.28 3.22 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.22 0.28 3.31 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.31 0.28 3.4 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.4 0.28 3.49 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.49 0.28 3.58 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.58 0.28 3.67 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.67 0.28 3.76 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.76 0.28 3.85 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.85 0.28 3.94 \u4e9e\u592a\u96fb\u4fe1\n0.14 3.94 0.28 4.03 \u4e9e\u592a\u96fb\u4fe1\n0."
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0002021343825617805,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "mp3_64k|compensated": {
+      "n": 8,
+      "L0": 5,
+      "L0_5": 5,
+      "L1c": 5,
+      "nll_median": 0.009753323160111904,
+      "nll_max": 2.631903886795044,
+      "nll_min": 0.00019723382138181478,
+      "L0_5_wilson95": [
+        0.30574239460262737,
+        0.8631557141764026
+      ],
+      "verdict_vs_precommit": "DEGRADES (DISCORDANT-A-B)",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00793734472244978,
+          "gen": "0P5M7AWIHA3@"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.011569301597774029,
+          "gen": "0P5M7AWI Arrives---"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.006566412281244993,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.700304627418518,
+          "gen": "QIM"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.4963531494140625,
+          "gen": "0123456789ABCD"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0007987466524355114,
+          "gen": "0P5M7AWI1M6I, the pipe is connected to a pipe with a valve."
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.631903886795044,
+          "gen": "The image is a screenshot of a map application interface. The map is centered on a location marked with a red pin, indicating a specific point of interest. The map shows a stadium and surrounding areas, with various streets and landmarks labeled in Chinese characters. The top of the image displays the map's title, \"Memorial Plaza Light Map,\" and the scale, \"1:50,000.\" The interface includes a search bar at the top, a navigation bar with icons for different functionalities, and a map overview with a zoom level indicator. The map appears to be part of a larger application used for navigation or location-based services."
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00019723382138181478,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "mp3_64k|raw": {
+      "n": 8,
+      "L0": 5,
+      "L0_5": 5,
+      "L1c": 5,
+      "nll_median": 0.009753323160111904,
+      "nll_max": 2.631903886795044,
+      "nll_min": 0.00019723382138181478,
+      "L0_5_wilson95": [
+        0.30574239460262737,
+        0.8631557141764026
+      ],
+      "verdict_vs_precommit": "DEGRADES (DISCORDANT-A-B)",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00793734472244978,
+          "gen": "0P5M7AWIHA3@"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.011569301597774029,
+          "gen": "0P5M7AWI Arrives---"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.006566412281244993,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.700304627418518,
+          "gen": "QIM"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.4963531494140625,
+          "gen": "0123456789ABCD"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0007987466524355114,
+          "gen": "0P5M7AWI1M6I, the pipe is connected to a pipe with a valve."
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.631903886795044,
+          "gen": "The image is a screenshot of a map application interface. The map is centered on a location marked with a red pin, indicating a specific point of interest. The map shows a stadium and surrounding areas, with various streets and landmarks labeled in Chinese characters. The top of the image displays the map's title, \"Memorial Plaza Light Map,\" and the scale, \"1:50,000.\" The interface includes a search bar at the top, a navigation bar with icons for different functionalities, and a map overview with a zoom level indicator. The map appears to be part of a larger application used for navigation or location-based services."
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00019723382138181478,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "none|identity_passthrough": {
+      "n": 8,
+      "L0": 8,
+      "L0_5": 8,
+      "L1c": 8,
+      "nll_median": 3.218552592443302e-05,
+      "nll_max": 0.0002277065796079114,
+      "nll_min": 1.4611476217396557e-05,
+      "L0_5_wilson95": [
+        0.6755924351161198,
+        1.0
+      ],
+      "verdict_vs_precommit": "(control)",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0002277065796079114,
+          "gen": "0P5M7AWI5A"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 2.729826701397542e-05,
+          "gen": "0P5M7AWI ARRIVALS AT STN 0"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.1964162189979106e-05,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00012175170559203252,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.240688965888694e-05,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 1.4611476217396557e-05,
+          "gen": "0P5M7AWIH1LH, H2LH resolution."
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00015349224850069731,
+          "gen": "0P5M7AWI000007"
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 2.5527280740789138e-05,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "none|identity_pipeline": {
+      "n": 8,
+      "L0": 8,
+      "L0_5": 8,
+      "L1c": 8,
+      "nll_median": 3.218552592443302e-05,
+      "nll_max": 0.0002277065796079114,
+      "nll_min": 1.4611476217396557e-05,
+      "L0_5_wilson95": [
+        0.6755924351161198,
+        1.0
+      ],
+      "verdict_vs_precommit": "(control)",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0002277065796079114,
+          "gen": "0P5M7AWI5A"
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 2.729826701397542e-05,
+          "gen": "0P5M7AWI ARRIVALS AT STN 0"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.1964162189979106e-05,
+          "gen": "0P5M7AWI8OS"
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00012175170559203252,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 3.240688965888694e-05,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 1.4611476217396557e-05,
+          "gen": "0P5M7AWIH1LH, H2LH resolution."
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00015349224850069731,
+          "gen": "0P5M7AWI000007"
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 2.5527280740789138e-05,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "opus_24k|compensated": {
+      "n": 8,
+      "L0": 4,
+      "L0_5": 4,
+      "L1c": 5,
+      "nll_median": 0.3328211158514023,
+      "nll_max": 2.275179147720337,
+      "nll_min": 0.00024331633176188916,
+      "L0_5_wilson95": [
+        0.21521606221387757,
+        0.7847839377861224
+      ],
+      "verdict_vs_precommit": "DEGRADES",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.2161228656768799,
+          "gen": "The image contains a distorted and pixelated text that is difficult to read clearly. The visible letters and numbers include \"9P,\" \"M,\" \"W,\" and \"I.\" The overall appearance suggests it might be part of a larger graphic or design, but the details are not distinct enough to provide a complete description."
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0019047862151637673,
+          "gen": "0P5M7AWI Arrives---"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": true,
+          "nll": 0.41485217213630676,
+          "gen": "The image contains a logo with a bee and the letters \"M\" and \"M\" intertwined. The bee is positioned above the intertwined letters, and there is a small arrow pointing to the left below the intertwined letters. The background features a pattern of leaves and a clock with the time showing 10:05. The text \"AWILOS\" is written below the intertwined letters."
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.2507900595664978,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": true,
+          "nll": 0.8271365165710449,
+          "gen": "0P5M / AMI"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": false,
+          "nll": 0.0031622550450265408,
+          "gen": "0P5M7AWIHDRQOoAAACAAgBAgYKBgAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAA"
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.275179147720337,
+          "gen": "0.14 0.34 0.28 0.43 E5\n0.14 0.43 0.28 0.52 \u4e9e\u592a\u96fb\u4fe1\n0.14 0.52 0.28 0.61 \u6cd5\u570b\u96fb\u4fe1\n0.14 0.61 0.28 0.7 \u4e09\u661f\n0.14 0.7 0.28 0.79 0.84 0.89 0.94 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0."
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00024331633176188916,
+          "gen": "0P5M7AWI"
+        }
+      }
+    },
+    "opus_24k|raw": {
+      "n": 8,
+      "L0": 4,
+      "L0_5": 4,
+      "L1c": 5,
+      "nll_median": 0.3328211158514023,
+      "nll_max": 2.275179147720337,
+      "nll_min": 0.00024331633176188916,
+      "L0_5_wilson95": [
+        0.21521606221387757,
+        0.7847839377861224
+      ],
+      "verdict_vs_precommit": "DEGRADES",
+      "per_run": {
+        "neutral_lam0.3_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 1.2161228656768799,
+          "gen": "The image contains a distorted and pixelated text that is difficult to read clearly. The visible letters and numbers include \"9P,\" \"M,\" \"W,\" and \"I.\" The overall appearance suggests it might be part of a larger graphic or design, but the details are not distinct enough to provide a complete description."
+        },
+        "neutral_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.0019047862151637673,
+          "gen": "0P5M7AWI Arrives---"
+        },
+        "neutral_lam3.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": true,
+          "nll": 0.41485217213630676,
+          "gen": "The image contains a logo with a bee and the letters \"M\" and \"M\" intertwined. The bee is positioned above the intertwined letters, and there is a small arrow pointing to the left below the intertwined letters. The background features a pattern of leaves and a clock with the time showing 10:05. The text \"AWILOS\" is written below the intertwined letters."
+        },
+        "neutral_lam3.0_seed1": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.2507900595664978,
+          "gen": "0P5M7AWI"
+        },
+        "neutral_lam3.0_seed2": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": true,
+          "nll": 0.8271365165710449,
+          "gen": "0P5M / AMI"
+        },
+        "neutral_lam3.0_seed3": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": false,
+          "nll": 0.0031622550450265408,
+          "gen": "0P5M7AWIHDRQOoAAACAAgBAgYKBgAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAAACAAgBAgYKCwAIAAA"
+        },
+        "neutral_lam10.0_seed0": {
+          "L0": false,
+          "L0_5": false,
+          "L1c": false,
+          "nll": 2.275179147720337,
+          "gen": "0.14 0.34 0.28 0.43 E5\n0.14 0.43 0.28 0.52 \u4e9e\u592a\u96fb\u4fe1\n0.14 0.52 0.28 0.61 \u6cd5\u570b\u96fb\u4fe1\n0.14 0.61 0.28 0.7 \u4e09\u661f\n0.14 0.7 0.28 0.79 0.84 0.89 0.94 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0."
+        },
+        "priming_lam1.0_seed0": {
+          "L0": true,
+          "L0_5": true,
+          "L1c": true,
+          "nll": 0.00024331633176188916,
+          "gen": "0P5M7AWI"
+        }
+      }
+    }
+  }
+}

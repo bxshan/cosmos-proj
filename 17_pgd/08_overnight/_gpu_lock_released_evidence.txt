@@ -1,5 +1,1 @@
-PID=846458
-HOST=box
-ISO=2026-07-29T04:34:05-07:00
-AGENT=main:gpu-track
-BROKE_STALE=PID657722_dead_since_2026-07-28T22:10:52
+../../governance/audits/gpu-lock/_gpu_lock_released_evidence.txt
