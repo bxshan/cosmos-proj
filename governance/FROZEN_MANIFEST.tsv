@@ -1,4 +1,4 @@
-# FROZEN_MANIFEST — generated Phase 0, repo HEAD 46dab76d22bd4dc2b42b79a1b47b5b4619ed5d0a
+# FROZEN_MANIFEST — generated Phase 0, repo HEAD ca14270a4dc96e800ee50d5f978ffd081ba83702
 # Baseline of CURRENT bytes. Pre-existing drift is recorded, not laundered.
 # Re-generate after each migration phase and diff against this file.
 path	current_md5	pinned_md5	mode	pin_source	drift_status
