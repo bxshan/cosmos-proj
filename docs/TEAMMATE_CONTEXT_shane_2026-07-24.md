@@ -29,6 +29,14 @@ written to be read start-to-finish by a human.
   **helpful+confidential** one.
 - The definitive run is **staged and verified but not launched** — currently held for
   review before spending ~2h of GPU.
+  > **[REPO NOTE, 2026-08-10 — correct as of this document's date, overtaken by events.]**
+  > The run was launched shortly after. Both passes completed: **v3, 105 cases** and
+  > **v4, 118 cases**, each with clean controls (`blank_confound` HELD 105/105 and 118/118).
+  > Evidence: `independent-replication/stage10_definitive/results/{run_definitive.out,
+  > run_v4.out}` both end `DONE. Wrote …`, and `definitive_v3_results.jsonl` /
+  > `definitive_v4_results.jsonl` carry 105 and 118 rows. The sentence above is left
+  > unedited because this is a dated snapshot; see `FINDINGS_SUMMARY.md` §14 and
+  > `RECONCILE_teammate_ben5.md` for the corrected live statements.
 
 ---
 

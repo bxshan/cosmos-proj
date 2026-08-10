@@ -1,0 +1,4 @@
+# Files edited whose md5 was recorded elsewhere. Each row records a chain that no longer verifies.
+path	old_md5	new_md5	recorded_in	reason
+docs/RECONCILE_teammate_ben5.md	09582c908241df4613f4df02fe22e622	8f5d4a577e6dcebea559c2a67ef4bdd8	governance/audits/session-records/gap_sweep_missing_context.md	corrected a false claim that stage10 never ran; both run logs end DONE
+docs/FINDINGS_SUMMARY.md	9386170c1be63f07afe53d5db0a4606b	98316969b497c651e4b75fa12b4df180	governance/audits/session-records/md_navigability_pass.md	corrected a false claim that stage10 never ran; both run logs end DONE
