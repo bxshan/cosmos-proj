@@ -1,1 +1,0 @@
-../../questions/detection/single-modality-map/_launch.sh

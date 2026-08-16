@@ -1,1 +1,0 @@
-../../questions/fusion-split/controls/decoy-null/_audit/_vfy_stat_s6.py

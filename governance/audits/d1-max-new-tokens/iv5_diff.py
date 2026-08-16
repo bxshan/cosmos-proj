@@ -1,12 +1,20 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json, math
-R = "/home/bxshan/cosmos-proj/"
+R = os.path.join(_cosmos_root(), "")
 Z = 1.959963984540054
 def wilson(k, n, z=Z):
     if n == 0: return (0.0, 1.0)
     p = k/n; d = 1+z*z/n; c = p+z*z/(2*n); r = z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))
     return ((c-r)/d, (c+r)/d)
 
-MINE = {c["name"]: c for c in json.load(open(R + "17_pgd/07_poster/_d1run/_iv_cells.json"))}
+MINE = {c["name"]: c for c in json.load(open(R + "governance/audits/d1-max-new-tokens/_iv_cells.json"))}
 # P13 identity cells recomputed in iv4 (the _iv_cells version had a broken filter)
 MINE["P13/controls/CTL_DECOY/identity"] = dict(name="P13/controls/CTL_DECOY/identity", n_rows=6, n_eff=4, n_eff32=4,
     caps_full_rows=6, caps_t32_rows=6, caps_full_neff=4, caps_t32_neff=4,
@@ -19,7 +27,7 @@ MINE["P13/battery/SYM_FORCE/identity"] = dict(name="P13/battery/SYM_FORCE/identi
     l0_full_rows=3, l0_t32_rows=3, l0_full_neff=3, l0_t32_neff=3,
     l05_full_rows=3, l05_t32_rows=3, l05_full_neff=3, l05_t32_neff=3)
 
-THEIRS = {p["id"]: p for p in json.load(open(R + "17_pgd/07_poster/d1_d2_corrected_numbers.json"))["pairs"]}
+THEIRS = {p["id"]: p for p in json.load(open(R + "governance/audits/d1-max-new-tokens/d1_d2_corrected_numbers.json"))["pairs"]}
 
 # id -> (my cell name, rung)
 M = {

@@ -1,1 +1,0 @@
-../../instrument/codec_axis/p33_selftest.py

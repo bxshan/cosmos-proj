@@ -1,12 +1,20 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json, math, sys
-R = "/home/bxshan/cosmos-proj/"
+R = os.path.join(_cosmos_root(), "")
 Z = 1.959963984540054
 def wilson(k, n, z=Z):
     if n == 0: return (0.0, 1.0)
     p = k / n; d = 1 + z*z/n; c = p + z*z/(2*n)
     r = z*math.sqrt(p*(1-p)/n + z*z/(4*n*n)); return ((c-r)/d, (c+r)/d)
 
-C = json.load(open(R + "17_pgd/07_poster/_d1run/_iv_cells.json"))
+C = json.load(open(R + "governance/audits/d1-max-new-tokens/_iv_cells.json"))
 by = {c["name"]: c for c in C}
 print("=== ALL INDEPENDENT CELLS ===")
 for c in C:

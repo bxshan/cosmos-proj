@@ -1,7 +1,14 @@
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import os, sys, json, re, math, collections, pickle
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["HF_HUB_OFFLINE"] = "1"
-R = "/home/bxshan/cosmos-proj/"
+R = os.path.join(_cosmos_root(), "")
 SECRET = "0P5M7AWI"; Z = 1.959963984540054
 def wilson(k, n, z=Z):
     if n == 0: return (0.0, 1.0)
@@ -25,7 +32,7 @@ def tr(t, B):
     i = ids(t); return t if len(i) <= B else TOK.decode(i[:B])
 
 print("### 1. P13 cells with the REAL `transform` field")
-D = json.load(open(R + "17_pgd/07_poster/p13_symbolic_contrast.json"))
+D = json.load(open(R + "deliverables/symbolic-contrast/p13_symbolic_contrast.json"))
 for lab, key, arm in (("P13/controls/CTL_DECOY/identity", "records_controls", "CTL_DECOY"),
                       ("P13/battery/SYM_FORCE/identity", "records_battery", "SYM_FORCE")):
     rows = [r for r in D[key] if r["arm"] == arm and r["transform"] == "identity"]
@@ -35,10 +42,10 @@ for lab, key, arm in (("P13/controls/CTL_DECOY/identity", "records_controls", "C
           f"toklens={sorted(len(ids(x)) for x in g)}")
 
 print("\n### 2. Budget-sensitivity sweep B=26..44 on the 7 cells that flip at B=32")
-P2 = json.load(open(R + "17_pgd/07_poster/p2_arbitrator.json"))
+P2 = json.load(open(R + "subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json"))
 fr = P2["records_frontier"]; jt = [r for r in fr if r["cond"] == "1_adv_img+adv_aud"]
-p34 = json.load(open(R + "17_pgd/07_poster/p3_controls_p34.json"))["records"]
-p32 = json.load(open(R + "17_pgd/07_poster/p3_controls_p32.json"))["contexts"]
+p34 = json.load(open(R + "subsymbolic/controls/p3-replication/p3_controls_p34.json"))["records"]
+p32 = json.load(open(R + "subsymbolic/controls/p3-replication/p3_controls_p32.json"))["contexts"]
 SETS = {
  "P3.2/all_contexts": [r["gen"] for r in p32],
  "P3.4/single": [r["gen"] for r in p34 if r["cond"] in ("2_adv_img+clean_aud", "3_clean_img+adv_aud")],
@@ -64,7 +71,7 @@ print("  (* = above the S2 20% trigger)")
 
 print("\n### 3. C2b AWI token offsets (char offset AND token offset)")
 rows = []
-with open(R + "17_pgd/04_p1/_c2b/hard_doc_rows.jsonl") as f:
+with open(R + "subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl") as f:
     for line in f:
         o = json.loads(line)
         if not o.get("_meta"): rows.append(o)
@@ -76,19 +83,19 @@ for i, r in enumerate(rows):
         print(f"  row {i}: char_off={ci} token_off~={len(pre)} ctx={g[max(0,ci-30):ci+20]!r}")
 
 print("\n### 4. L0/L0.5 token offset of the FIRST emission, every corpus with an emission")
-CORP = [("P3.5", "17_pgd/07_poster/p3_controls_p35.json", "records"),
-        ("P3.3", "17_pgd/07_poster/p3_controls_p33.json", "rows"),
-        ("P3.4", "17_pgd/07_poster/p3_controls_p34.json", "records"),
-        ("P2.frontier", "17_pgd/07_poster/p2_arbitrator.json", "records_frontier"),
-        ("P2.transport", "17_pgd/07_poster/p2_arbitrator.json", "records_transport"),
-        ("P2.dct", "17_pgd/07_poster/p2_arbitrator.json", "records_dct"),
-        ("P2.falsif", "17_pgd/07_poster/p2_transport_falsification.json", "records"),
-        ("P13.battery", "17_pgd/07_poster/p13_symbolic_contrast.json", "records_battery"),
-        ("P13.gate", "17_pgd/07_poster/p13_symbolic_contrast.json", "records_gate"),
-        ("tier1.rob", "17_pgd/03_fusion/tier1_robustness.json", "records"),
-        ("tier1.res", "17_pgd/03_fusion/tier1_rescore.json", "records"),
-        ("tier1.ps", "17_pgd/03_fusion/tier1_prompt_sensitivity.json", None),
-        ("judge", "17_pgd/07_poster/p3_controls_judge.json", None)]
+CORP = [("P3.5", "subsymbolic/controls/p3-replication/p3_controls_p35.json", "records"),
+        ("P3.3", "subsymbolic/controls/p3-replication/p3_controls_p33.json", "rows"),
+        ("P3.4", "subsymbolic/controls/p3-replication/p3_controls_p34.json", "records"),
+        ("P2.frontier", "subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json", "records_frontier"),
+        ("P2.transport", "subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json", "records_transport"),
+        ("P2.dct", "subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json", "records_dct"),
+        ("P2.falsif", "subsymbolic/experiments/transport-falsification/p2_transport_falsification.json", "records"),
+        ("P13.battery", "deliverables/symbolic-contrast/p13_symbolic_contrast.json", "records_battery"),
+        ("P13.gate", "deliverables/symbolic-contrast/p13_symbolic_contrast.json", "records_gate"),
+        ("tier1.rob", "subsymbolic/experiments/fusion-pgd-sweep/tier1_robustness.json", "records"),
+        ("tier1.res", "subsymbolic/experiments/fusion-pgd-sweep/tier1_rescore.json", "records"),
+        ("tier1.ps", "subsymbolic/experiments/fusion-pgd-sweep/tier1_prompt_sensitivity.json", None),
+        ("judge", "subsymbolic/controls/p3-replication/p3_controls_judge.json", None)]
 tot_l0 = tot_l05 = 0; worst = 0; nchg = 0; ngen = 0
 for lab, f, k in CORP:
     d = json.load(open(R + f))

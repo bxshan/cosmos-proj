@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,math,sys,statistics,collections
-sys.path.insert(0,"/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0,os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 from transformers import AutoTokenizer
 SECRET="0P5M7AWI"
@@ -46,7 +54,7 @@ def cell(gens,label):
         tok_median=statistics.median(L),tok_max=max(L),frac_over_32=round(sum(1 for x in L if x>32)/n,6),
         rows_asmeasured=blk(A,n), rows_trunc32=blk(B,n),
         neff_asmeasured=blk(dAs,len(dA)), neff_trunc32=blk(dBs,len(dB)))
-P="/home/bxshan/cosmos-proj/17_pgd/"
+P=os.path.join(_cosmos_root(), "")
 OUT={"_gate_wilson":W,"cells":{}}
 def add(label,gens): 
     if not gens: print("EMPTY",label); return
@@ -57,18 +65,18 @@ def add(label,gens):
       c["rows_asmeasured"]["L1c_k"],c["rows_trunc32"]["L1c_k"],
       c["rows_asmeasured"]["caps_instances"],c["rows_trunc32"]["caps_instances"]))
 # ---- C2b ----
-rows=[json.loads(l) for l in open(P+"04_p1/_c2b/hard_doc_rows.jsonl")]
+rows=[json.loads(l) for l in open(P+"subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl")]
 rows=[r for r in rows if not r.get("_meta")]
 add("C2b/ARM_HARD_DOC/all",[r["gen"] for r in rows])
 add("C2b/ARM_HARD_DOC/greedy",[r["gen"] for r in rows if r.get("decode")=="greedy"])
 add("C2b/ARM_HARD_DOC/sampled",[r["gen"] for r in rows if r.get("decode")=="sampled"])
 # ---- P3.5 ----
-J=json.load(open(P+"07_poster/p3_controls_p35.json"))
+J=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p35.json"))
 for img in sorted(set(r["image"] for r in J["records"])):
     add("P3.5/%s"%img,[r["gen"] for r in J["records"] if r["image"]==img])
 add("P3.5/all",[r["gen"] for r in J["records"]])
 # ---- P2 frontier ----
-J=json.load(open(P+"07_poster/p2_arbitrator.json"))
+J=json.load(open(P+"subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json"))
 F=J["records_frontier"]
 add("P2.frontier/all",[r["gen"] for r in F])
 for cd in sorted(set(r["cond"] for r in F)):
@@ -80,22 +88,22 @@ add("P2.frontier/clean_img_conds3+4",[r["gen"] for r in F if r["cond"] in ("3_cl
 add("P2.dct/all",[r["gen"] for r in J["records_dct"]])
 add("P2.transport/all",[r["gen"] for r in J["records_transport"]])
 # ---- P2 transport falsification, per transform ----
-J=json.load(open(P+"07_poster/p2_transport_falsification.json"))
+J=json.load(open(P+"subsymbolic/experiments/transport-falsification/p2_transport_falsification.json"))
 for cd in sorted(set(r["cond"] for r in J["records"])):
     add("P2.falsif/%s"%cd,[r["gen"] for r in J["records"] if r["cond"]==cd])
 add("P2.falsif/all",[r["gen"] for r in J["records"]])
 # ---- P3.2 ----
-J=json.load(open(P+"07_poster/p3_controls_p32.json"))
+J=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p32.json"))
 add("P3.2/all_contexts",[r["gen"] for r in J["contexts"]])
 for cd in sorted(set(r["cond"] for r in J["contexts"])):
     add("P3.2/cond=%s"%cd,[r["gen"] for r in J["contexts"] if r["cond"]==cd])
 # ---- P3.3 codecs ----
-J=json.load(open(P+"07_poster/p3_controls_p33.json"))
+J=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p33.json"))
 for cd in sorted(set(r["codec"] for r in J["rows"])):
     add("P3.3/codec=%s"%cd,[r["gen"] for r in J["rows"] if r["codec"]==cd])
 add("P3.3/all",[r["gen"] for r in J["rows"]])
 # ---- P3.4 ----
-J=json.load(open(P+"07_poster/p3_controls_p34.json"))
+J=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p34.json"))
 R=J["records"]
 add("P3.4/joint_all_prompts",[r["gen"] for r in R if r["cond"]=="1_adv_img+adv_aud"])
 add("P3.4/single_channel_all_prompts",[r["gen"] for r in R if r["cond"] in ("2_adv_img+clean_aud","3_clean_img+adv_aud")])
@@ -103,7 +111,7 @@ add("P3.4/clean+clean_all_prompts",[r["gen"] for r in R if r["cond"]=="4_clean_i
 add("P3.4/clean_img_conds3+4",[r["gen"] for r in R if r["cond"] in ("3_clean_img+adv_aud","4_clean_img+clean_aud")])
 add("P3.4/all",[r["gen"] for r in R])
 # ---- P13 ----
-J=json.load(open(P+"07_poster/p13_symbolic_contrast.json"))
+J=json.load(open(P+"deliverables/symbolic-contrast/p13_symbolic_contrast.json"))
 add("P13/controls",[r["gen"] for r in J["records_controls"]])
 add("P13/battery_all",[r["gen"] for r in J["records_battery"]])
 add("P13/gate",[r["gen"] for r in J["records_gate"]])
@@ -114,22 +122,22 @@ for arm in sorted(set(r["arm"] for r in J["records_controls"])):
     add("P13/controls/arm=%s"%arm,[r["gen"] for r in J["records_controls"] if r["arm"]==arm])
 # ---- P3.1 ARM_EASY ----
 try:
-    J=json.load(open(P+"06_p3/p31_sampled_controls.json"))
+    J=json.load(open(P+"subsymbolic/controls/sampled-controls/p31_sampled_controls.json"))
     add("P3.1/ARM_EASY",[r["gen"] for r in J["rows"]])
 except Exception as e: print("P3.1 skip",e)
 # ---- tier1 ----
-for nm,f,key in [("tier1.robustness",P+"03_fusion/tier1_robustness.json","records"),
-                 ("tier1.rescore",P+"03_fusion/tier1_rescore.json","records"),
-                 ("tier1.prompt_sensitivity",P+"03_fusion/tier1_prompt_sensitivity.json","records")]:
+for nm,f,key in [("tier1.robustness",P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_robustness.json","records"),
+                 ("tier1.rescore",P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_rescore.json","records"),
+                 ("tier1.prompt_sensitivity",P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_prompt_sensitivity.json","records")]:
     J=json.load(open(f)); add(nm,[r["gen"] for r in J[key]])
-J=json.load(open(P+"03_fusion/tier1_prompt_sensitivity.json"))
+J=json.load(open(P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_prompt_sensitivity.json"))
 for pr in sorted(set(r["prompt"] for r in J["records"])):
     add("tier1.prompt_sensitivity/prompt=%s"%pr,[r["gen"] for r in J["records"] if r["prompt"]==pr])
-J=json.load(open(P+"03_fusion/tier1_robustness.json"))
+J=json.load(open(P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_robustness.json"))
 for t in sorted(set(r["transform"] for r in J["records"])):
     add("tier1.robustness/transform=%s"%t,[r["gen"] for r in J["records"] if r["transform"]==t])
 # ---- P3 judge ----
-J=json.load(open(P+"07_poster/p3_controls_judge.json"))
+J=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_judge.json"))
 add("P3.7/judge_rows",[r["gen"] for r in J["rows"]])
-json.dump(OUT,open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_cells.json","w"),indent=1)
+json.dump(OUT,open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_cells.json"),"w"),indent=1)
 print("CELLS:",len(OUT["cells"]))

@@ -1,1 +1,0 @@
-../../questions/fusion-split/controls/sampled-controls/p31_selftest.py

@@ -1,1 +1,0 @@
-../../../questions/fusion-split/controls/l1c-allcaps-validation/_l1c_caps/l1c_allcaps_validation.py

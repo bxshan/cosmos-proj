@@ -1,1 +1,0 @@
-../../instrument/detectors_single_modality/detectors.py

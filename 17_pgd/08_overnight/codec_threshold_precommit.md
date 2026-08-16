@@ -1,1 +1,0 @@
-../../governance/precommitments/codec_threshold_precommit.md

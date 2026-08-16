@@ -1,1 +1,0 @@
-../../questions/detection/single-modality-map/verify_b_items.py

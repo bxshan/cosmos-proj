@@ -1,5 +1,12 @@
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import os, re, json
-root = "/home/bxshan/cosmos-proj"
+root = _cosmos_root()
 pys = []
 for dp, dn, fn in os.walk(root):
     if "venv" in dp.split(os.sep) or ".git" in dp.split(os.sep):
@@ -20,8 +27,8 @@ for f in pys:
         direct.add(f)
 # drop pure-string mentions
 strings_only = {
-    os.path.join(root, "18_poster/figures/fig5_pgd_schematic.py"),
-    os.path.join(root, "17_pgd/07_poster/_d1run/emit_json.py"),
+    os.path.join(root, "deliverables/figures/fig5_pgd_schematic.py"),
+    os.path.join(root, "governance/audits/d1-max-new-tokens/emit_json.py"),
 }
 direct = {d for d in direct if d not in strings_only}
 

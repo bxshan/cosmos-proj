@@ -1,1 +1,0 @@
-../../questions/fusion-split/by-optimisation/delta-forensics/p36_delta_forensics.py

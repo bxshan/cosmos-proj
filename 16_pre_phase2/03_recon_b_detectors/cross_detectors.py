@@ -1,1 +1,0 @@
-../../instrument/detectors_cross_modal/cross_detectors.py

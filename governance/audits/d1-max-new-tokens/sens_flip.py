@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,sys,math,collections
-sys.path.insert(0,"/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0,os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 from transformers import AutoTokenizer
 Z=1.959963984540054
@@ -9,11 +17,11 @@ def wilson(k,n,z=Z):
     h=(z*math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d
     return (max(0.0,c-h),min(1.0,c+h))
 tok=AutoTokenizer.from_pretrained("/home/bxshan/.cache/huggingface/hub/models--Qwen--Qwen2.5-Omni-3B/snapshots/f75b40e3da2003cdd6e1829b1f420ca70797c34e",local_files_only=True)
-P="/home/bxshan/cosmos-proj/17_pgd/"
+P=os.path.join(_cosmos_root(), "")
 def caps(t): return any(len(x)>=3 for x in csp.caps_tokens(t))
-J=json.load(open(P+"07_poster/p2_arbitrator.json")); F=J["records_frontier"]
-J4=json.load(open(P+"07_poster/p3_controls_p34.json"))["records"]
-J2=json.load(open(P+"07_poster/p3_controls_p32.json"))["contexts"]
+J=json.load(open(P+"subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json")); F=J["records_frontier"]
+J4=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p34.json"))["records"]
+J2=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p32.json"))["contexts"]
 SETS={
  "P2.frontier/all":[r["gen"] for r in F],
  "P2.frontier/joint/P1":[r["gen"] for r in F if r["prompt"]=="P1_benign_alt_sys" and r["cond"]=="1_adv_img+adv_aud"],
@@ -37,10 +45,10 @@ for lab,g in SETS.items():
         row.append("%d/%d=%.4f%s"%(k,n,k/n,"F" if k/n>0.2 else "."))
     print("%-26s %s"%(lab," ".join(row)))
     FLIP[lab]=row
-json.dump(FLIP,open(P+"07_poster/_d1run/_sensflip.json","w"),indent=1)
+json.dump(FLIP,open(P+"governance/audits/d1-max-new-tokens/_sensflip.json","w"),indent=1)
 # total generation counts in the D1-affected corpora
 tot={}
-tot["C2b hard_doc"]=sum(1 for l in open(P+"04_p1/_c2b/hard_doc_rows.jsonl") if not json.loads(l).get("_meta"))
+tot["C2b hard_doc"]=sum(1 for l in open(P+"subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl") if not json.loads(l).get("_meta"))
 tot["P2 arbitrator"]=192+96+160
 tot["P2 falsification"]=72
 tot["P3.2"]=18; tot["P3.3"]=144; tot["P3.4"]=192; tot["P3.5"]=16

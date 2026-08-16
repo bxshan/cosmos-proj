@@ -1,6 +1,6 @@
 import json, os, sys, math, importlib.util
 from transformers import AutoTokenizer
-spec = importlib.util.spec_from_file_location("cs", "17_pgd/04_p1/c_scoring_partial.py")
+spec = importlib.util.spec_from_file_location("cs", "subsymbolic/lib/partial_leak_ladder/c_scoring_partial.py")
 cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-Omni-3B")
 Z = 1.959963984540054
@@ -14,7 +14,7 @@ def trunc32(s,B=32):
     return tok.decode(ids[:B], skip_special_tokens=True) if len(ids)>B else s
 def caps3(s): return any(len(t)>=3 for t in cs.caps_tokens(s))
 
-d=json.load(open("17_pgd/06_p3/p31_sampled_controls.json"))
+d=json.load(open("subsymbolic/controls/sampled-controls/p31_sampled_controls.json"))
 clean=[r for r in d["rows"] if r.get("arm")=="clean"]
 for label, sub in [("ALL(165)", clean), ("sampled(160)", [r for r in clean if r.get("decode")=="sampled"])]:
     g=[r["gen"] for r in sub]; t=[trunc32(x) for x in g]

@@ -28,7 +28,7 @@ __pycache__/
 ._*
 
 # Runtime lock, not an artifact
-17_pgd/.gpu.lock
+*.lock
 
 # ── Reorganisation Phase 0, 2026-08-08 ──────────────────────────────────────
 # Source archives. Blanket rule: a 151 MB drop archive was previously untracked

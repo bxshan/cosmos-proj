@@ -1,9 +1,17 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json, os
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 from transformers import AutoTokenizer
 TOK = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-Omni-3B", trust_remote_code=True)
-root = "/home/bxshan/cosmos-proj"
-p = root + "/12_symbolic_split/symbolic_split_results.json"
+root = _cosmos_root()
+p = root + "/symbolic/analysis/first-attempt-inconclusive/symbolic_split_results.json"
 d = json.load(open(p))
 
 

@@ -5,7 +5,7 @@ def w(k,n):
     p=k/n; d=1+Z*Z/n; c=(p+Z*Z/(2*n))/d
     h=Z*math.sqrt(p*(1-p)/n+Z*Z/(4*n*n))/d
     return (max(0.0,c-h),min(1.0,c+h))
-d=json.load(open("17_pgd/07_poster/p2_arbitrator.json"))
+d=json.load(open("subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json"))
 def rows(o):
     out=[]
     def go(x):

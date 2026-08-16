@@ -26,9 +26,9 @@ AXIS = "#c3c2b7"
 SURFACE = "#fcfcfb"
 
 # --- paths -------------------------------------------------------------------
-HERE = Path(__file__).resolve().parent            # .../18_poster/figures
+HERE = Path(__file__).resolve().parent            # .../deliverables/figures
 PROJ = HERE.parents[1]                            # .../cosmos-proj
-PGD = PROJ / "17_pgd"                             # READ ONLY
+PGD = PROJ                                        # repo root (was 17_pgd/); READ ONLY
 
 
 def apply():

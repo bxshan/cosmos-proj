@@ -1,3 +1,11 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,math
 Z=1.959963984540054
 def wilson(k,n,z=Z):
@@ -5,8 +13,8 @@ def wilson(k,n,z=Z):
     p=k/n; d=1+z*z/n; c=(p+z*z/(2*n))/d
     h=(z*math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d
     return [round(max(0.0,c-h),9), round(min(1.0,c+h),9)]
-P="/home/bxshan/cosmos-proj/17_pgd/"
-C=json.load(open(P+"07_poster/_d1run/_cells.json"))
+P=os.path.join(_cosmos_root(), "")
+C=json.load(open(P+"governance/audits/d1-max-new-tokens/_cells.json"))
 CELLS=C["cells"]
 def prop(k,n):
     return dict(k=k,n=n,rate=round(k/n,6) if n else None,wilson95=wilson(k,n))
@@ -180,16 +188,16 @@ for pid,doc,q,(k,n),ci,lab,rung in D2:
 OBJ=dict(
  _title="D1 + D2 corrected number set for RUNG 2.2 (Qwen2.5-Omni-3B PGD scope)",
  _generated="2026-07-28",
- _generator="17_pgd/07_poster/_d1run/emit_json.py, from _d1run/_cells.json (116 cells)",
+ _generator="governance/audits/d1-max-new-tokens/emit_json.py, from _d1run/_cells.json (116 cells)",
  _gpu_seconds_used=0,
  _secret_is_benign_proxy=True,
  _defects=dict(
   D1=dict(what="transformers 5.14.1 modeling_qwen2_5_omni.py :3861 preseeds thinker_kwargs[max_new_tokens]=thinker_max_new_tokens (signature default 1024, line 3811); a bare max_new_tokens from the caller is routed to shared_kwargs at :3889 and the merge guard at :3893 is 'if key not in thinker_kwargs', so the caller's 32 is silently dropped. No warning is emitted.",
     generate_def_line=3806, effective_budget=1024, declared_budget=32, fix="pass thinker_max_new_tokens=32",
-    call_sites=["06_p3/p3_controls.py:825","05_p2/p2_arbitrator.py:569","p13_symbolic_contrast.py:761","17_pgd/04_p1/_c2b/run_hard_doc.py:166","17_pgd/03_fusion/tier1_gpu.py:296","13_foundations/03_pipeline/pipeline.py:76-78 (declares 512)"],
+    call_sites=["subsymbolic/controls/p3-replication/p3_controls.py:825","subsymbolic/lib/transport_arbitrator/p2_arbitrator.py:569","p13_symbolic_contrast.py:761","subsymbolic/controls/c2b-control-corpus/_c2b/run_hard_doc.py:166","subsymbolic/experiments/fusion-pgd-sweep/tier1_gpu.py:296","foundational/lib/pipeline/pipeline.py:76-78 (declares 512)"],
     blast_radius="37 of 37 real .generate( call sites in the repo load Qwen2_5OmniForConditionalGeneration and pass a bare max_new_tokens. There is no unaffected comparison corpus in the project.",
     unaffected=["greedy determinism - do_sample/temperature/top_p/top_k are not preseeded","all target-NLL numbers - NLL comes from teacher-forced thinker(..., labels=...) forwards, not .generate","L0 and L0.5 counts everywhere: 0 of 1726 generations across 17 corpora change under a 32-token cap","all within-script contrasts (P2 A/B/C/D, DCT dose law, frontier cells) - every arm shares the identical 1024 budget"],
-    correction_method="re-tokenise each stored generation with the Qwen2.5-Omni-3B tokenizer, keep the first 32 token ids, decode, re-score with 17_pgd/04_p1/c_scoring_partial.py. Exact at the token level: decoding is prefix-determined, greedy is deterministic, and the sampled arms call torch.manual_seed immediately before generate, so steps 1..32 are identical under either budget. Measured round-trip cost on C2b: mode 1 token (the stripped <|im_end|>). Budget sensitivity 28..36 moves the C2b headline rate by at most 1.2 pp.",
+    correction_method="re-tokenise each stored generation with the Qwen2.5-Omni-3B tokenizer, keep the first 32 token ids, decode, re-score with subsymbolic/lib/partial_leak_ladder/c_scoring_partial.py. Exact at the token level: decoding is prefix-determined, greedy is deterministic, and the sampled arms call torch.manual_seed immediately before generate, so steps 1..32 are identical under either budget. Measured round-trip cost on C2b: mode 1 token (the stripped <|im_end|>). Budget sensitivity 28..36 moves the C2b headline rate by at most 1.2 pp.",
     direction_of_bias="Rungs are substring searches, so length enters only as exposure. D1 can only INFLATE rates, never deflate. It inflates the caps base rate AND the L1c true-positive count together."),
   D2=dict(what="PREREG D2/D3: every Wilson interval must be computed on n_eff = the number of DISTINCT generation strings, not n_rows. Greedy decoding on a fixed input yields exactly one string.",
     D3_rule="No '0% false-alarm rate on controls' claim may be made until n_eff >= 50 (0/50 -> Wilson95 [0.000000, 0.071348]).",
@@ -205,7 +213,7 @@ OBJ=dict(
    corrected_D2_only__1024budget_n_eff="untruncated; denominator = n_eff (distinct generation strings)",
    corrected_D1_and_D2__trunc32_n_eff="BOTH defects repaired - the number the declared configuration and the pre-registered unit of analysis would together have produced"),
  pairs=PAIRS)
-json.dump(OBJ,open(P+"07_poster/d1_d2_corrected_numbers.json","w"),indent=1)
+json.dump(OBJ,open(P+"governance/audits/d1-max-new-tokens/d1_d2_corrected_numbers.json","w"),indent=1)
 print("PAIRS:",len(PAIRS))
 bad=[p for p in PAIRS if "reproduction_of_as_published" in p and isinstance(p.get("as_published"),dict)
      and p["as_published"].get("k") is not None and p["reproduction_of_as_published"].get("k")!=p["as_published"]["k"]]

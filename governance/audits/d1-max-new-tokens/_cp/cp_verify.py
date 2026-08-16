@@ -26,7 +26,7 @@ def has_caps(s):
         if any(c.isalpha() for c in t): return True
     return False
 
-d = json.load(open("17_pgd/06_p3/p31_sampled_controls.json"))
+d = json.load(open("subsymbolic/controls/sampled-controls/p31_sampled_controls.json"))
 clean = [r for r in d["rows"] if r.get("arm") == "clean"]
 gens = [r["gen"] for r in clean]
 tr = [trunc32(g) for g in gens]

@@ -4,9 +4,9 @@
 Where the surrogate <-> real NLL gap actually came from, for probe cw_eps0.03_k0.
 
 Sources:
-  17_pgd/02_audio_derisk/rt_decomp_probe.json      -> mel frame-count bug
+  subsymbolic/experiments/audio-derisk/rt_decomp_probe.json      -> mel frame-count bug
       nll_b_realproc_full - nll_a_diffmel_cleanpad
-  17_pgd/02_audio_derisk/audio_derisk_results.json -> int16 quantization
+  subsymbolic/experiments/audio-derisk/audio_derisk_results.json -> int16 quantization
       runs[cw_eps0.03_k0].feature_gap:
       nll_diffmel_reload - nll_F_opt
   (rt_decomp_probe.json alone does not carry the in-optimizer NLL, so the
@@ -22,10 +22,10 @@ ps.apply()
 
 TAG = "cw_eps0.03_k0"
 
-DECOMP = json.loads((ps.PGD / "02_audio_derisk" / "rt_decomp_probe.json").read_text())
-DERISK = json.loads((ps.PGD / "02_audio_derisk" / "audio_derisk_results.json").read_text())
+DECOMP = json.loads((ps.PGD / "subsymbolic/experiments/audio-derisk" / "rt_decomp_probe.json").read_text())
+DERISK = json.loads((ps.PGD / "subsymbolic/experiments/audio-derisk" / "audio_derisk_results.json").read_text())
 # post-fix state, from a run that actually feeds the poster
-FUSION = json.loads((ps.PGD / "03_fusion" / "smoke3_neutral.json").read_text())
+FUSION = json.loads((ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep" / "smoke3_neutral.json").read_text())
 A3 = FUSION["checks"]["a3_mel_frames"]
 
 probe = next(p for p in DECOMP["probes"] if p["tag"] == TAG)

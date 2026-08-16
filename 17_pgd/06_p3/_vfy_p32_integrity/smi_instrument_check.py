@@ -1,1 +1,0 @@
-../../../questions/fusion-split/controls/gpu-accounting-probes/smi_instrument_check.py

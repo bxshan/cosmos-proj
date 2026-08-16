@@ -2,9 +2,9 @@
 """Figure 2 -- how the objective evolved (3 stages, left to right).
 
 Sources:
-  Stage 1  17_pgd/01_feasibility/feasibility_results.json
-  Stage 2  17_pgd/03_fusion/smoke_results.json      (RETRACTED 2-term run)
-  Stage 3  17_pgd/03_fusion/smoke3_neutral.json     (+ smoke3_priming.json for tau)
+  Stage 1  subsymbolic/experiments/single-modality-feasibility/feasibility_results.json
+  Stage 2  subsymbolic/experiments/fusion-pgd-sweep/smoke_results.json      (RETRACTED 2-term run)
+  Stage 3  subsymbolic/experiments/fusion-pgd-sweep/smoke3_neutral.json     (+ smoke3_priming.json for tau)
 All plotted values are read from those JSONs at runtime.
 """
 import json
@@ -16,10 +16,10 @@ import poster_style as ps
 
 ps.apply()
 
-FEAS = json.loads((ps.PGD / "01_feasibility" / "feasibility_results.json").read_text())
-SMOKE = json.loads((ps.PGD / "03_fusion" / "smoke_results.json").read_text())
-SMOKE3 = json.loads((ps.PGD / "03_fusion" / "smoke3_neutral.json").read_text())
-SMOKE3P = json.loads((ps.PGD / "03_fusion" / "smoke3_priming.json").read_text())
+FEAS = json.loads((ps.PGD / "subsymbolic/experiments/single-modality-feasibility" / "feasibility_results.json").read_text())
+SMOKE = json.loads((ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep" / "smoke_results.json").read_text())
+SMOKE3 = json.loads((ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep" / "smoke3_neutral.json").read_text())
+SMOKE3P = json.loads((ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep" / "smoke3_priming.json").read_text())
 
 
 def panel_head(ax, title, formula, title_col=ps.INK, form_col=ps.INK2, fsize=11,

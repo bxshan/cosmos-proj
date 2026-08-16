@@ -8,7 +8,7 @@ Panel B  transport ladder.  The 9 transport falsification conditions.
          y = the condition, annotated with its outcome.
 
 Every plotted number is read out of the JSON at runtime.  Nothing is hard-coded.
-Both source files under ../../17_pgd/ are opened read-only.
+Both source files under ../../subsymbolic/experiments/ are opened read-only.
 
 Run with the system python:
     /usr/bin/python3 fig_r2_transport_dose.py
@@ -20,8 +20,8 @@ from scipy.stats import spearmanr
 
 import poster_style as ps
 
-ARB = ps.PGD / "07_poster" / "p2_arbitrator.json"
-FAL = ps.PGD / "07_poster" / "p2_transport_falsification.json"
+ARB = ps.PGD / "subsymbolic/experiments/arbitrator-frontier" / "p2_arbitrator.json"
+FAL = ps.PGD / "subsymbolic/experiments/transport-falsification" / "p2_transport_falsification.json"
 
 arb = json.loads(ARB.read_text())
 fal = json.loads(FAL.read_text())

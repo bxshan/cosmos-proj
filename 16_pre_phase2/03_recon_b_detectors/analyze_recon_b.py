@@ -1,1 +1,0 @@
-../../questions/detection/cross-modal-map/analyze_recon_b.py

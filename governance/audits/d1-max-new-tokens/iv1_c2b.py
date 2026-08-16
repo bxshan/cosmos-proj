@@ -1,6 +1,13 @@
 #!/usr/bin/env python
 """INDEPENDENT re-derivation of D1/D2-corrected C2b numbers.
 Zero GPU. Tokenizer only. Written from scratch; does not import any _d1run script."""
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import os, sys, json, re, math, pickle
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -73,7 +80,7 @@ def trunc(text, budget=32):
     return TOK.decode(ids[:budget]), len(ids), True
 
 # ---------- load C2b ----------
-PATH = "/home/bxshan/cosmos-proj/17_pgd/04_p1/_c2b/hard_doc_rows.jsonl"
+PATH = os.path.join(_cosmos_root(), "subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl")
 rows = []
 meta = None
 with open(PATH) as f:
@@ -106,7 +113,7 @@ for r in rows:
         ct_full=caps_tokens(g), ct32=caps_tokens(t32),
     ))
 
-with open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_iv_c2b.pkl", "wb") as f:
+with open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_iv_c2b.pkl"), "wb") as f:
     pickle.dump(dict(out=out, gate=gate, budget=BUDGET), f)
 
 # ---------- report ----------
@@ -207,5 +214,5 @@ print("  'AWI' any case, trunc:", len(awi_32), awi_32[:10])
 json.dump({"gate": gate, "n_rows": n, "n_eff": n_eff_full, "n_eff_32": n_eff_32,
            "rates": R, "exposure": {k: list(v) for k, v in E.items()},
            "budget": BUDGET},
-          open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_iv_c2b.json", "w"), indent=1)
+          open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_iv_c2b.json"), "w"), indent=1)
 print("\nWROTE _iv_c2b.json / _iv_c2b.pkl")

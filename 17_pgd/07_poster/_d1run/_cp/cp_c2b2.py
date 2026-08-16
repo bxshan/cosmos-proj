@@ -1,1 +1,0 @@
-../../../../governance/audits/d1-max-new-tokens/_cp/cp_c2b2.py

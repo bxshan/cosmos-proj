@@ -1,1 +1,0 @@
-../../instrument/detectors_single_modality/_test_policy.py

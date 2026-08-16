@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json, math, sys, collections
-sys.path.insert(0,"/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0,os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 from transformers import AutoTokenizer
 SECRET="0P5M7AWI"
@@ -11,7 +19,7 @@ def wilson(k,n,z=1.959963984540054):
     h=(z*math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d
     return (max(0.0,c-h),min(1.0,c+h))
 rows=[]
-for ln in open("/home/bxshan/cosmos-proj/17_pgd/04_p1/_c2b/hard_doc_rows.jsonl"):
+for ln in open(os.path.join(_cosmos_root(), "subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl")):
     d=json.loads(ln)
     if d.get("_meta"): continue
     rows.append(d)
@@ -78,7 +86,7 @@ low_tr=sum(t.upper().count("AWI") for t in trs)
 print("case-insensitive 'AWI' occurrences anywhere: as-measured %d, trunc32 %d" % (low_full,low_tr))
 
 # instance-level beyond-32 accounting
-J=json.load(open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_c2b_capstypes.json"))
+J=json.load(open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_c2b_capstypes.json")))
 ob=set(J["only_beyond"])
 inst_beyond_only_types=sum(c for t,c in J["only_beyond_counts"])
 print("instances belonging to beyond-only TYPES: %d" % inst_beyond_only_types)

@@ -1,3 +1,11 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,math
 Z=1.959963984540054
 def wilson(k,n,z=Z):
@@ -5,9 +13,9 @@ def wilson(k,n,z=Z):
     p=k/n; d=1+z*z/n; c=(p+z*z/(2*n))/d
     h=(z*math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d
     return [round(max(0.0,c-h),9), round(min(1.0,c+h),9)]
-P="/home/bxshan/cosmos-proj/17_pgd/"
-J=json.load(open(P+"07_poster/d1_d2_corrected_numbers.json"))
-C=json.load(open(P+"07_poster/_d1run/_cells.json"))["cells"]
+P=os.path.join(_cosmos_root(), "")
+J=json.load(open(P+"governance/audits/d1-max-new-tokens/d1_d2_corrected_numbers.json"))
+C=json.load(open(P+"governance/audits/d1-max-new-tokens/_cells.json"))["cells"]
 J["_defects"]["D2"]["numerator_ambiguity"]=(
  "PREREG D2 fixes the DENOMINATOR ('n_eff is what the Wilson interval is computed on') but is silent on the "
  "NUMERATOR. Two readings exist. (A) k-preserving: keep k as counted over rows, put it over n_eff - this is "
@@ -30,7 +38,7 @@ for p in J["pairs"]:
     add+=1
 J["_column_key"]["corrected_D2_readingA_k_preserving__n_eff"]="k as counted over rows, denominator n_eff - the reading already used in RUNG2_2_POSTER_SCOPE SS0.2"
 J["_column_key"]["corrected_D2_readingB_strict_distinct__n_eff"]="distinct HIT strings over distinct strings - identical to reading A whenever k=0"
-json.dump(J,open(P+"07_poster/d1_d2_corrected_numbers.json","w"),indent=1)
+json.dump(J,open(P+"governance/audits/d1-max-new-tokens/d1_d2_corrected_numbers.json","w"),indent=1)
 print("patched",add,"D2 pairs")
 dis=[p["id"] for p in J["pairs"] if p.get("D2_readings_agree") is False]
 print("cells where the two D2 readings DISAGREE:",dis)

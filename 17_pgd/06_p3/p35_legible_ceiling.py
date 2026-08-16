@@ -1,1 +1,0 @@
-../../questions/fusion-split/controls/legible-ceiling/p35_legible_ceiling.py

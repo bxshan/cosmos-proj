@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,math,sys,collections,statistics
-sys.path.insert(0,"/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0,os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 from transformers import AutoTokenizer
 SECRET="0P5M7AWI"
@@ -39,10 +47,10 @@ def report(title,recs):
               % (cond,n,nd,len(dB),statistics.median(L),max(L),100*sum(1 for x in L if x>32)/n," ".join(parts),
                  kaD,len(dA),kbD,len(dB),lcaD,len(dA),lcbD,len(dB),
                  sum(x["inst"] for x in A),sum(x["inst"] for x in B)))
-P="/home/bxshan/cosmos-proj/17_pgd/"
-J=json.load(open(P+"07_poster/p2_arbitrator.json"))
+P=os.path.join(_cosmos_root(), "")
+J=json.load(open(P+"subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json"))
 report("P2 frontier (160)",J["records_frontier"])
 report("P2 transport (192)",J["records_transport"])
 report("P2 dct (96)",J["records_dct"])
-K=json.load(open(P+"07_poster/p3_controls_p34.json"))
+K=json.load(open(P+"subsymbolic/controls/p3-replication/p3_controls_p34.json"))
 report("P3.4 (192)",K["records"])

@@ -1,1 +1,0 @@
-../../instrument/ops/p2_selfcheck.py

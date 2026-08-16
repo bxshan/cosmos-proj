@@ -1,1 +1,0 @@
-../../instrument/transport_arbitrator/p2_selftest.py

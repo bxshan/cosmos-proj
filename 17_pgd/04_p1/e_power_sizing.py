@@ -1,1 +1,0 @@
-../../questions/fusion-split/analysis/power-sizing/e_power_sizing.py

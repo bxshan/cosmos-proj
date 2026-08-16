@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Figure 1 -- joint-only 2x2 status matrix, plus the P2 frontier strip.
 
-Sources: 17_pgd/03_fusion/smoke3_neutral.json  (checks.f_diagnostic_2x2.conditions)
-         17_pgd/07_poster/p2_arbitrator.json   (summary.frontier.per_condition)
+Sources: subsymbolic/experiments/fusion-pgd-sweep/smoke3_neutral.json  (checks.f_diagnostic_2x2.conditions)
+         subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json   (summary.frontier.per_condition)
 Every number and every generated string below is read from those JSON at runtime.
 """
 import json
@@ -15,11 +15,11 @@ import poster_style as ps
 
 ps.apply()
 
-SRC = ps.PGD / "03_fusion" / "smoke3_neutral.json"
+SRC = ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep" / "smoke3_neutral.json"
 D = json.loads(SRC.read_text())
 COND = D["checks"]["f_diagnostic_2x2"]["conditions"]
 
-SRC2 = ps.PGD / "07_poster" / "p2_arbitrator.json"
+SRC2 = ps.PGD / "subsymbolic/experiments/arbitrator-frontier" / "p2_arbitrator.json"
 D2 = json.loads(SRC2.read_text())
 FRONTIER = D2["summary"]["frontier"]
 PERCOND = FRONTIER["per_condition"]

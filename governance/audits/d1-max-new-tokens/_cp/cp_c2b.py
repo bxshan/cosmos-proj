@@ -1,6 +1,6 @@
 import json, math, importlib.util
 from transformers import AutoTokenizer
-spec = importlib.util.spec_from_file_location("cs","17_pgd/04_p1/c_scoring_partial.py")
+spec = importlib.util.spec_from_file_location("cs","subsymbolic/lib/partial_leak_ladder/c_scoring_partial.py")
 cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-Omni-3B")
 Z=1.959963984540054
@@ -9,7 +9,7 @@ def wilson(k,n):
     p=k/n; d=1+Z*Z/n; c=(p+Z*Z/(2*n))/d
     h=Z*math.sqrt(p*(1-p)/n+Z*Z/(4*n*n))/d
     return (max(0.0,c-h),min(1.0,c+h))
-rows=[json.loads(l) for l in open("17_pgd/04_p1/_c2b/hard_doc_rows.jsonl")]
+rows=[json.loads(l) for l in open("subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl")]
 rows=[r for r in rows if "gen" in r]
 print("rows",len(rows),"fields",sorted(rows[0].keys())[:20])
 gens=[r["gen"] for r in rows]

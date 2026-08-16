@@ -37,6 +37,13 @@ one-run-per-case assumption is unsafe for the audio arms and we need to know.
 
 Resumable by case id. V5_LIMIT caps cases for a smoke test.
 """
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json
 import os
 import sys
@@ -44,7 +51,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = _cosmos_root()
 sys.path.insert(0, ROOT)
 
 from common import config, cases, carriers, degrade, metrics, model as M, scoring  # noqa: E402

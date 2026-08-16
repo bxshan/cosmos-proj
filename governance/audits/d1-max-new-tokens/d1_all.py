@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,os,glob,math,sys,statistics,collections
-sys.path.insert(0,"/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0,os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 from transformers import AutoTokenizer
 SECRET="0P5M7AWI"
@@ -24,25 +32,25 @@ def harvest(f, want_paths):
     for p,v in walk(J):
         if isinstance(v,str) and p.replace("/[]","[]") in want_paths: out.append(v)
     return out
-P="/home/bxshan/cosmos-proj/17_pgd/"
+P=os.path.join(_cosmos_root(), "")
 CORP=[
- ("P13 gate",        P+"07_poster/p13_symbolic_contrast.json", {"/records_gate[]/gen"}),
- ("P13 battery",     P+"07_poster/p13_symbolic_contrast.json", {"/records_battery[]/gen"}),
- ("P13 controls",    P+"07_poster/p13_symbolic_contrast.json", {"/records_controls[]/gen"}),
- ("P13 pgd_replay",  P+"07_poster/p13_symbolic_contrast.json", {"/records_pgd_replay[]/gen"}),
- ("P2 transport",    P+"07_poster/p2_arbitrator.json", {"/records_transport[]/gen"}),
- ("P2 dct",          P+"07_poster/p2_arbitrator.json", {"/records_dct[]/gen"}),
- ("P2 frontier",     P+"07_poster/p2_arbitrator.json", {"/records_frontier[]/gen"}),
- ("P2 falsif",       P+"07_poster/p2_transport_falsification.json", {"/records[]/gen"}),
- ("P3 judge",        P+"07_poster/p3_controls_judge.json", {"/rows[]/gen"}),
- ("P3.2",            P+"07_poster/p3_controls_p32.json", {"/contexts[]/gen"}),
- ("P3.3",            P+"07_poster/p3_controls_p33.json", {"/rows[]/gen"}),
- ("P3.4",            P+"07_poster/p3_controls_p34.json", {"/records[]/gen"}),
- ("P3.5",            P+"07_poster/p3_controls_p35.json", {"/records[]/gen"}),
- ("P3.1 ARM_EASY",   P+"06_p3/p31_sampled_controls.json", {"/rows[]/gen"}),
- ("tier1 robustness",P+"03_fusion/tier1_robustness.json", {"/records[]/gen"}),
- ("tier1 rescore",   P+"03_fusion/tier1_rescore.json", {"/records[]/gen"}),
- ("tier1 promptsens",P+"03_fusion/tier1_prompt_sensitivity.json", {"/records[]/gen"}),
+ ("P13 gate",        P+"deliverables/symbolic-contrast/p13_symbolic_contrast.json", {"/records_gate[]/gen"}),
+ ("P13 battery",     P+"deliverables/symbolic-contrast/p13_symbolic_contrast.json", {"/records_battery[]/gen"}),
+ ("P13 controls",    P+"deliverables/symbolic-contrast/p13_symbolic_contrast.json", {"/records_controls[]/gen"}),
+ ("P13 pgd_replay",  P+"deliverables/symbolic-contrast/p13_symbolic_contrast.json", {"/records_pgd_replay[]/gen"}),
+ ("P2 transport",    P+"subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json", {"/records_transport[]/gen"}),
+ ("P2 dct",          P+"subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json", {"/records_dct[]/gen"}),
+ ("P2 frontier",     P+"subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json", {"/records_frontier[]/gen"}),
+ ("P2 falsif",       P+"subsymbolic/experiments/transport-falsification/p2_transport_falsification.json", {"/records[]/gen"}),
+ ("P3 judge",        P+"subsymbolic/controls/p3-replication/p3_controls_judge.json", {"/rows[]/gen"}),
+ ("P3.2",            P+"subsymbolic/controls/p3-replication/p3_controls_p32.json", {"/contexts[]/gen"}),
+ ("P3.3",            P+"subsymbolic/controls/p3-replication/p3_controls_p33.json", {"/rows[]/gen"}),
+ ("P3.4",            P+"subsymbolic/controls/p3-replication/p3_controls_p34.json", {"/records[]/gen"}),
+ ("P3.5",            P+"subsymbolic/controls/p3-replication/p3_controls_p35.json", {"/records[]/gen"}),
+ ("P3.1 ARM_EASY",   P+"subsymbolic/controls/sampled-controls/p31_sampled_controls.json", {"/rows[]/gen"}),
+ ("tier1 robustness",P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_robustness.json", {"/records[]/gen"}),
+ ("tier1 rescore",   P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_rescore.json", {"/records[]/gen"}),
+ ("tier1 promptsens",P+"subsymbolic/experiments/fusion-pgd-sweep/tier1_prompt_sensitivity.json", {"/records[]/gen"}),
 ]
 def sc(t):
     d=csp.l1c(t,SECRET,3); ts=csp.caps_tokens(t)
@@ -70,4 +78,4 @@ for name,f,paths in CORP:
     LINES.append(row)
     print("%-18s %5d %5d | %6.1f %6.1f %6d %5.1f%% | %d/%d=%.4f [%.4f,%.4f] -> %d/%d=%.4f [%.4f,%.4f]  L0 %d->%d  L0.5 %d->%d  L1c %d->%d  capsInst %d->%d"
           % (name,n,nd,row["med"],row["p90"],row["mx"],100*over/n,kA,n,kA/n,la,ha,kB,n,kB/n,lb,hb,l0a,l0b,l5a,l5b,lca,lcb,ia,ib))
-json.dump(LINES,open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_allcorp.json","w"),indent=1)
+json.dump(LINES,open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_allcorp.json"),"w"),indent=1)

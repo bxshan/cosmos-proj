@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json, math, os, sys, statistics, collections
-sys.path.insert(0, "/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0, os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 
 SECRET = "0P5M7AWI"
@@ -21,7 +29,7 @@ def pctl(a, p):
     return a[f] if f == c else a[f] + (a[c]-a[f])*(k-f)
 
 rows = []
-with open("/home/bxshan/cosmos-proj/17_pgd/04_p1/_c2b/hard_doc_rows.jsonl") as f:
+with open(os.path.join(_cosmos_root(), "subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl")) as f:
     for ln in f:
         d = json.loads(ln)
         if d.get("_meta"): continue
@@ -125,7 +133,7 @@ print("top-20 within-only (truncation-created) types:", cnt2.most_common(20), fl
 
 json.dump({"only_beyond": sorted(only_beyond), "only_beyond_counts": cnt.most_common(),
            "only_within": sorted(only_within), "only_within_counts": cnt2.most_common()},
-          open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_c2b_capstypes.json","w"))
+          open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_c2b_capstypes.json"),"w"))
 
 # rows whose caps flag flips
 flip_on = sum(1 for a,b in zip(full,tr) if a["caps"] and not b["caps"])
@@ -141,4 +149,4 @@ for lab, arr, inst in (("as_measured", full, inst_full), ("trunc32", tr, inst_tr
     print("  L1c per len>=5 caps   %-11s 0/%d  [%.8f, %.8f]" % (lab, n5, lo, hi), flush=True)
 
 import pickle
-pickle.dump({"lens":lens,"stored":stored}, open("/home/bxshan/cosmos-proj/17_pgd/07_poster/_d1run/_c2b_lens.pkl","wb"))
+pickle.dump({"lens":lens,"stored":stored}, open(os.path.join(_cosmos_root(), "governance/audits/d1-max-new-tokens/_c2b_lens.pkl"),"wb"))

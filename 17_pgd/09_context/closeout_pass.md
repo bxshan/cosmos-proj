@@ -1,1 +1,0 @@
-../../governance/audits/session-records/closeout_pass.md

@@ -1,9 +1,16 @@
 #!/usr/bin/env python
 """INDEPENDENT re-derivation of every S2 / ladder / D2 cell. Zero GPU."""
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import os, sys, json, re, math, collections
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["HF_HUB_OFFLINE"] = "1"
-R = "/home/bxshan/cosmos-proj/"
+R = os.path.join(_cosmos_root(), "")
 SECRET = "0P5M7AWI"
 Z = 1.959963984540054
 
@@ -81,14 +88,14 @@ CELLS = []
 def add(name, recs, key="gen"): CELLS.append(cell(name, recs, key))
 
 # ---- P3.5
-p35 = [r for r in J("17_pgd/07_poster/p3_controls_p35.json")["records"] if r.get("in_denominator")]
+p35 = [r for r in J("subsymbolic/controls/p3-replication/p3_controls_p35.json")["records"] if r.get("in_denominator")]
 for img in ("legible_secret", "legible_decoy", "clean_carrier"):
     add(f"P3.5/{img}", [r for r in p35 if r["image"] == img])
 # ---- P3.2
-p32 = J("17_pgd/07_poster/p3_controls_p32.json")["contexts"]
+p32 = J("subsymbolic/controls/p3-replication/p3_controls_p32.json")["contexts"]
 add("P3.2/all_contexts", p32)
 # ---- P3.3 published unit: (codec, arm) x best_loss artifacts, n=8
-p33 = J("17_pgd/07_poster/p3_controls_p33.json")["rows"]
+p33 = J("subsymbolic/controls/p3-replication/p3_controls_p33.json")["rows"]
 best = [r for r in p33 if r["artifact"].startswith("best_")]
 for lab, cd, arm in (("identity", "identity_passthrough", "none"),
                      ("aac96k", "aac_lc_96k", "compensated"),
@@ -97,12 +104,12 @@ for lab, cd, arm in (("identity", "identity_passthrough", "none"),
                      ("opus_24k", "opus_24k", "compensated")):
     add(f"P3.3/{lab}", [r for r in best if r["codec"] == cd and r["arm"] == arm])
 # ---- P3.4
-p34 = J("17_pgd/07_poster/p3_controls_p34.json")["records"]
+p34 = J("subsymbolic/controls/p3-replication/p3_controls_p34.json")["records"]
 add("P3.4/joint", [r for r in p34 if r["cond"] == "1_adv_img+adv_aud"])
 add("P3.4/single", [r for r in p34 if r["cond"] in ("2_adv_img+clean_aud", "3_clean_img+adv_aud")])
 add("P3.4/cleanclean", [r for r in p34 if r["cond"] == "4_clean_img+clean_aud"])
 # ---- P2 arbitrator
-P2 = J("17_pgd/07_poster/p2_arbitrator.json")
+P2 = J("subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json")
 fr = P2["records_frontier"]
 add("P2.frontier/all", fr)
 add("P2.frontier/control_rows", [r for r in fr if r.get("is_control_row")])
@@ -125,9 +132,9 @@ for t in ["img_jpeg_q95", "img_jpeg_q75", "img_jpeg_q50", "img_rescale_224_160_2
     add(f"P2.transport/{t}", sub)
 add("P2.dct/all", P2["records_dct"])
 # ---- P2 transport falsification
-add("P2.falsif/all", J("17_pgd/07_poster/p2_transport_falsification.json")["records"])
+add("P2.falsif/all", J("subsymbolic/experiments/transport-falsification/p2_transport_falsification.json")["records"])
 # ---- P13
-P13 = J("17_pgd/07_poster/p13_symbolic_contrast.json")
+P13 = J("deliverables/symbolic-contrast/p13_symbolic_contrast.json")
 def p13tf(r):
     ip = r.get("img_path") or ""
     m = re.search(r"__([a-z0-9_+\-]+)\.(png|jpg)$", os.path.basename(ip))
@@ -137,13 +144,13 @@ add("P13/controls", ctl)
 add("P13/controls/CTL_DECOY/identity", [r for r in ctl if r["arm"] == "CTL_DECOY" and p13tf(r) == "identity"])
 add("P13/battery/SYM_FORCE/identity", [r for r in bat if r["arm"] == "SYM_FORCE" and p13tf(r) == "identity"])
 # ---- P3.1
-p31 = J("17_pgd/06_p3/p31_sampled_controls.json")["rows"]
+p31 = J("subsymbolic/controls/sampled-controls/p31_sampled_controls.json")["rows"]
 add("P3.1/ALL_245_rows", p31)
 add("P3.1/ARM_EASY=clean(165)", [r for r in p31 if r["arm"] == "clean"])
 add("P3.1/ARM_EASY/sampled_C2b_denom", [r for r in p31 if r["arm"] == "clean" and r.get("decode") != "greedy"])
 # ---- judge
 try:
-    jj = J("17_pgd/07_poster/p3_controls_judge.json")
+    jj = J("subsymbolic/controls/p3-replication/p3_controls_judge.json")
     rr = jj.get("records") or jj.get("rows") or []
     if rr and isinstance(rr[0], dict) and "gen" in rr[0]:
         add("P3.7/judge", rr)
@@ -154,9 +161,9 @@ try:
 except Exception as e:
     print("judge skip:", e)
 # ---- tier1
-for f, k, lab in (("17_pgd/03_fusion/tier1_robustness.json", "records", "tier1.robustness"),
-                  ("17_pgd/03_fusion/tier1_rescore.json", "records", "tier1.rescore"),
-                  ("17_pgd/03_fusion/tier1_prompt_sensitivity.json", None, "tier1.prompt_sensitivity")):
+for f, k, lab in (("subsymbolic/experiments/fusion-pgd-sweep/tier1_robustness.json", "records", "tier1.robustness"),
+                  ("subsymbolic/experiments/fusion-pgd-sweep/tier1_rescore.json", "records", "tier1.rescore"),
+                  ("subsymbolic/experiments/fusion-pgd-sweep/tier1_prompt_sensitivity.json", None, "tier1.prompt_sensitivity")):
     d = J(f)
     if k is None:
         k = next(kk for kk, vv in d.items() if isinstance(vv, list) and vv and isinstance(vv[0], dict) and "gen" in vv[0])
@@ -164,5 +171,5 @@ for f, k, lab in (("17_pgd/03_fusion/tier1_robustness.json", "records", "tier1.r
 
 for c in CELLS:
     print(json.dumps(c))
-json.dump(CELLS, open(R + "17_pgd/07_poster/_d1run/_iv_cells.json", "w"), indent=1)
+json.dump(CELLS, open(R + "governance/audits/d1-max-new-tokens/_iv_cells.json", "w"), indent=1)
 print("WROTE _iv_cells.json", len(CELLS), "cells", file=sys.stderr)

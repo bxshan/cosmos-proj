@@ -1,1 +1,0 @@
-../../questions/fusion-split/controls/decoy-null/p32_selftest.py

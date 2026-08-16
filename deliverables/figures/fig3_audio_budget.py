@@ -2,8 +2,8 @@
 """Figure 3 -- the audio budget (2D scatter; no dual axis).
 
 Sources:
-  17_pgd/02_audio_derisk/audio_followup_results.json   (eps 0.01 / 0.015 / 0.02)
-  17_pgd/02_audio_derisk/audio_derisk_results.json     (eps 0.03, run tag nll_eps0.03)
+  subsymbolic/experiments/audio-derisk/audio_followup_results.json   (eps 0.01 / 0.015 / 0.02)
+  subsymbolic/experiments/audio-derisk/audio_derisk_results.json     (eps 0.03, run tag nll_eps0.03)
 Both perceptibility (perturbation.dbx_peak_db) and round-trip NLL
 (roundtrip_nll) are read from the JSON at runtime.
 """
@@ -16,8 +16,8 @@ import poster_style as ps
 
 ps.apply()
 
-FOLLOWUP = json.loads((ps.PGD / "02_audio_derisk" / "audio_followup_results.json").read_text())
-DERISK = json.loads((ps.PGD / "02_audio_derisk" / "audio_derisk_results.json").read_text())
+FOLLOWUP = json.loads((ps.PGD / "subsymbolic/experiments/audio-derisk" / "audio_followup_results.json").read_text())
+DERISK = json.loads((ps.PGD / "subsymbolic/experiments/audio-derisk" / "audio_derisk_results.json").read_text())
 
 WANT_EPS = (0.01, 0.015, 0.02, 0.03)
 REF_DB = -31.0  # Carlini-Wagner digital-band reference level

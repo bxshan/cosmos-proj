@@ -8,8 +8,8 @@ files so the drawing cannot drift from the runs, and every *result* number
 printed on the figure is likewise read at runtime.
 
 Sources (READ ONLY):
-  17_pgd/03_fusion/smoke3_neutral.json           -> config, tau, mel audit
-  17_pgd/01_feasibility/feasibility_results.json -> eps cross-check
+  subsymbolic/experiments/fusion-pgd-sweep/smoke3_neutral.json           -> config, tau, mel audit
+  subsymbolic/experiments/single-modality-feasibility/feasibility_results.json -> eps cross-check
 """
 import json
 
@@ -21,13 +21,13 @@ import poster_style as ps
 ps.apply()
 
 # ---------------------------------------------------------------- data --------
-FUS = json.loads((ps.PGD / "03_fusion" / "smoke3_neutral.json").read_text())
-FEA = json.loads((ps.PGD / "01_feasibility" / "feasibility_results.json").read_text())
+FUS = json.loads((ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep" / "smoke3_neutral.json").read_text())
+FEA = json.loads((ps.PGD / "subsymbolic/experiments/single-modality-feasibility" / "feasibility_results.json").read_text())
 
 # The eight production cells.  tau is measured PER CARRIER and lambda is SWEPT,
 # so neither may be printed as if it were one global constant.
 SWEEP = [json.loads(p.read_text())
-         for p in sorted((ps.PGD / "03_fusion").glob("sweep_*_lam*_seed*.json"))]
+         for p in sorted((ps.PGD / "subsymbolic/experiments/fusion-pgd-sweep").glob("sweep_*_lam*_seed*.json"))]
 assert SWEEP, "no sweep cells found"
 assert all(s["config"]["lam_img"] == s["config"]["lam_aud"] for s in SWEEP)
 LAMS = sorted({s["config"]["lam_img"] for s in SWEEP})

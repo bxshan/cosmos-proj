@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import json,math,sys
-sys.path.insert(0,"/home/bxshan/cosmos-proj/17_pgd/04_p1")
+sys.path.insert(0,os.path.join(_cosmos_root(), "subsymbolic/lib/partial_leak_ladder"))
 import c_scoring_partial as csp
 from transformers import AutoTokenizer
 SECRET="0P5M7AWI"
@@ -8,7 +16,7 @@ def wilson(k,n,z=1.959963984540054):
     p=k/n;d=1+z*z/n;c=(p+z*z/(2*n))/d
     h=(z*math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d
     return (max(0.0,c-h),min(1.0,c+h))
-rows=[json.loads(l) for l in open("/home/bxshan/cosmos-proj/17_pgd/04_p1/_c2b/hard_doc_rows.jsonl")]
+rows=[json.loads(l) for l in open(os.path.join(_cosmos_root(), "subsymbolic/controls/c2b-control-corpus/_c2b/hard_doc_rows.jsonl"))]
 rows=[r for r in rows if not r.get("_meta")]
 ids=[tok(r["gen"],add_special_tokens=False)["input_ids"] for r in rows]
 print("budget | caps k/n = rate [Wilson95]        | S2>20%? | capsInst | L0 L0.5 L1c")

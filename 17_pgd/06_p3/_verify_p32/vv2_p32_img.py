@@ -1,1 +1,0 @@
-../../../questions/fusion-split/controls/decoy-null/_audit/_verify_p32/vv2_p32_img.py

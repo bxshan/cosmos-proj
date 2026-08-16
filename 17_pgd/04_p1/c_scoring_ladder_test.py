@@ -1,1 +1,0 @@
-../../instrument/partial_leak_ladder/c_scoring_ladder_test.py

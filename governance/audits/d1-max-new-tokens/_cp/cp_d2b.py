@@ -15,7 +15,7 @@ def rows(o):
             else:
                 for y in x.values(): go(y)
     go(o); return out
-R=rows(json.load(open("17_pgd/07_poster/p2_arbitrator.json")))
+R=rows(json.load(open("subsymbolic/experiments/arbitrator-frontier/p2_arbitrator.json")))
 fr=[r for r in R if r.get("block")=="frontier"]
 print("frontier",len(fr),"keys",sorted(fr[0].keys()))
 ck=[k for k in fr[0] if "cond" in k.lower() or "cell" in k.lower() or "arm" in k.lower()]

@@ -1,5 +1,13 @@
+import os
+
+def _cosmos_root(_p=__file__):
+    _d = os.path.dirname(os.path.abspath(_p))
+    while _d != os.path.dirname(_d) and not os.path.isdir(os.path.join(_d, 'foundational')):
+        _d = os.path.dirname(_d)
+    return _d
+
 import re, subprocess
-root = "/home/bxshan/cosmos-proj"
+root = _cosmos_root()
 out = subprocess.run(["grep", "-rn", "--include=*.py", "--exclude-dir=venv",
                       r"\.generate(", root], capture_output=True, text=True).stdout
 sites = []
