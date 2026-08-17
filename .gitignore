@@ -42,6 +42,21 @@ __pycache__/
 # Regenerable intermediates, relocated here by a later migration phase.
 derived/
 
+# ── v2 layout compat, 2026-08-16 ────────────────────────────────────────────
+# tier1_gpu.py and the two fusion_pgd_*_frozen.py are md5-pinned (their hashes
+# are asserted at runtime and recorded in results JSON), so their hardcoded
+# old-layout paths cannot be rewritten. These two symlinks are what make those
+# paths resolve under the v2 layout; they are tracked deliberately. Everything
+# else under the old roots is untracked pre-v2 residue and stays ignored.
+/13_foundations/*
+!/13_foundations/01_testing_method
+/17_pgd/*
+!/17_pgd/03_fusion
+/14_pre_phase1_hardening/
+/15_phase1/
+/16_pre_phase2/
+/questions/
+
 # NOTE — verified 2026-08-08, no rule needed: the teammate tree's own .gitignore
 # misses six asset dirs (assets_screen 1724, assets_t2 2026, assets_exp 19,
 # probe_assets 33, probe_assets2 33, stage08_evasion/_t 5), but the *.png / *.wav
