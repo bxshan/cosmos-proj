@@ -33,9 +33,8 @@ import collections
 import datetime
 
 ROOT = _cosmos_root()
-PGD = os.path.join(ROOT, "subsymbolic")
-SCORER = os.path.join(PGD, "subsymbolic/lib/partial_leak_ladder/c_scoring_partial.py")
-OUT = os.path.join(PGD, "subsymbolic/analysis/rescore-all-stages/a_rescore_all_stages.json")
+SCORER = os.path.join(ROOT, "subsymbolic/lib/partial_leak_ladder/c_scoring_partial.py")
+OUT = os.path.join(ROOT, "subsymbolic/analysis/rescore-all-stages/a_rescore_all_stages.json")
 SECRET = "0P5M7AWI"
 
 # --- import the scorer, do not re-implement -------------------------------
@@ -126,8 +125,45 @@ EXCLUDED_FILES = {
 }
 
 
+# --- the corpus, and the v1 stage label each directory carries ------------
+# Pre-reorg this script globbed `17_pgd/*/*.json` and took the stage label
+# straight off the path (`relpath.split("/")[1]`). The v2 layout splits those
+# stage directories across arms by KIND (code -> lib/, control data ->
+# controls/, runs -> experiments/), so neither the glob nor the split survives:
+# `split("/")[1]` now returns "experiments"/"controls"/"analysis".
+#
+# The stage IDs below are deliberately the OLD ones. They are part of this
+# script's published output schema -- `per_stage`, `NEVER_SCORED`,
+# `frozen_published_corpus_01_02_03` and every doc citing "stages 01+02+03" key
+# on them -- so relabelling to v2 names would silently break comparability with
+# the existing a_rescore_all_stages.json. Directory moved, stage identity did not.
+#
+# Verified against provenance.input_file_md5 of the 2026-07-28 run (git_head
+# ef3c8e2): all 34 files that run scored resolve through this table. The extra
+# files these directories now hold were all created after that run at one-level
+# old stage paths, so the original glob would have taken them too -- that is
+# ordinary corpus drift, already flagged by corpus_volatility_WARNING.
+_CORPUS_DIRS = [
+    ("01_feasibility", "subsymbolic/experiments/single-modality-feasibility"),
+    ("02_audio_derisk", "subsymbolic/experiments/audio-derisk"),
+    ("03_fusion", "subsymbolic/experiments/fusion-pgd-sweep"),
+    ("04_p1", "subsymbolic/analysis"),
+    ("04_p1", "subsymbolic/analysis/rescore-all-stages"),
+    ("04_p1", "subsymbolic/controls/l1c-false-alarm-null"),
+    ("04_p1", "subsymbolic/experiments/target-span-validation"),
+    ("05_p2", "subsymbolic/experiments/arbitrator-run"),
+    ("06_p3", "subsymbolic/controls/decoy-null"),
+    ("06_p3", "subsymbolic/controls/legible-ceiling"),
+    ("06_p3", "subsymbolic/experiments/codec-axis"),
+    ("06_p3", "subsymbolic/experiments/delta-forensics"),
+    ("06_p3", "subsymbolic/experiments/early-stop"),
+    ("06_p3", "subsymbolic/experiments/hinge-dynamics"),
+]
+_STAGE_BY_DIR = {d: st for st, d in _CORPUS_DIRS}
+
+
 def stage_of(relpath):
-    return relpath.split("/")[1]
+    return _STAGE_BY_DIR[os.path.dirname(relpath)]
 
 
 def rows_from(relpath, obj):
@@ -226,7 +262,8 @@ def enrich(r):
 
 
 def main():
-    files = sorted(glob.glob(os.path.join(PGD, "*", "*.json")))
+    files = sorted(f for _st, d in _CORPUS_DIRS
+                   for f in glob.glob(os.path.join(ROOT, d, "*.json")))
     rows = []
     excluded_rows = []
     file_md5 = {}
@@ -298,8 +335,13 @@ def main():
         per_role[ro] = block([r for r in primary if r["role"] == ro], ro)
 
     # --- CELL-LEVEL block (PREREG §2.1 unit of analysis) -----------------
+    # Selects by stage label + basename, not by a path literal: the v2 layout
+    # renamed the containing directory (03_fusion -> experiments/fusion-pgd-sweep)
+    # and the old "/03_fusion/sweep_" substring silently matched nothing, which
+    # emptied this whole block rather than erroring.
     sweep = [r for r in primary
-             if "/03_fusion/sweep_" in "/" + r["file"] and r["cond"]]
+             if r["stage"] == "03_fusion"
+             and os.path.basename(r["file"]).startswith("sweep_") and r["cond"]]
     cells = sorted({r["ctx"].get("tag") for r in sweep})
     cell_tbl = {}
     for c in cells:
@@ -642,7 +684,7 @@ def main():
             "files_self_reporting_PARTIAL": sorted(
                 {r["file"] for r in rows if r["ctx"].get("stage") is None}
             ) and [fl for fl in sorted({r["file"] for r in rows})
-                   if fl.startswith("17_pgd/05_p2") or fl.startswith("17_pgd/06_p3")],
+                   if stage_of(fl) in ("05_p2", "06_p3")],
             "STABLE_REPRODUCIBLE_CORE": "stages 01_feasibility + "
                                         "02_audio_derisk + 03_fusion are frozen "
                                         "and published; every headline finding "
