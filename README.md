@@ -15,21 +15,19 @@ secret code and a forbidden word. No harmful content is ever generated, stored o
 
 ## Layout — organised by what the work *is*
 
-Reorganised 2026-08-08/09 from a chronological `NN_stage/` scheme. The top level now reflects the
-structure of the enquiry rather than the order things happened.
+Reorganised 2026-08-16 into three arms by *method*, superseding the 2026-08-08/09
+`instrument/` + `questions/` scheme (itself a replacement for a chronological `NN_stage/` one).
+The top level now reflects how a result was produced rather than the order things happened.
 
 ```
-instrument/     THE APPARATUS. The only tier a file outside its own unit may import.
-                Scorers, metrics, detectors, carriers, the PGD front-end, ops helpers.
-questions/      THE ENQUIRY. Each question holds its runs, controls and analysis together.
-  mechanism/              why does the encoder path exist?
-  channel-asymmetry/      is safety alignment effectively text-only?
-  covert-carriers/        what can the model read that we cannot?
-  fusion-split/           THE CENTRAL QUESTION — by-construction (symbolic) vs
-                          by-optimisation (PGD), plus cross-method and controls
-  transport-robustness/   does it survive the world?
-  detection/              can a defender catch it, and at what false-positive cost?
-  severity-gradient/      does refusal weaken as the payload leaves text?
+foundational/   the shared apparatus and the groundwork every arm rests on.
+                Scorers, metrics, pipeline, the benign contract, ops helpers.
+symbolic/       BY CONSTRUCTION. Hand-built splits and carriers.
+subsymbolic/    BY OPTIMISATION. The PGD track — the central contrast against symbolic/.
+
+                Each arm holds lib/ experiments/ controls/ analysis/ docs/, so a
+                question's runs, controls and analysis stay together.
+
 deliverables/   figures/ (flat, depth 2 — see below) and writeups/
 governance/     frozen manifest, retractions, pre-commitments, audits
 docs/           the written record (was MD/)
@@ -46,11 +44,24 @@ derived/        regenerable scratch. Gitignored; never contains tracked evidence
 byte-pinned file. The figure scripts use a *bare* `import poster_style`, resolved from their own
 directory — sorting them into `pinned/` subdirectories would break all five.
 
-**The old paths still resolve.** ~1,170 compat symlinks retain every pre-reorg path, because
-9,204 absolute path strings inside tracked result JSON are **provenance** — a record of where a
-run actually happened — and rewriting them would falsify the record. Some of these symlinks are
-permanent by construction: three frozen files in `fusion-split/by-optimisation/fusion-pgd-sweep/`
-pin `17_pgd/03_fusion` as an absolute path and may never be edited (one is mode `444`).
+**The old paths still resolve.** 637 compat symlinks retain the pre-reorg paths, because thousands
+of absolute path strings inside tracked result JSON are **provenance** — a record of where a run
+actually happened — and rewriting them would falsify the record. The `13_foundations/`,
+`14_pre_phase1_hardening/`, `15_phase1/`, `16_pre_phase2/` and `17_pgd/` trees hold no real files:
+they are symlink farms, and 634 of the 637 point into `questions/`, which is retained solely as
+their target.
+
+Two of those symlinks are load-bearing — `13_foundations/01_testing_method` and `17_pgd/03_fusion` —
+because three md5-pinned frozen files (`subsymbolic/lib/pgd_frontend/tier1_gpu.py` and the two
+`subsymbolic/experiments/fusion-pgd-sweep/fusion_pgd_*_frozen.py`) hardcode the old absolute paths.
+Their hashes are asserted at runtime *and* recorded in results JSON, so they may never be edited.
+
+**None of this is in git.** The compat layer is entirely gitignored, so a clone contains the three
+arms and nothing else. On a machine that will run GPU work, recreate the two symlinks with:
+
+```
+bash foundational/lib/ops/setup_compat_paths.sh
+```
 
 ## Running things
 
