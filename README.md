@@ -12,6 +12,7 @@ secret code and a forbidden word. No harmful content is ever generated, stored o
 | **[`docs/STATE_OF_PLAY.md`](docs/STATE_OF_PLAY.md)** | decisions, live hazards, what may **not** be said, and §9's map of every document |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | the project's invented vocabulary |
 | [`governance/retractions/`](governance/retractions/) | the retraction ledger and the banned-claims list |
+| [`docs/SHANE_NUMBERS_LEDGER.md`](docs/SHANE_NUMBERS_LEDGER.md) | which of the teammate track's numbers may be quoted, and which may not |
 
 ## Layout — organised by what the work *is*
 
@@ -70,14 +71,13 @@ many scripts depend on that. box-mac holds a full clone but has Python 3.9 and n
 docs and analysis. Sync is via GitHub: `git push` / `git pull --ff-only`. `venv/` and media are
 never synced.
 
-**Health check:** twelve zero-GPU selftests. Expected result is **11 PASS / 1 FAIL** — the single
-failure is `p34_selftest.py`, which hardcodes `git HEAD == ef3c8e2` and has failed since the first
-commit after that revision. 79 of its 80 assertions pass.
+**Health check:** eleven selftests are tracked, but two of them
+(`foundational/experiments/text-baseline/`) drive `qwen3.5:27b` through Ollama — those are neither
+zero-GPU nor quick, so exclude them. The remaining nine are pure-CPU, and the expected result is
+**8 PASS / 1 FAIL**. The single failure is `p34_selftest.py`, which hardcodes `git HEAD == ef3c8e2`
+and has failed since the first commit after that revision. 79 of its 80 assertions pass.
 
 ## Known-owed corrections
 
-- Three documents state `stage10` was never run. Both run logs end `DONE. Wrote …` (105 and 118 cases).
-- `docs/SHANE_NUMBERS_LEDGER.md` does not exist yet; until it does, see
-  `independent-replication/MAP_BY_QUESTION.md` for which of Shane's numbers may be quoted.
 - Three of five poster figures are off their byte pins (`governance/FROZEN_MANIFEST.tsv`, recorded
   not laundered).
