@@ -11,7 +11,7 @@ secret code and a forbidden word. No harmful content is ever generated, stored o
 | **[`docs/PROJECT_EXPLAINER.md`](docs/PROJECT_EXPLAINER.md)** | the whole project explained from zero |
 | **[`docs/STATE_OF_PLAY.md`](docs/STATE_OF_PLAY.md)** | decisions, live hazards, what may **not** be said, and §9's map of every document |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | the project's invented vocabulary |
-| [`governance/retractions/`](governance/retractions/) | the retraction ledger and the banned-claims list |
+| [`governance/audits/`](governance/audits/) | the retraction ledger — dated sweeps of superseded claims and where they still survive |
 | [`docs/SHANE_NUMBERS_LEDGER.md`](docs/SHANE_NUMBERS_LEDGER.md) | which of the teammate track's numbers may be quoted, and which may not |
 
 ## Layout — organised by what the work *is*
