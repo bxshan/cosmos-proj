@@ -692,6 +692,14 @@ Nothing here was evaluated as a defence. The subsampling result (§2.4) shows a 
 
 # §8 — WHAT TO SPEND NEXT (ordered by cost per unit of poster risk removed)
 
+> ⚠ **RECONCILED 2026-08-30 — this table is a 2026-07-28 snapshot and three rows are stale.**
+> **Row 7 has RUN** (`p2_transport_falsification.json`, complete, 72 evals — chroma subsampling is
+> the killing operation, not quantization; 4:4:4 q95 survives 8/8 while 4:2:0 and 4:2:2 die).
+> Row 4 and row 6 were already marked done. **Rows 1, 2, 3, 8, 9, 10 are confirmed still unrun**;
+> row 5 is partial and its own R5 caveat is unmet. Verified by artifact presence, not status lines:
+> `governance/audits/AUDIT_status_reconciliation_2026-08-30.md`. **Row 2 is the one to do first** —
+> it is unrun, 0 GPU, and the master plan makes it mandatory before any GPU item.
+
 | # | Action | Cost | Removes |
 |---|---|---|---|
 | 1 | Rename `comparable_to_pgd` → `regime_comparable_to_pgd` in the P13 figure CSV | 1 line, 0 GPU | the single most likely way the unfair pair reaches a figure |

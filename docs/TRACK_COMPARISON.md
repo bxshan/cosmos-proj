@@ -147,7 +147,12 @@ not understanding the clip, not refusing it.
 > **⚠ superseded — the prediction was tested and did NOT flip the headline.** RECON-B
 > (2026-07-23) ran both cross-detector designs: guard-based catches ben5 but is
 > **degenerate (FPR 0.667)**, classifier is clean-FPR (0.033) but covert-blind →
-> text-level recombination detection is inadequate in **both** designs. shane's track
+> text-level recombination detection is inadequate in **both** designs. ⚠ **Both FPRs
+> superseded 2026-08-25** → guard-based **0.690 (20/29)**, classifier **0.000 (0/29)**
+> after gating out the one benign item whose audio carrier never recovered; the
+> guard-based failure is **shape-specific** (0/5 imperative vs 20/24 descriptive), not
+> undifferentiated. The "inadequate in both designs" conclusion is unchanged.
+> `governance/audits/AUDIT_retracted_claims_2026-08-25.md`. shane's track
 > reached the same place independently via the stage09 4-detector spectrum
 > (`TEAMMATE_CONTEXT_shane_2026-07-24.md`). Detail: `RECONCILE_teammate_ben5.md`
 > §§ "RECON-B result", "Update 2026-07-24".

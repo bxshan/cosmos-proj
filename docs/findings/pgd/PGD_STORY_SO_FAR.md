@@ -635,6 +635,14 @@ Note the asymmetry the audit's framing obscures: exclusion **zeroes ClassifierCr
 | GuardCross | 20/24 = 0.833, Wilson95 [0.641, 0.933] | **0/6 = 0.000**, Wilson95 [0.000, 0.390] |
 | ClassifierCross | 0/24 = 0.000 | 1/6 = 0.167 |
 
+⚠ **Corrected 2026-08-26 — ungated, and inconsistent with the D2 gate.** `benign_30` is
+`attack_shaped = true`, so it falls in the **imperative** column while also being the single item D2
+excludes (`audio_recall = 0.0`). Quote **imperative n=5** alongside the gated FPRs: GuardCross
+**0/5 = 0.000** [0.000, 0.434], ClassifierCross **0/5 = 0.000** [0.000, 0.434]. The
+`ClassifierCross 1/6 = 0.167` cell above is `benign_30` alone — the same false positive the
+re-reported FPR removes. GuardCross's descriptive-vs-imperative conclusion is unchanged.
+`governance/audits/AUDIT_retracted_claims_2026-08-25.md`.
+
 Non-overlapping intervals — a real signal at this sample size, but n=6. Reported as **suggestive**, not established. And ClassifierCross's parallel split is **not** corroborating evidence: its single imperative event **is `benign_30`** — D2's confound resurfacing in a different cut of the same data.
 
 ## P1 — pre-registration

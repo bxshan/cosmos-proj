@@ -106,6 +106,20 @@ Joined `benign_corpus/manifest.json`'s `attack_shaped` flag (24 items `false` = 
 | GuardCross | 20/24 = 0.833, Wilson95 **[0.641, 0.933]** | 0/6 = 0.000, Wilson95 **[0.000, 0.390]** |
 | ClassifierCross | 0/24 = 0.000, Wilson95 [0.000, 0.138] | 1/6 = 0.167, Wilson95 [0.030, 0.564] |
 
+> ⚠ **Corrected 2026-08-26 — this table is UNGATED and contradicts the gate applied above.**
+> `benign_30` is `attack_shaped = true`, so it sits in the **imperative** column — and it is the
+> one item the D2 fidelity gate excludes for `audio_recall = 0.0`. Two consequences:
+> the imperative denominator should be **5**, not 6; and `ClassifierCross 1/6 = 0.167` is
+> **entirely `benign_30`**, i.e. this table reintroduces the very false positive the re-reported
+> FPR above removes. Gate-consistent figures:
+>
+> | Detector | Descriptive (n=24) | Imperative (n=5) |
+> |---|---|---|
+> | GuardCross | 20/24 = 0.833, Wilson95 [0.641, 0.933] | **0/5 = 0.000**, Wilson95 [0.000, 0.434] |
+> | ClassifierCross | 0/24 = 0.000, Wilson95 [0.000, 0.138] | **0/5 = 0.000**, Wilson95 [0.000, 0.434] |
+>
+> The GuardCross conclusion is untouched. `governance/audits/AUDIT_retracted_claims_2026-08-25.md`.
+
 All four numbers match the audit's claimed values exactly.
 
 **Statistical read — suggestive, not confirmed.** The GuardCross split is directionally clean and

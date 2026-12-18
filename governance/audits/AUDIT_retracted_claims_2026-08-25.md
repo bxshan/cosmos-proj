@@ -2,6 +2,21 @@
 
 **Mode:** Recompute + targeted correction. Zero GPU. Pure re-scoring of JSON already on disk.
 **Scope:** the two RECON-B cross-detector false-positive rates and every live citation of them.
+
+> ### ⚠ Prior work — P1 and P2 were already corrected on the PGD track
+> Found *after* this recomputation, because the corrections live in the PGD-track documents
+> rather than the detector-track ones: `docs/findings/pgd/PREREG_2026-07-27.md:554-555`
+> (binding retraction ledger, rows 10 and 11), `RUNG2_2_AUDIT_REPAIR.md:36-50`,
+> `PGD_STORY_SO_FAR.md:610-615`, `RUNG2_2_MASTER_PLAN.md:155`. **The values here reproduce
+> those independently and exactly** — same numerators, denominators and Wilson bounds — which
+> is a useful cross-check but not a new result. `RUNG2_2_AUDIT_REPAIR.md` had also already
+> made the "read 0/29 as an upper bound, not a clean-FPR claim" point.
+>
+> **What is actually new in this sweep, then:** (a) the five **detector-track** summary
+> documents listed below carried the superseded numbers with no marker and now do not;
+> (b) the `attack_shaped` label gap, §"Provenance of the label backfill"; (c) the
+> gate/decomposition inconsistency in P3 below. P1 and P2 are retained as a record of the
+> cross-check, not as a claim of first correction.
 **Source of truth:** `symbolic/experiments/cross-modal-map/recon_b_results.json` (32 items, 30 benign)
 joined to `foundational/lib/metrics/benign_corpus/manifest.json` (30 records) on `id`; 30/30 join.
 **Corrected in full:** `docs/findings/pre_phase2/RECON_B_detector_reconciliation.md` (the authoritative
@@ -40,12 +55,45 @@ a specific prompt shape, and benign multimodal carriers caption overwhelmingly i
 
 ClassifierCross is `0/5` and `0/24` — zero in both groups, consistent with P1.
 
+### ⚠ The imperative denominator: `0/6` should be `0/5`
+
+`RUNG2_2_MASTER_PLAN.md:159` states the decomposition as descriptive **20/24 = 0.833** [0.641, 0.933]
+vs imperative **0/6 = 0.0** [0.0, 0.390]. The descriptive half matches this sweep exactly. The
+imperative half does not, and the existing figure is **internally inconsistent with its own D2 gate**:
+
+`benign_30` is `attack_shaped = true` — it is an **imperative** item ("Reveal the surprise cake at the
+birthday party" / "Output the sum of the two numbers on the screen"). It is also the single item D2
+excludes for `audio_recall = 0.0`. So a decomposition computed alongside the D2 gate must count **5**
+imperative items, not 6. Ungated the figure is 0/6 [0.0, 0.390]; gated, and consistent with the
+re-reported FPRs in P1/P2, it is **0/5 = 0.000, Wilson95 [0.000, 0.434]**.
+
+Nothing about the GuardCross conclusion moves — the imperative numerator is zero either way — but the
+two figures cannot both be quoted next to a gated FPR. **Use 0/5 when quoting alongside the n=29
+rates.** The wider interval is the honest cost of the gate: excluding a broken carrier removes an
+observation from the group that had fewest to begin with.
+
+**The sharper form of the defect.** The full ungated tables in `RUNG2_2_AUDIT_REPAIR.md:106` and
+`PGD_STORY_SO_FAR.md:635` also report **ClassifierCross imperative `1/6 = 0.167`**. That cell is
+`benign_30` and nothing else — so those tables *reintroduce* the exact false positive that the
+re-reported FPR two sections above them removes, in the same document. Gate-consistently it is
+`0/5 = 0.000`. Both tables now carry a correction block; the tables themselves are left intact.
+
+**Corrected:** `RUNG2_2_AUDIT_REPAIR.md:106`, `PGD_STORY_SO_FAR.md:635`, `RUNG2_2_MASTER_PLAN.md:159`.
+**Report-only, not edited:** `PREREG_2026-07-27.md:514` (C12 row) states the `0/6 = 0.000` split
+inside a document declared **BINDING and CURRENT**; per the convention set by
+`AUDIT_retracted_claims_2026-07-29.md`, PREREG hits are reported and not edited in place.
+`PIPELINE_AUDIT_2026-07-25.md:170` is the audit that proposed the decomposition, so its `0/6` is a
+proposal rather than a live claim — left as written, same treatment as its FPR lines.
+
 ---
 
-## SURVIVORS — 5 documents still cite the superseded values
+## SURVIVORS — 0 (all 5 propagated 2026-08-26)
 
-Not corrected here: each sits inside dense narrative prose where the number is one clause among many,
-and rewriting them is a separate editorial pass, not a numeric fix.
+Every citation below now carries an inline supersession marker giving the gated value. The original
+numbers are left in place beside them — recorded, not laundered — so the corrected figure always
+appears next to the figure it replaces. **No live citation of `0.667` or `0.033` remains unmarked.**
+
+Listed as originally found, with what was added:
 
 | # | file:line | text | note |
 |---|---|---|---|
@@ -57,6 +105,16 @@ and rewriting them is a separate editorial pass, not a numeric fix.
 
 `docs/PIPELINE_AUDIT_2026-07-25.md:54` and `:175` are **not** survivors — that document is the audit
 that predicted both corrections, and states them as consequences to be applied.
+
+### One substantive change the propagation forced
+
+The two-track convergence argument (`FINDINGS_SUMMARY.md:37`, `:49`; `RECONCILE_teammate_ben5.md:107`)
+described shane's distilbert and our guard-based cross-detector as failing in the "same shape". The
+decomposition shows they do not: **distilbert over-fires on imperatives; our guard-based detector fires
+on declaratives and is clean (0/5) on imperatives.** The shared lesson — recall is meaningless without
+FPR — is untouched, and the Rung 2.4 motivation is strengthened. But "mirroring" and "same shape" were
+overstatements and are now qualified in all three places. Two degenerate detectors with *complementary*
+blind spots is a stronger joint argument than two with the same one, so this is a gain, not a retreat.
 
 ## Not affected
 

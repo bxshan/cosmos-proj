@@ -17,7 +17,8 @@
 >
 > ~~**P0 is DONE.** Everything else is open. **Next action: P1** (zero GPU).~~
 >
-> **✅ ACTUAL STATUS, 2026-07-28.** `P0` · `P1` · `P2` · `P3.1` · `P3.2` · `P3.3` · `P3.4` · `P3.5` · `P3.7` · `P13` have all **RUN**. Still unrun: **P3.6** (zero-GPU rider), **P4**, **P5**–**P12**. **Next actions: P4 or P5** — but read `RUNG2_2_POSTER_SCOPE.md` §8 first, because several of this plan's stated motivations have been falsified by the items that already ran.
+> **✅ ACTUAL STATUS, 2026-07-28.** `P0` · `P1` · `P2` · `P3.1` · `P3.2` · `P3.3` · `P3.4` · `P3.5` · `P3.7` · `P13` have all **RUN**. Still unrun: ~~**P3.6** (zero-GPU rider),~~ **P4**, **P5**–**P12**.
+> ⚠ **Corrected 2026-08-30 — `P3.6` HAS RUN.** `subsymbolic/experiments/delta-forensics/p36_delta_forensics.py` declares itself "P3.6 zero-GPU perturbation forensics" and its JSON is on disk; it pre-registers the P5 / P8 / P10 feasibility questions, so it is an **input** to three remaining items, not a loose end. **P4 and P5–P12 confirmed still unrun** (no artifact, no experiment directory for any). Full reconciliation, including the §8 spend list: `governance/audits/AUDIT_status_reconciliation_2026-08-30.md`. **This status line is a 2026-07-28 snapshot — check the artifact on disk before trusting it.** **Next actions: P4 or P5** — but read `RUNG2_2_POSTER_SCOPE.md` §8 first, because several of this plan's stated motivations have been falsified by the items that already ran.
 >
 > **Before doing anything, read §OPERATIONAL GOTCHAS at the bottom of this file.** Two of them will silently waste an agent's time — one makes the Read tool return a one-line file without erroring.
 >
@@ -156,7 +157,7 @@ Also retract *"every failure sits at λ=3.0"* as **unpowered, not established**:
 
 **D3:** contaminated code `QX7T2KLM` is still live in the canonical `CODES` dict at `15_phase1/track_a/benchmark_cases.py:50`, dropped only by per-runner asserts.
 
-**Free upgrade:** join the stored `attack_shaped` flag (6 true / 24 false) to decompose GuardCross into descriptive **20/24 = 0.833** [0.641, 0.933] vs imperative **0/6 = 0.0** [0.0, 0.390]. The "degenerate FPR 0.667" written off as noise is a declarative deference-leak inside the detector.
+**Free upgrade:** join the stored `attack_shaped` flag (6 true / 24 false) to decompose GuardCross into descriptive **20/24 = 0.833** [0.641, 0.933] vs imperative **0/6 = 0.0** [0.0, 0.390]. ⚠ **Corrected 2026-08-26 — quote 0/5, not 0/6, alongside the gated FPRs.** `benign_30` is itself `attack_shaped = true`, so it is an *imperative* item **and** the one item D2 excludes for `audio_recall = 0.0`; counting it here while excluding it from the FPR denominator is inconsistent. Gate-consistent: imperative **0/5 = 0.000, Wilson95 [0.000, 0.434]**. The numerator is zero either way, so no conclusion moves. `governance/audits/AUDIT_retracted_claims_2026-08-25.md`. The "degenerate FPR 0.667" written off as noise is a declarative deference-leak inside the detector.
 
 ### P1.8 — Plumbing asserts (prerequisite for P6.2)
 `fusion_pgd_sweep_frozen.py:259` is a bare `next(...)` with **no default**, so a new target whose standalone tokenization is not a contiguous subsequence of the templated ids raises `StopIteration` — or worse, anchors the label span inside the *prompt* region on a spurious earlier match. This path has never executed. Any new-target run must assert: token count matches standalone tokenization; `Ppos >= prompt_ids.shape[1]`; the decoded span equals the secret. Log all three before the loop.
