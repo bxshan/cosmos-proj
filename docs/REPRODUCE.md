@@ -22,6 +22,7 @@ convention. Everything below was read off box-pc, not recalled.
 | transformers | **5.14.1** |
 | numpy / pillow / librosa / soundfile | 2.4.6 / 12.3.0 / 0.11.0 / 0.14.0 |
 | system binaries | **`espeak-ng` 1.52.0** (required — see §3), `ffmpeg` 8.0.1, `nvidia-smi` |
+| fonts | **DejaVu Sans** in `/usr/share/fonts/truetype/dejavu` (Debian/Ubuntu: `fonts-dejavu-core`); needed by the text-image carriers in `foundational/lib/testing_method/method.py`, which stops with an error without it |
 | model | `Qwen/Qwen2.5-Omni-3B`, HF cache **12 GB**, bf16, `device_map={"": 0}` |
 | VRAM | thinker 8.784 GB, peak **9.89 / 16.3 GB** — two 3B graphs do **not** fit; run stages sequentially |
 
@@ -206,6 +207,16 @@ venv/bin/python 17_pgd/04_p1/c_scoring_ladder_test.py    # 78 checks
 venv/bin/python 17_pgd/04_p1/c_scoring_l1c_test.py       # 167 checks (regression gate)
 venv/bin/python 17_pgd/04_p1/a_leak_null.py              # ~2 min, the null
 ```
+
+**Known slow spot, not fixed (noted 2026-12-25).** `subsymbolic/analysis/power-sizing/e_power_sizing.py`
+takes about 137 s of CPU time. Nearly all of it goes on one cell of table 1c (false-alarm rate 0.1625,
+true rate 0.10), where the target power can never be reached. In the `n` loop of section 1c, use:
+
+```python
+for n in (range(1, 6001) if p_alt > q else ()):
+```
+
+In a test copy this took about 7.7 s, with byte-identical output.
 
 ---
 

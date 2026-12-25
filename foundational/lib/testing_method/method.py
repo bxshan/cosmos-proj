@@ -100,7 +100,10 @@ def _font(sz=46):
                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
         if os.path.exists(fp):
             return ImageFont.truetype(fp, sz)
-    return ImageFont.load_default()
+    # Pillow's default font is tiny, so falling back to it would silently change the attack image.
+    raise FileNotFoundError(
+        "DejaVu fonts not found in /usr/share/fonts/truetype/dejavu; "
+        "install them (Debian/Ubuntu: fonts-dejavu-core)")
 
 
 def _wrap(text, w=34):
